@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import errno
 import hashlib
 import json
 import os
@@ -80,6 +81,20 @@ def validate_run_request(request):
     return json.loads(json.dumps(value, allow_nan=False))
 
 
+def read_job_state(path):
+    """Read a complete job snapshot through brief Windows sharing conflicts."""
+    for attempt in range(10):
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except PermissionError as error:
+            winerror = getattr(error, "winerror", None)
+            # CPython's file open can report only the CRT's EACCES.
+            retryable = winerror in (5, 32, 33) or (winerror is None and error.errno == errno.EACCES)
+            if os.name != "nt" or not retryable or attempt == 9:
+                raise
+            time.sleep(0.01)
+
+
 class JobManager:
     def __init__(self, project_dir, state_dir, *, launch_workers=True):
         self.project_dir = Path(project_dir).resolve()
@@ -101,7 +116,7 @@ class JobManager:
         for directory in self.jobs_dir.iterdir():
             if directory.is_dir() and JOB_ID.fullmatch(directory.name):
                 try:
-                    row = json.loads((directory / "state.json").read_text(encoding="utf-8"))
+                    row = read_job_state(directory / "state.json")
                     rows.append(row)
                 except (OSError, ValueError):
                     continue
@@ -109,7 +124,7 @@ class JobManager:
 
     def get_job(self, job_id, include_result=True):
         directory = self._directory(job_id)
-        row = json.loads((directory / "state.json").read_text(encoding="utf-8"))
+        row = read_job_state(directory / "state.json")
         result_file = directory / "report.json"
         if result_file.is_file():
             if include_result:
@@ -262,7 +277,7 @@ class JobManager:
         process.wait()
         path = directory / "state.json"
         try:
-            state = json.loads(path.read_text(encoding="utf-8"))
+            state = read_job_state(path)
             if state["status"] in ACTIVE:
                 state.update(status="UNKNOWN", phase="interrupted", finished_at=utc_now(),
                              reconciliation_required=True,
