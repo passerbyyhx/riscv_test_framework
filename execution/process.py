@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import codecs
 from collections import deque
+import errno
 import math
 import os
 from pathlib import Path
 import queue
 import signal
 import subprocess
+import sys
 import threading
 import time
 from dataclasses import dataclass
@@ -30,9 +32,56 @@ class ProcessCleanupError(RuntimeError):
     """A process owner cannot prove that its dependent commands have stopped."""
 
 
+def _signal_group(pgid: int, signum: int) -> bool:
+    """Send a signal and report whether the group could still exist."""
+    try:
+        os.killpg(pgid, signum)
+    except ProcessLookupError:
+        return False
+    except OSError as error:
+        if sys.platform != "darwin":
+            raise
+        if error.errno != errno.EPERM:
+            raise ProcessCleanupError(f"Cannot confirm signal {signum} for process group {pgid}") from error
+        # XNU excludes zombies from group signals. EPERM cannot distinguish
+        # an all-zombie group from live members we cannot signal.
+    return True
+
+
+def _darwin_group_only_zombies(pgid: int) -> bool:
+    try:
+        result = subprocess.run(["/bin/ps", "-ax", "-o", "pgid=", "-o", "state="],
+                                stdin=subprocess.DEVNULL, capture_output=True, encoding="ascii",
+                                check=True, timeout=1)
+        if result.stderr:
+            raise ValueError("ps returned diagnostics")
+        states = []
+        for line in result.stdout.splitlines():
+            group, state = line.split()
+            if int(group) == pgid:
+                states.append(state)
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        raise ProcessCleanupError(f"Cannot inspect process group {pgid}") from error
+    # A missing row is not positive evidence while the kernel still reports
+    # a group. The next signal-0 probe can confirm that it disappeared.
+    return bool(states) and all(state.startswith("Z") for state in states)
+
+
+def _wait_for_darwin_group_exit(pgid: int) -> None:
+    deadline = time.monotonic() + 2
+    while _signal_group(pgid, 0):
+        if _darwin_group_only_zombies(pgid):
+            return
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise ProcessCleanupError(f"Termination of process group {pgid} could not be confirmed")
+        time.sleep(min(0.05, remaining))
+
+
 def _terminate(process: subprocess.Popen, *, interrupt_before_terminate=False,
                interrupt_grace_s=5.0) -> None:
     """Stop the owned process group, including children that retain stdout."""
+    verify_group = False
     if os.name == "nt":
         completed = subprocess.run(
             ["taskkill", "/PID", str(process.pid), "/T", "/F"],
@@ -58,20 +107,18 @@ def _terminate(process: subprocess.Popen, *, interrupt_before_terminate=False,
                 process.wait(timeout=interrupt_grace_s)
             except subprocess.TimeoutExpired:
                 pass
-        try:
-            os.killpg(process.pid, signal.SIGTERM)
-        except ProcessLookupError:
-            pass
+        group_may_exist = _signal_group(process.pid, signal.SIGTERM)
         try:
             process.wait(timeout=1)
         except subprocess.TimeoutExpired:
             pass
-        # The group can outlive its initial leader; always address the group.
-        try:
-            os.killpg(process.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+        # The group can outlive its initial leader. Signal it unless Darwin
+        # already confirmed that the PGID no longer exists.
+        if group_may_exist or sys.platform != "darwin":
+            verify_group = _signal_group(process.pid, signal.SIGKILL) and sys.platform == "darwin"
     process.wait(timeout=10)
+    if verify_group:
+        _wait_for_darwin_group_exit(process.pid)
 
 
 def run_command(argv: Sequence[str], *, cwd=None, env: Mapping[str, str] | None = None,
