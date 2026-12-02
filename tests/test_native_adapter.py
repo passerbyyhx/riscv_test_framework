@@ -115,9 +115,12 @@ class NativeAdapterTests(unittest.TestCase):
     def test_real_backend_missing_idf_retains_error_evidence(self):
         with tempfile.TemporaryDirectory(prefix='native-error-') as td:
             events = []
-            context = RunContext('run-error', 'attempt-error', Path(td),
+            # Resolve the configured output base before deriving attempt paths,
+            # as the normal run service does.
+            output_root = Path(td).resolve(strict=True)
+            context = RunContext('run-error', 'attempt-error', output_root,
                                  lambda kind, **payload: events.append({'kind': kind, **payload}) or {},
-                                 Path(td)/'cancel.request')
+                                 output_root / 'cancel.request')
             plan = self.plan(config={'port': 'UNOPENED-TEST-PORT', 'type': 'xiao',
                                      'env': {'IDF_PATH': ''}}, options={'timing_repeats': 0})
             # A configured developer machine must not adopt its managed SDK in

@@ -55,7 +55,10 @@ not turn `UNKNOWN` into `CANCELLED`, acknowledge cancellation, or release an
 uncertain execution as if it had safely completed.
 
 Ownership checks reject symlinks, Windows junctions/reparse points, replaced
-directories and changed ownership records. Cleanup never follows these paths.
+directories and changed ownership records. Callers can designate an existing
+trusted output base, such as a directory created for a temporary run. Cleanup
+resolves that base and checks each component below it without following
+links. For calls without a trusted base, checks start at the filesystem root.
 The receipt reports `ACTIVE`, `CLEANED`, `DEFERRED` or `ERROR`. An I/O failure may
 leave partially removed temporary files; its diagnostic is retained without
 replacing the test verdict. Repeating verified workspace cleanup is safe, but no

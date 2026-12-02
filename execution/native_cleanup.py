@@ -6,14 +6,19 @@ import os
 from pathlib import Path
 import stat
 
+from execution.workspace import anchored_path
+
 
 class UnsafeNativePath(ValueError):
     """Ownership or path containment can no longer be established."""
 
 
-def _plain_path(path: Path) -> None:
+def _plain_path(path: Path, base: Path) -> None:
     """Reject links and Windows reparse points before resolving or traversing."""
+    path.relative_to(base)
     for entry in reversed((path, *path.parents)):
+        if not entry.is_relative_to(base):
+            continue
         try:
             info = entry.lstat()
         except FileNotFoundError:
@@ -41,20 +46,23 @@ def _temporary(path: Path, build: Path) -> bool:
 class NativeBuildCleanup:
     """An exclusive directory creation is the only way to claim cleanup rights."""
 
-    def __init__(self, run_root: Path, destination: Path):
-        self.run_root = Path(os.path.abspath(run_root))
-        self.destination = Path(os.path.abspath(destination))
-        if (self.destination == self.run_root
-                or not self.destination.is_relative_to(self.run_root)):
+    def __init__(self, run_root: Path, destination: Path, *, trusted_root=None):
+        input_root = Path(os.path.abspath(run_root))
+        original_destination = Path(os.path.abspath(destination))
+        if (original_destination == input_root
+                or not original_destination.is_relative_to(input_root)):
             raise UnsafeNativePath('Native batch must be contained in its attempt directory')
-        _plain_path(self.destination)
+        self.run_root, self._base = anchored_path(input_root, trusted_root)
+        self._configured_base = Path(os.path.abspath(trusted_root)) if trusted_root is not None else self._base
+        self.destination = self.run_root / original_destination.relative_to(input_root)
+        _plain_path(self.destination, self._base)
         self.destination.parent.mkdir(parents=True, exist_ok=True)
-        _plain_path(self.destination)
+        _plain_path(self.destination, self._base)
         self.destination.mkdir()  # Never adopt a pre-existing run or raced creation.
         self._owned_identity = _identity(self.destination)
 
     def _check_owner(self):
-        _plain_path(self.destination)
+        _plain_path(self.destination, self._base)
         if _identity(self.destination) != self._owned_identity:
             raise UnsafeNativePath('Native batch directory was replaced after creation')
 
@@ -62,9 +70,9 @@ class NativeBuildCleanup:
         files, directories, pending = [], [], [self.destination]
         while pending:
             directory = pending.pop()
-            _plain_path(directory)
+            _plain_path(directory, self._base)
             for path in directory.iterdir():
-                _plain_path(path)
+                _plain_path(path, self._base)
                 info = path.lstat()
                 if stat.S_ISDIR(info.st_mode):
                     directories.append(path)
@@ -77,10 +85,17 @@ class NativeBuildCleanup:
 
     def _references(self, files: list[Path], artifacts: list[dict]) -> set[Path]:
         protected = set()
+
+        def normalize_reference(path):
+            candidate = Path(os.path.abspath(path))
+            if candidate.is_relative_to(self._configured_base):
+                return self._base / candidate.relative_to(self._configured_base)
+            return candidate
+
         for artifact in artifacts:
             value = artifact.get('path')
             if isinstance(value, str):
-                protected.add(Path(os.path.abspath(self.run_root / value)))
+                protected.add(normalize_reference(self.run_root / value))
 
         def retain(value, base):
             if isinstance(value, dict):
@@ -91,7 +106,7 @@ class NativeBuildCleanup:
                 for child in value:
                     retain(child, base)
             elif isinstance(value, str) and '\0' not in value:
-                candidate = Path(os.path.abspath(base / value))
+                candidate = normalize_reference(base / value)
                 if candidate.is_relative_to(self.destination):
                     protected.add(candidate)
 
@@ -122,7 +137,7 @@ class NativeBuildCleanup:
                     for path in files:
                         if path.is_relative_to(build) and path not in protected and _temporary(path, build):
                             self._check_owner()
-                            _plain_path(path)
+                            _plain_path(path, self._base)
                             size = path.stat().st_size
                             path.unlink()
                             record['removed_files'].append(str(path.relative_to(self.destination)))
@@ -131,7 +146,7 @@ class NativeBuildCleanup:
                     for directory in sorted(directories, key=lambda p: len(p.parts), reverse=True):
                         if directory != build and directory.is_relative_to(build):
                             self._check_owner()
-                            _plain_path(directory)
+                            _plain_path(directory, self._base)
                             if not any(directory.iterdir()):
                                 directory.rmdir()
                 record['status'] = 'CLEANED'
@@ -142,7 +157,7 @@ class NativeBuildCleanup:
         try:
             self._check_owner()
             path = self.destination / 'cleanup.json'
-            _plain_path(path)
+            _plain_path(path, self._base)
             with path.open('x', encoding='utf-8') as stream:
                 json.dump(record, stream, indent=2)
                 stream.write('\n')
