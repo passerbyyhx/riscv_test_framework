@@ -85,7 +85,7 @@ class SdkDiagnosticsTests(unittest.TestCase):
             with patch.object(manager.subprocess, "run") as run:
                 result = manager.doctor("native", root=root, config=cfg)
             self.assertEqual(result["checks"][0]["code"], "TOOLS_LAYOUT_CONFLICT")
-            self.assertEqual(Path(result["selection"]["tools"]["path"]), tools / "tools")
+            self.assertTrue(Path(result["selection"]["tools"]["path"]).samefile(tools / "tools"))
             run.assert_not_called()
 
     def test_wrong_installed_tool_version_is_not_ready(self):
@@ -167,7 +167,7 @@ class SdkDiagnosticsTests(unittest.TestCase):
             cfg["idf_python"] = str(default_tools / relative_python)
             with patch.object(manager.Path, "home", return_value=home), patch.object(manager.subprocess, "run", side_effect=self.run_ok):
                 env = manager.native_environment(cfg, root=root)
-            self.assertEqual(Path(env["IDF_TOOLS_PATH"]), default_tools)
+            self.assertTrue(Path(env["IDF_TOOLS_PATH"]).samefile(default_tools))
             self.assertEqual(env.diagnostics["selection"]["tools"]["source"], "SDK default ~/.espressif")
 
     def test_absent_default_tools_root_is_structured_without_export(self):
@@ -178,7 +178,7 @@ class SdkDiagnosticsTests(unittest.TestCase):
             with patch.object(manager.Path, "home", return_value=home), patch.object(manager.subprocess, "run") as run:
                 result = manager.doctor("native", root=root, config=cfg)
             self.assertEqual(result["checks"][0]["code"], "MISSING_TOOLS")
-            self.assertEqual(Path(result["selection"]["tools"]["path"]), home / ".espressif")
+            self.assertEqual(Path(result["selection"]["tools"]["path"]), (home / ".espressif").resolve())
             run.assert_not_called()
 
     def test_sdk_python_is_required_without_global_fallback(self):
@@ -197,8 +197,8 @@ class SdkDiagnosticsTests(unittest.TestCase):
             with patch.object(manager.subprocess, "run", side_effect=self.run_ok) as run:
                 env = manager.native_environment(cfg, root=root)
             export = next(call for call in run.call_args_list if "export" in call.args[0])
-            self.assertEqual(export.args[0][0], str(python))
-            self.assertEqual(Path(env["IDF_TOOLS_PATH"]), tools)
+            self.assertTrue(Path(export.args[0][0]).samefile(python))
+            self.assertTrue(Path(env["IDF_TOOLS_PATH"]).samefile(tools))
             self.assertEqual(env.diagnostics["selection"]["python"]["source"], "config.idf_python")
 
     def test_export_cannot_switch_sdk_root_or_tools_root(self):

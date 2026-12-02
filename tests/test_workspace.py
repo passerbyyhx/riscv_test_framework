@@ -176,8 +176,11 @@ def directory_link(link, target):
         link.symlink_to(target, target_is_directory=True)
 
 
-def test_linked_scratch_entry_blocks_deletion_before_any_file_is_removed(tmp_path):
-    workspace = workspace_class().create(tmp_path / "run")
+@pytest.mark.parametrize("trusted", [False, True], ids=["default", "trusted-root"])
+def test_linked_scratch_entry_blocks_deletion_before_any_file_is_removed(tmp_path, trusted):
+    root = tmp_path / "workspace-root"
+    root.mkdir()
+    workspace = workspace_class().create(root / "run", trusted_root=root if trusted else None)
     outside = tmp_path / "outside"
     outside.mkdir()
     (outside / "keep").write_text("unowned")
@@ -296,3 +299,31 @@ def test_creation_failure_reclaims_only_new_empty_scratch(tmp_path, monkeypatch)
     assert not list(output.glob('.work-*'))
     assert not (output / 'workspace.json').exists()
     assert (output / 'keep.log').read_text() == 'existing evidence'
+
+
+@pytest.mark.parametrize("outside_root", [False, True], ids=["in-root", "outside-root"])
+def test_trusted_base_alias_does_not_hide_internal_path_links(tmp_path, outside_root):
+    cls = workspace_class()
+    physical_root = tmp_path / "physical-root"
+    physical_root.mkdir()
+    alias = tmp_path / "trusted-configured-root"
+    directory_link(alias, physical_root)
+    output = alias / "output"
+    workspace = cls.create(output, trusted_root=alias)
+    assert workspace.path.parent == physical_root / "output"
+    (workspace.path / "temporary.o").write_text("temporary")
+    assert cls.load(output, trusted_root=alias).cleanup(processes_stopped=True)["status"] == "CLEANED"
+
+    target = (tmp_path if outside_root else physical_root) / "link-target"
+    target.mkdir()
+    sentinel = target / "keep.txt"
+    sentinel.write_bytes(b"preserve")
+    inner_alias = physical_root / "inner-alias"
+    directory_link(inner_alias, target)
+    for unsafe_output in (alias / inner_alias.name, alias / inner_alias.name / "child"):
+        with pytest.raises(ValueError, match="link or reparse point"):
+            cls.create(unsafe_output, trusted_root=alias)
+        with pytest.raises(ValueError, match="link or reparse point"):
+            cls.load(unsafe_output, trusted_root=alias)
+    assert list(target.iterdir()) == [sentinel]
+    assert sentinel.read_bytes() == b"preserve"
