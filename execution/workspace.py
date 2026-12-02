@@ -24,6 +24,20 @@ def _absolute(path) -> Path:
     return Path(os.path.abspath(path))
 
 
+def anchored_path(path, trusted_root=None) -> tuple[Path, Path]:
+    """Resolve only a caller-selected base, leaving descendants for lstat checks."""
+    path = _absolute(path)
+    if trusted_root is None:
+        return path, Path(path.anchor)
+    root = _absolute(trusted_root)
+    base = root.resolve(strict=True)
+    if path.is_relative_to(root):
+        return base / path.relative_to(root), base
+    if path.is_relative_to(base):
+        return path, base
+    raise ValueError("Workspace path must be contained in its trusted root")
+
+
 def is_link(path) -> bool:
     """Recognize symbolic links and all Windows reparse points without following them."""
     metadata = Path(path).lstat()
@@ -39,8 +53,11 @@ def _metadata(path: Path):
     return metadata
 
 
-def _ancestors(path: Path, *, allow_missing=False) -> None:
+def _ancestors(path: Path, base: Path, *, allow_missing=False) -> None:
+    path.relative_to(base)
     for ancestor in (*reversed(path.parents), path):
+        if not ancestor.is_relative_to(base):
+            continue
         try:
             metadata = _metadata(ancestor)
         except FileNotFoundError:
@@ -73,8 +90,9 @@ class RunWorkspace:
     instead of raising for ordinary filesystem failures, including receipt I/O.
     """
 
-    def __init__(self, output_dir: Path, identity: dict):
+    def __init__(self, output_dir: Path, identity: dict, base: Path):
         self._output = output_dir
+        self._base = base
         self._identity = identity
         self._path = output_dir / (".work-" + identity["token"])
 
@@ -87,11 +105,11 @@ class RunWorkspace:
         return self._output / RECEIPT_NAME
 
     @classmethod
-    def create(cls, output_dir) -> RunWorkspace:
-        output = _absolute(output_dir)
-        _ancestors(output, allow_missing=True)
+    def create(cls, output_dir, *, trusted_root=None) -> RunWorkspace:
+        output, base = anchored_path(output_dir, trusted_root)
+        _ancestors(output, base, allow_missing=True)
         output.mkdir(parents=True, exist_ok=True)
-        _ancestors(output)
+        _ancestors(output, base)
         token = uuid.uuid4().hex
         scratch = output / (".work-" + token)
         # Reserve ownership before creating scratch. A competing create never
@@ -107,7 +125,7 @@ class RunWorkspace:
                     "output_identity": _file_identity(_metadata(output)),
                     "scratch_identity": _file_identity(_metadata(scratch)),
                 }
-                workspace = cls(output, identity)
+                workspace = cls(output, identity, base)
                 workspace._write_marker()
                 json.dump({**identity, "status": "ACTIVE", "reason": ""}, receipt,
                           indent=2, sort_keys=True)
@@ -117,7 +135,7 @@ class RunWorkspace:
             # exclusive empty allocation and its own marker/receipt, never a
             # replaced directory or data concurrently added by another owner.
             try:
-                _ancestors(output)
+                _ancestors(output, base)
                 if workspace is not None:
                     workspace._verify_scratch(marker=False)
                     entries = list(scratch.iterdir())
@@ -136,10 +154,10 @@ class RunWorkspace:
         return workspace
 
     @classmethod
-    def load(cls, output_dir) -> RunWorkspace | None:
-        output = _absolute(output_dir)
+    def load(cls, output_dir, *, trusted_root=None) -> RunWorkspace | None:
         try:
-            _ancestors(output, allow_missing=True)
+            output, base = anchored_path(output_dir, trusted_root)
+            _ancestors(output, base, allow_missing=True)
             try:
                 record = _read_json(output / RECEIPT_NAME)
             except FileNotFoundError:
@@ -155,14 +173,14 @@ class RunWorkspace:
                 value = record.get(field)
                 if not isinstance(value, list) or len(value) != 2 or any(type(item) is not int or item < 0 for item in value):
                     raise ValueError("Invalid workspace directory identity")
-            workspace = cls(output, {field: record[field] for field in _IDENTITY_FIELDS})
+            workspace = cls(output, {field: record[field] for field in _IDENTITY_FIELDS}, base)
             workspace._verify_root()
             return workspace
         except (OSError, ValueError, TypeError, KeyError) as error:
             raise ValueError(f"Cannot load workspace ownership: {error}") from error
 
     def _verify_root(self) -> None:
-        _ancestors(self._output)
+        _ancestors(self._output, self._base)
         if _file_identity(_metadata(self._output)) != self._identity["output_identity"]:
             raise ValueError("Workspace output directory was replaced")
         if self.path.parent != self._output or self.path.name != ".work-" + self._identity["token"]:
@@ -209,7 +227,7 @@ class RunWorkspace:
         pending = [self.path]
         while pending:
             parent = pending.pop()
-            _ancestors(parent)
+            _ancestors(parent, self._base)
             with os.scandir(parent) as entries:
                 for entry in entries:
                     child = Path(entry.path)
@@ -226,13 +244,13 @@ class RunWorkspace:
         files, directories = self._tree_entries()
         for path in files:
             self._verify_scratch()
-            _ancestors(path.parent)
+            _ancestors(path.parent, self._base)
             if not stat.S_ISREG(_metadata(path).st_mode):
                 raise ValueError(f"Workspace file was replaced: {path}")
             path.unlink()
         for path in sorted(directories, key=lambda item: len(item.parts), reverse=True):
             self._verify_scratch()
-            _ancestors(path)
+            _ancestors(path, self._base)
             path.rmdir()
         self._verify_scratch()
         (self.path / MARKER_NAME).unlink()

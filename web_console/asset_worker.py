@@ -340,11 +340,13 @@ def _preserve_firmware(project, output_dir):
     return artifacts
 
 
-def execute(asset_dir, project_dir, output, timeout=30, target_override=None, board=None):
+def execute(asset_dir, project_dir, output, timeout=30, target_override=None, board=None, *, trusted_root=None):
     """Execute in a disposable source copy; the supervising parent owns cleanup."""
     from execution.workspace import RunWorkspace
     output = Path(output).absolute()
-    workspace = RunWorkspace.load(output.parent) or RunWorkspace.create(output.parent)
+    workspace = (RunWorkspace.load(output.parent, trusted_root=trusted_root)
+                 or RunWorkspace.create(output.parent, trusted_root=trusted_root))
+    output = workspace.receipt_path.parent / output.name
     if not workspace.path.is_dir():
         raise ValueError('Execution workspace has already been reclaimed; create a new attempt')
     workspace.verify()

@@ -217,7 +217,8 @@ class AssetTests(unittest.TestCase):
              patch('web_console.asset_worker._idf_runtime', return_value=('python', {}, Path('/fixture/idf.py'))), \
              patch('web_console.asset_worker._idf_command', side_effect=lambda *args: calls.append(args)), \
              patch('web_console.asset_worker._serial_collect', side_effect=results):
-            report = execute(Path(self.temporary.name) / 'assets' / asset['id'], self.project, output, 900, board=board)
+            report = execute(Path(self.temporary.name) / 'assets' / asset['id'], self.project, output, 900,
+                             board=board, trusted_root=self.temporary.name)
         self.assertEqual([call[4] for call in calls], ['set-target', 'build', 'flash'])
         self.assertEqual(report['status'], 'FAIL')
         self.assertEqual(report['verification_scope'], 'board-serial')
@@ -301,7 +302,8 @@ class AssetTests(unittest.TestCase):
              patch('web_console.device_guard.verify_board', return_value={}), \
              patch('web_console.asset_worker._serial_collect', side_effect=interrupted):
             report = execute(Path(self.temporary.name) / 'assets' / asset['id'], self.project,
-                Path(self.temporary.name) / 'partial.json', 900, board={'port': 'COMTEST'})
+                Path(self.temporary.name) / 'partial.json', 900, board={'port': 'COMTEST'},
+                trusted_root=self.temporary.name)
         self.assertEqual(report['status'], 'ERROR')
         self.assertEqual(report['cases'][0]['comparison_status'], 'PASS')
         self.assertEqual(report['cases'][0]['status'], 'ERROR')

@@ -220,7 +220,8 @@ class DeviceGuardTests(unittest.TestCase):
             with patch.object(list_ports, 'comports', side_effect=lambda: connected), \
                  patch('web_console.asset_worker._idf_runtime', return_value=('python', {}, Path('/fixture/idf.py'))), \
                  patch('web_console.asset_worker._idf_command', side_effect=sdk_command):
-                report = execute(Path(temporary) / 'assets' / asset['id'], project, Path(temporary) / 'result.json', 900, board=board())
+                report = execute(Path(temporary) / 'assets' / asset['id'], project,
+                                 Path(temporary) / 'result.json', 900, board=board(), trusted_root=temporary)
             self.assertEqual(commands, ['set-target', 'build'])
             self.assertEqual(report['status'], 'ERROR')
             self.assertFalse(report['hardware_execution_attempted'])

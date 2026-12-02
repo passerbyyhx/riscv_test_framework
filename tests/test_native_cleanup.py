@@ -318,3 +318,47 @@ def test_owned_batch_cannot_escape_attempt_root(tmp_path):
     with pytest.raises(ValueError, match='contained'):
         NativeBuildCleanup(attempt, escaped)
     assert not escaped.exists()
+
+
+@pytest.mark.parametrize("outside_root", [False, True], ids=["in-root", "outside-root"])
+def test_trusted_base_alias_preserves_native_cleanup_boundary(tmp_path, outside_root):
+    import os
+
+    from execution.native_cleanup import NativeBuildCleanup
+
+    def link_directory(link, target):
+        if os.name == "nt":
+            import _winapi
+            _winapi.CreateJunction(str(target), str(link))
+        else:
+            link.symlink_to(target, target_is_directory=True)
+
+    physical_root = tmp_path / "physical-root"
+    physical_root.mkdir()
+    alias = tmp_path / "trusted-configured-root"
+    link_directory(alias, physical_root)
+
+    attempt = alias / "attempt"
+    destination = attempt / "native/batch"
+    # A report may spell an absolute artifact path using the configured alias
+    # even when the caller already canonicalized its attempt directory.
+    cleanup = NativeBuildCleanup(physical_root / "attempt",
+                                 physical_root / "attempt/native/batch", trusted_root=alias)
+    _, build = _fixture(destination)
+    retained = _write(build / "requested-retained.o")
+    result = cleanup.finish(allowed=True, reason="", artifacts=[{"path": str(retained)}])
+    assert result["status"] == "CLEANED"
+    assert retained.is_file()
+    assert not (build / "CMakeFiles/compiler.o").exists()
+
+    target = (tmp_path if outside_root else physical_root) / "link-target"
+    target.mkdir()
+    sentinel = target / "keep.txt"
+    sentinel.write_bytes(b"preserve")
+    linked = attempt / "linked"
+    link_directory(linked, target)
+    for unsafe_batch in (linked, linked / "batch"):
+        with pytest.raises(ValueError, match="Linked Native cleanup path"):
+            NativeBuildCleanup(attempt, unsafe_batch, trusted_root=alias)
+    assert list(target.iterdir()) == [sentinel]
+    assert sentinel.read_bytes() == b"preserve"
