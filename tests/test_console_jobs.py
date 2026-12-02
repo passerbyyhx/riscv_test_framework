@@ -144,7 +144,7 @@ def run_tests(data, context):
         with tempfile.TemporaryDirectory() as temporary:
             manager = JobManager(PROJECT, temporary, launch_workers=False)
             job_id = manager.submit_run({"mode": "demo"})["id"]
-            state_path = Path(temporary) / "jobs" / job_id / "state.json"
+            state_path = manager.jobs_dir / job_id / "state.json"
             read_text = Path.read_text
 
             for method, error in (
@@ -173,7 +173,7 @@ def run_tests(data, context):
         with tempfile.TemporaryDirectory() as temporary:
             manager = JobManager(PROJECT, temporary, launch_workers=False)
             job_id = manager.submit_run({"mode": "demo"})["id"]
-            state_path = Path(temporary) / "jobs" / job_id / "state.json"
+            state_path = manager.jobs_dir / job_id / "state.json"
             error = PermissionError(errno.EACCES, "persistent access denial")
             read_text = Path.read_text
             attempts = 0
@@ -199,7 +199,7 @@ def run_tests(data, context):
         with tempfile.TemporaryDirectory() as temporary:
             manager = JobManager(PROJECT, temporary, launch_workers=False)
             job_id = manager.submit_run({"mode": "demo"})["id"]
-            state_path = Path(temporary) / "jobs" / job_id / "state.json"
+            state_path = manager.jobs_dir / job_id / "state.json"
             read_text = Path.read_text
             reads = 0
 
@@ -217,6 +217,7 @@ def run_tests(data, context):
 
             with patch.object(Path, "read_text", conflict_once):
                 manager._reap(ExitedWorker(), state_path.parent)
+            self.assertEqual(reads, 2)
             finished = manager.get_job(job_id)
             self.assertEqual(finished["status"], "UNKNOWN")
             self.assertTrue(finished["reconciliation_required"])
