@@ -4,6 +4,7 @@ import json
 import pytest
 import re
 from pathlib import Path
+from unittest.mock import Mock
 import xml.etree.ElementTree as ET
 from common.models import BackendResult, TargetProfile, TestItem
 from common.registry import register
@@ -58,11 +59,16 @@ def test_real_run_elapsed_and_broken_console_are_retained(tmp_path, monkeypatch)
     plan = create_plan('fixture', TargetProfile('fixture', 'counting'), {'source':str(source)})
     def broken_console(event):
         raise BrokenPipeError('Console disconnected')
+    # Windows clocks can return the same tick across this fast fixture.
+    clock = Mock()
+    clock.monotonic.side_effect = (100.0, 100.25, 100.5)
+    monkeypatch.setattr('common.services.runs.time', clock)
     result = run_plan(plan, tmp_path / 'results', subscriber=broken_console)
     directory = Path(result['run_dir'])
     assert result['status'] == 'FAIL'
     assert 'BrokenPipeError' in result['event_delivery_warning']
-    assert result['end_to_end_elapsed_s'] >= result['execution_elapsed_s'] > 0
+    assert result['execution_elapsed_s'] == 0.25
+    assert result['end_to_end_elapsed_s'] == 0.5
     html = (directory / 'report.html').read_text()
     payload = json.loads(re.search(r'<script id="report-data" type="application/json">(.*?)</script>', html, re.S).group(1))
     assert payload['execution_elapsed_s'] == result['execution_elapsed_s']
