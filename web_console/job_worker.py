@@ -21,7 +21,7 @@ from common.services.runs import write_json
 from execution.lock import LockBusy, ResourceLock
 from execution.process import ProcessCleanupError
 from common.subprocesses import background_creation_flags, background_python_options
-from web_console.jobs import JobManager, utc_now
+from web_console.jobs import JobManager, read_job_state, utc_now
 
 
 class JobBlocked(RuntimeError):
@@ -36,7 +36,7 @@ class Journal:
     def __init__(self, directory):
         self.directory = Path(directory)
         self.path = self.directory / "state.json"
-        self.state = json.loads(self.path.read_text(encoding="utf-8"))
+        self.state = read_job_state(self.path)
         self.lock = threading.RLock()
         self.sequence = 0
         self.stop = threading.Event()
