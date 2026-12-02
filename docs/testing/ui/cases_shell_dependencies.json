@@ -1,0 +1,2692 @@
+{
+  "schema_version": "1.0",
+  "document_id": "UI-CASES-SHELL-DEPENDENCIES",
+  "features": [
+    {
+      "id": "F-SHELL-01",
+      "name": "真实导航、hash、页面历史与品牌入口",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/index.html:13",
+        "web_console/static/index.html:17",
+        "web_console/static/app.js:250",
+        "web_console/static/app.js:1458"
+      ],
+      "notes": "六个默认可见业务页。导航验证需核对页面内容、标题、breadcrumb、hash和活动项，不只检查链接存在。Skip link的#main与通用hash路由存在静态冲突风险，未实测、未判定缺陷。"
+    },
+    {
+      "id": "F-SHELL-02",
+      "name": "侧栏折叠、图标导航、偏好和动画",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:84",
+        "web_console/static/app.css:110",
+        "web_console/static/app.css:129",
+        "docs/UI_COMPONENTS.md:17"
+      ],
+      "notes": "桌面展开288px、折叠72px；动画180ms，footer需检查中间过程。≤700px切换横向导航；不要求通过脚本测量像素。"
+    },
+    {
+      "id": "F-SHELL-03",
+      "name": "外观切换与浏览器偏好",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/index.html:28",
+        "web_console/static/app.js:1460",
+        "web_console/static/app.js:1510"
+      ],
+      "notes": "Switch appearance真实切换后跨页和刷新验证；测试结束恢复原外观。"
+    },
+    {
+      "id": "F-SHELL-04",
+      "name": "七个当前可达help tooltip",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:32",
+        "web_console/static/app.js:43",
+        "web_console/static/index.html:48",
+        "web_console/static/index.html:50",
+        "web_console/static/index.html:51",
+        "web_console/static/index.html:52",
+        "web_console/static/index.html:118"
+      ],
+      "notes": "真实主机为Test source、Samples per case、Parallel boards、Automatic reconnect attempts、Automatic restart、Dependency profile、Task status and environment readiness，共7个。三项Action help定义没有对应HTML主机。历史隔离Blink十定义记录不能作为当前UI结果。"
+    },
+    {
+      "id": "F-SHELL-05",
+      "name": "键盘操作、可见焦点与Skip to workspace",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/index.html:13",
+        "web_console/static/index.html:16",
+        "web_console/static/app.css:1",
+        "web_console/static/app.js:250"
+      ],
+      "notes": "使用真实键盘路径检查可达性。仅浏览器检查不能代替完整辅助技术兼容性认证。"
+    },
+    {
+      "id": "F-SHELL-06",
+      "name": "响应式布局、文字和局部滚动",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.css:10",
+        "web_console/static/app.css:94",
+        "web_console/static/app.css:95",
+        "web_console/static/app.css:146",
+        "docs/UI_COMPONENTS.md:10",
+        "docs/UI_COMPONENTS.md:103",
+        "docs/TYPOGRAPHY_VALIDATION.md:3"
+      ],
+      "notes": "实际浏览器视口与缩放需记录；旧的隔离几何测量不作为当前用户浏览器通过证据。"
+    },
+    {
+      "id": "F-SHELL-07",
+      "name": "Refresh data真实数据刷新",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/index.html:33",
+        "web_console/static/app.js:1435",
+        "web_console/static/app.js:1461"
+      ],
+      "notes": "刷新真实列表和证据，不创建测试或维护任务；与浏览器重新加载静态界面资源分开。"
+    },
+    {
+      "id": "F-DEP-01",
+      "name": "四单项真实readiness",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/index.html:118",
+        "web_console/static/app.js:1238",
+        "web_console/dependencies.py:91",
+        "toolchains/manager.py:443"
+      ],
+      "notes": "Core、Native、Upstream、Console均需实际提交Check readiness、等待结果并与Activity核对。任务COMPLETED不等于环境READY。Upstream已有镜像时会运行临时容器版本探测，但不pull/build。"
+    },
+    {
+      "id": "F-DEP-02",
+      "name": "依赖证据、详情、轮询和profile隔离",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:1067",
+        "web_console/static/app.js:1231",
+        "web_console/static/app.js:1262",
+        "web_console/static/app.js:1293",
+        "web_console/static/app.js:578"
+      ],
+      "notes": "真实job ID、日志、events、metadata和各项检查应对应；无证据不能冒充通过。"
+    },
+    {
+      "id": "F-DEP-03",
+      "name": "All readiness、父任务与单项证据继承",
+      "scope": "enabled",
+      "source_refs": [
+        "docs/ALL_DEPENDENCIES.md:3",
+        "docs/ALL_DEPENDENCIES.md:24",
+        "web_console/static/app.js:1090",
+        "web_console/static/app.js:1192",
+        "web_console/dependencies.py:205"
+      ],
+      "notes": "服务advertise capability时可达；一个父Activity，四项readiness与operation独立，全部实际READY才aggregate READY。"
+    },
+    {
+      "id": "F-DEP-04",
+      "name": "安装准入、外部环境保护与忙碌拒绝",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:1210",
+        "web_console/dependencies.py:63",
+        "web_console/dependencies.py:95",
+        "web_console/dependencies.py:188"
+      ],
+      "notes": "只验证真实证据驱动的允许/禁用状态不能替代实际安装。Console不在UI安装；外部/无独占所有权和忙碌条件需真实形成。"
+    },
+    {
+      "id": "F-DEP-05",
+      "name": "Core或Native实际受管安装",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:1321",
+        "web_console/static/app.js:1332",
+        "web_console/dependencies.py:122"
+      ],
+      "notes": "预留真实安装后检用例；当前仅文档，未经后续明确授权不得执行或为测试刻意破坏已有环境。"
+    },
+    {
+      "id": "F-DEP-06",
+      "name": "All实际安装",
+      "scope": "conditional",
+      "source_refs": [
+        "docs/ALL_DEPENDENCIES.md:13",
+        "web_console/dependencies.py:205",
+        "toolchains/manager.py:382"
+      ],
+      "notes": "All安装可能触发Upstream镜像pull或源码build，UI没有按profile排除入口。用户限制Upstream不构建，当前阻断该执行；不能作为已覆盖。"
+    },
+    {
+      "id": "F-DEP-07",
+      "name": "清理确认、Cancel、Escape与过期证据保护",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/index.html:121",
+        "web_console/static/app.js:1114",
+        "web_console/static/app.js:1495"
+      ],
+      "notes": "真实清理准入仅Core/Native，要求完整新鲜readiness、独占所有权、精确目标和框架idle。Cancel/Escape只关闭对话框；确认后才提交清理。"
+    },
+    {
+      "id": "F-DEP-08",
+      "name": "实际确认清理与后检",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:1149",
+        "web_console/static/app.js:1334",
+        "web_console/static/index.html:121"
+      ],
+      "notes": "预留破坏性操作；当前不可执行。取消对话框通过不能代替目标实际删除、preserved事实和恢复验证。"
+    },
+    {
+      "id": "F-DEP-09",
+      "name": "依赖并发、重复提交和真实取消",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:1114",
+        "web_console/static/app.js:1214",
+        "web_console/static/app.js:1340",
+        "web_console/static/app.js:616",
+        "web_console/static/app.js:656",
+        "docs/ALL_DEPENDENCIES.md:24"
+      ],
+      "notes": "需要真实可观察活动窗口；任务过快完成、无并发前置时记录BLOCKED/未观察，禁止延迟注入或伪造结果。"
+    },
+    {
+      "id": "F-DEP-10",
+      "name": "旧服务All capability门控",
+      "scope": "conditional",
+      "source_refs": [
+        "docs/ALL_DEPENDENCIES.md:34",
+        "web_console/static/app.js:180",
+        "web_console/static/app.js:1321"
+      ],
+      "notes": "仅已有真实旧服务可复用；不得本次改服务、删除feature字段或解除DOM门控来构造。"
+    },
+    {
+      "id": "F-REC-01",
+      "name": "真实session连接和服务版本",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:173",
+        "web_console/static/app.js:193",
+        "web_console/static/app.js:1510"
+      ],
+      "notes": "通过正常页面加载观察连接、版本和数据；不读取或输出session token。"
+    },
+    {
+      "id": "F-REC-02",
+      "name": "真实断线和恢复",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:204",
+        "web_console/static/app.js:1241",
+        "web_console/static/app.js:1446"
+      ],
+      "notes": "只接受真实连接失败条件。可另行允许浏览器正常UI切换Offline；不伪造HTTP状态或通过脚本替换fetch。精确403自动重试不保证可通过允许UI形成。"
+    },
+    {
+      "id": "F-REC-03",
+      "name": "页面前后台切换后的更新",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:1446",
+        "web_console/static/app.js:1508"
+      ],
+      "notes": "轮询在document.hidden时暂停；回前台应重新更新真实任务，不创建重复任务。"
+    },
+    {
+      "id": "F-LIFE-01",
+      "name": "Stop console service与独立worker生命周期",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/index.html:127",
+        "web_console/static/app.js:1507"
+      ],
+      "notes": "必须作为最后维护窗口用例，已有恢复途径且另行授权才可执行。当前不停止或启动服务；仅看按钮不能算通过。"
+    },
+    {
+      "id": "F-DB-01",
+      "name": "默认关闭数据库的可见性和路由门控",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/settings.py:12",
+        "web_console/static/index.html:24",
+        "web_console/static/index.html:80",
+        "web_console/static/app.js:180",
+        "web_console/static/app.js:250",
+        "docs/DATABASE_FEATURE.md:3"
+      ],
+      "notes": "默认数据库UI隐藏，#database回Run，报告来源隐藏Test database；不检查已有连接或凭据。"
+    },
+    {
+      "id": "F-DB-02",
+      "name": "隐藏数据库完整连接、同步和history功能",
+      "scope": "disabled",
+      "source_refs": [
+        "docs/DATABASE_FEATURE.md:14",
+        "web_console/static/index.html:123",
+        "web_console/static/app.js:1354"
+      ],
+      "notes": "未列为当前可见UI验收。连接测试、保存、credential store、同步、history和restore仍是完整产品范围缺口；当前没有正常UI可达入口，不通过API或解除hidden补测。后续独立授权feature-on隔离环境后才另建原子用例。"
+    },
+    {
+      "id": "F-DEP-11",
+      "name": "Upstream实际预置镜像安装",
+      "scope": "conditional",
+      "source_refs": [
+        "toolchains/manager.py:382",
+        "toolchains/manager.py:601",
+        "web_console/dependencies.py:196"
+      ],
+      "notes": "当前不可执行。未来批次授权覆盖安装且暂缓明确解除后，仅在既有受信预置digest镜像pull模式可证实且不构建源码时执行；若只能build或无法从允许来源确定模式，则BLOCKED。"
+    },
+    {
+      "id": "F-DEP-12",
+      "name": "真实安装失败的诊断与后检",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:1244",
+        "web_console/static/app.js:1247",
+        "web_console/dependencies.py:231"
+      ],
+      "notes": "使用获准受管目标上真实发生的网络、下载或工具故障，不伪造后端失败。若没有自然故障条件则BLOCKED。检查失败事实、部分变更后的实际readiness及重复提交控制。"
+    }
+  ],
+  "test_data": [
+    {
+      "id": "TD-SHELL-01",
+      "description": "当前真实浏览器入口和可见页面基线",
+      "preparation": "未来执行开始时只从用户已打开的项目控制台读取URL、可见版本、当前页、主题、折叠状态、缩放与视口；不打开私人配置或凭据。",
+      "oracle": "截图与测试运行记录；当前没有采集或准备。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-SHELL-02",
+      "description": "导航和布局视口集合",
+      "preparation": "未来通过正常浏览器窗口调整或浏览器自带响应式UI取得预登记viewport参数：1920、1280、701、700、390、370、369px；记录实际viewport。无法取得的参数实例记BLOCKED，不从冻结分母移除，不用近似窗口外尺寸冒充。",
+      "oracle": "实际页面可见性、横向滚动、卡片列数和控件可达性；禁止JS尺寸注入。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-SHELL-03",
+      "description": "七个真实help触发器清单",
+      "preparation": "未来从Run tests和Dependencies找到七个真实问号触发器；不创建三个不存在的Action help主机。",
+      "oracle": "各字段标签及app.js HELP定义对应的实际文本。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-SHELL-04",
+      "description": "只读列表刷新基线",
+      "preparation": "未来从真实UI记录已显示Activity/job ID、Reports条目和Devices显示状态；不为刷新测试创建硬件或任务。",
+      "oracle": "刷新前后同一真实记录及未出现新run/maintenance任务。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-01",
+      "description": "四单项自然存在的真实环境",
+      "preparation": "使用现有Core/Native/Upstream/Console状态；未来只通过各profile的Check readiness形成证据，不预设READY、不安装或修复。",
+      "oracle": "新维护job ID、实际readiness、检查项和Activity详情。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-02",
+      "description": "支持All capability的真实服务",
+      "preparation": "未来在当前服务正常UI确认All dependencies可见且可选；若无该能力直接BLOCKED，不修改feature或DOM。",
+      "oracle": "一个父job和四profile真实结果。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-03",
+      "description": "可打开清理确认但不删除的独占Core/Native环境",
+      "preparation": "未来先真实检查；仅当profile为Core或Native、框架idle、完整证据loaded、owned=true、can_clear=true且有精确clear target时可用。前置不成立则BLOCKED，不通过安装/改所有权制造条件。",
+      "oracle": "清理前后同一路径、所有权、readiness，以及Activity无clear任务；仅UI可观察保全，不是文件逐字节证明。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-04",
+      "description": "真实活动窗口和框架忙碌条件",
+      "preparation": "未来仅用允许的真实Check readiness或已授权Offline console self-test形成活动任务；可使用第二真实UI页面发起独立允许任务。若任务太快则记录未形成，不加延时/不伪造后台。",
+      "oracle": "Activity中实际ACTIVE任务、对应依赖按钮状态和最终任务数量。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-05",
+      "description": "自然采用的外部或无独占所有权环境",
+      "preparation": "未来仅在现有readiness自然报告external/unowned时使用；不读取配置内容、不篡改receipt或环境路径来构造。",
+      "oracle": "readiness ownership、can_install、can_clear和实际UI拒绝状态。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-06",
+      "description": "另行授权的缺失受管安装条件",
+      "preparation": "当前不准备。未来需要用户另行允许Core/Native实际安装、存在真实eligible missing依赖且无外部环境风险；不先破坏正常环境制造缺失。",
+      "oracle": "安装job、diagnostics、后检真实readiness、Activity和保留失败信息。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-07",
+      "description": "All安装条件及Upstream禁止构建约束",
+      "preparation": "当前不准备且受阻。All install可能pull/build Upstream，不能从UI排除；在用户约束不变时不形成执行条件。",
+      "oracle": "明确BLOCKED记录和未执行安装；不能以按钮可见作为安装验收。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-08",
+      "description": "另行授权的可删除独占环境及恢复计划",
+      "preparation": "当前不准备。未来单独允许真实Core/Native删除且确认精确目标、保留范围和恢复途径后才可用；不得用现有用户环境临时造前置。",
+      "oracle": "UI实际removed/preserved证据、后检、Activity和经批准的恢复结果。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-09",
+      "description": "已有真实不支持All的旧服务",
+      "preparation": "当前不准备。仅用户已提供正常运行的真实旧服务时复用其浏览器入口；不安装或启动另一服务、不改health/session。",
+      "oracle": "All选项实际隐藏；四单项正常可用。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-REC-01",
+      "description": "真实断线与可恢复的浏览器连接条件",
+      "preparation": "当前不准备。未来另行允许后，可通过浏览器正常UI的Network Offline切换真实失败并恢复Online，或利用实际自然断线；不得请求替身、改响应、注入fetch或停止服务来替代本前置。",
+      "oracle": "连接指示、真实请求失败呈现、保留证据、恢复后的同job结果。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-REC-02",
+      "description": "可在后台完成的真实允许任务",
+      "preparation": "未来使用已获准的readiness检查或既有允许任务，记录job ID后切到已有其他浏览器页再回来；不启动硬件执行。",
+      "oracle": "同job在前台恢复后显示实际终态且无重复提交。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-LIFE-01",
+      "description": "另行授权的服务维护和正常恢复入口",
+      "preparation": "当前不准备。未来需用户另行授权Stop，业务已空闲并由用户确认既有正式launcher恢复途径；本轮不启动/停止服务。",
+      "oracle": "服务停止后的真实不可连接和正常恢复后的session版本、页面数据。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-LIFE-02",
+      "description": "允许跨console停机的真实独立worker",
+      "preparation": "当前不准备。未来仅另行允许的真实独立worker且足够长可观察时，记录job ID；正式恢复服务由用户按既有入口完成，不通过脚本代建结果。",
+      "oracle": "同worker跨console停止仍继续、恢复后最终事件和结果连续。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DB-01",
+      "description": "默认database关闭的正常服务",
+      "preparation": "未来从当前正常UI检查默认门控；不读取连接/凭据、不开启feature，不创建数据库。",
+      "oracle": "导航和Source选项隐藏、#database回Run、刷新后仍隐藏。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-10",
+      "description": "当前禁止构建约束下可证实的预置Upstream镜像安装路径",
+      "preparation": "当前不准备。未来只有执行批次覆盖Upstream安装且暂缓已解除、Linux engine真实可用、现有环境使用受信的digest-pinned预置镜像，并能从已有获准运行说明/正常UI证据确认只pull不build时可用；不读取私人配置、不改配置制造条件。无此证据则BLOCKED。",
+      "oracle": "真实install job、pull而非build的实际阶段/日志、工具版本后检和Activity一致；镜像不存在或网络故障如实失败。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-11",
+      "description": "获准受管安装中自然发生的真实故障",
+      "preparation": "当前不准备。未来在批次授权覆盖的Core或Native独占受管目标及已确认恢复范围内，只有真实下载、网络或工具错误自然存在或自然发生时使用；不改系统权限、不破坏环境、不篡改下载源、不伪造HTTP/工具退出码。不能形成时BLOCKED。",
+      "oracle": "真实失败job、错误原因和日志、失败后的实际readiness；即使后检READY也保留安装失败事实。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEP-12",
+      "description": "获准All实际安装的可观察中途取消窗口",
+      "preparation": "当前不准备。未来批次覆盖All安装且安装暂缓明确解除，并满足Upstream不构建限制或相关限制已明确解除；需真实eligible missing受管项和足够长的真实安装窗口。只使用正常UI，不注入延时或造假任务。",
+      "oracle": "真实All父install job取消请求、实际安全边界终态、已尝试profile实际后检、未处理NOT_RUN及保留日志；可能留下部分安装副作用。",
+      "availability": "NOT_PREPARED"
+    }
+  ],
+  "cases": [
+    {
+      "id": "UI-SHELL-001",
+      "revision": 1,
+      "title": "六个可见导航页实际切换",
+      "feature_ids": [
+        "F-SHELL-01"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "控制台通过当前真实浏览器入口正常连接。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01"
+      ],
+      "steps": [
+        {
+          "action": "依次点击Run tests、Activity、Reports、Devices & models、Test assets、Dependencies；每次等待页面实际数据或明确空状态。",
+          "expected": "只有目标view可见，未出现永久Loading、空白覆盖或其他view叠加。",
+          "evidence": "每页截图，记录目标页和实际加载/空状态。"
+        },
+        {
+          "action": "每页核对地址hash、页面h1、breadcrumb、浏览器标题和活动导航项。",
+          "expected": "五处指向同一功能页；返回前页后业务内容仍可正常显示。",
+          "evidence": "逐页记录hash和五处对应值。"
+        }
+      ],
+      "postconditions": [
+        "不产生run、安装、清理或数据库任务。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-002",
+      "revision": 1,
+      "title": "品牌入口返回Run tests",
+      "feature_ids": [
+        "F-SHELL-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "已正常显示Dependencies页。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01"
+      ],
+      "steps": [
+        {
+          "action": "点击左上RISC-V Tests品牌或折叠状态RV标志。",
+          "expected": "实际转到Run tests，hash为#run，h1与breadcrumb同步。",
+          "evidence": "点击前后页面和地址截图。"
+        },
+        {
+          "action": "使用左侧Dependencies再返回原页。",
+          "expected": "Dependencies内容能正常显示；品牌导航未创建新任务。",
+          "evidence": "原依赖证据/空状态与Activity记录对照。"
+        }
+      ],
+      "postconditions": [
+        "仅改变当前页面。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-003",
+      "revision": 1,
+      "title": "页面hash重新加载和浏览器历史",
+      "feature_ids": [
+        "F-SHELL-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "Activity和Dependencies可从真实UI到达。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01"
+      ],
+      "steps": [
+        {
+          "action": "从Activity转Dependencies，使用浏览器Back，再Forward。",
+          "expected": "每次hash、标题、活动项和实际页面均与历史目标一致。",
+          "evidence": "两次历史操作的地址和页面截图。"
+        },
+        {
+          "action": "在#dependencies用浏览器Reload，等待session和数据加载。",
+          "expected": "仍打开Dependencies并恢复真实已有依赖证据，不重复创建检查任务。",
+          "evidence": "刷新后页面及Activity同job ID对照。"
+        }
+      ],
+      "postconditions": [
+        "原维护任务不因reload被重新提交。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-004",
+      "revision": 1,
+      "title": "未知hash安全回退",
+      "feature_ids": [
+        "F-SHELL-01"
+      ],
+      "priority": "P2",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "当前服务页面可正常加载。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01"
+      ],
+      "steps": [
+        {
+          "action": "通过浏览器地址栏将同一控制台地址片段改为#ui-invalid-view并访问。",
+          "expected": "显示Run tests作为未知view回退；不显示空页面或隐藏的database。",
+          "evidence": "实际地址、h1、breadcrumb、活动导航截图。"
+        },
+        {
+          "action": "点击Dependencies，再用正常导航返回Run tests。",
+          "expected": "路由仍可继续工作，无导航卡死。",
+          "evidence": "后续两页实际内容截图。"
+        }
+      ],
+      "postconditions": [
+        "hash可能保留未知值直到下一次正常导航；不把未知hash必须改写为#run作为额外要求。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-005",
+      "revision": 1,
+      "title": "折叠侧栏后的真实图标导航",
+      "feature_ids": [
+        "F-SHELL-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "accessibility"
+      ],
+      "preconditions": [
+        "实际viewport宽度大于700px。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01",
+        "TD-SHELL-02"
+      ],
+      "steps": [
+        {
+          "action": "在Dependencies点击Collapse sidebar，悬停或键盘聚焦折叠后的Activity图标。",
+          "expected": "保留RV、导航图标、连接点、外观图标和Expand sidebar；Activity有可辨名称提示。",
+          "evidence": "折叠状态与图标提示截图。"
+        },
+        {
+          "action": "点击Activity图标，再点击Expand sidebar。",
+          "expected": "实际Activity内容加载，展开后标签恢复且当前项仍是Activity。",
+          "evidence": "实际导航结果和展开后的当前项截图。"
+        }
+      ],
+      "postconditions": [
+        "业务数据不因折叠而改变。"
+      ],
+      "cleanup": [
+        "恢复开始时侧栏状态。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-006",
+      "revision": 1,
+      "title": "侧栏偏好跨页面和reload保留",
+      "feature_ids": [
+        "F-SHELL-02"
+      ],
+      "priority": "P2",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "桌面宽度且浏览器允许正常本地偏好保存。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01"
+      ],
+      "steps": [
+        {
+          "action": "将侧栏切换为与基线相反状态，导航到另一个可见业务页。",
+          "expected": "侧栏保持所选状态，导航实际可用。",
+          "evidence": "导航前后侧栏截图。"
+        },
+        {
+          "action": "浏览器Reload，等待页面加载，然后再次切换侧栏。",
+          "expected": "偏好在此浏览器保留；仍可再次切换，不出现无法展开状态。",
+          "evidence": "刷新前后状态与再次切换证据。"
+        }
+      ],
+      "postconditions": [
+        "不声明已验证localStorage失败分支；没有正常UI形成失败条件时该分支未覆盖。"
+      ],
+      "cleanup": [
+        "恢复原侧栏偏好。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-007",
+      "revision": 1,
+      "title": "侧栏展开折叠中间帧footer稳定",
+      "feature_ids": [
+        "F-SHELL-02"
+      ],
+      "priority": "P2",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "桌面宽度、页面可完整看到侧栏底部。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01",
+        "TD-SHELL-02"
+      ],
+      "steps": [
+        {
+          "action": "连续执行一次折叠和展开，使用正常屏幕录制或连续截图记录完整动画过程。",
+          "expected": "workspace随侧栏移动；toggle与导航图标高度稳定；footer、连接点、外观图标过程中不被文字换行顶起。",
+          "evidence": "包含动画中间过程的录制或连续截图，不能只用终点截图。"
+        },
+        {
+          "action": "动画结束后分别滚动业务页、再次操作导航和外观入口。",
+          "expected": "控件保持可用，无重叠、裁切导致不可点或异常页级横向滚动。",
+          "evidence": "终态页面和实际操作结果截图。"
+        }
+      ],
+      "postconditions": [
+        "仅浏览器可视判断，不宣称脚本像素采样覆盖。"
+      ],
+      "cleanup": [
+        "恢复原侧栏状态。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-008",
+      "revision": 1,
+      "title": "Switch appearance切换及偏好保留",
+      "feature_ids": [
+        "F-SHELL-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "桌面侧栏底部Switch appearance可达。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01"
+      ],
+      "steps": [
+        {
+          "action": "点击Switch appearance，检查Dependencies状态、按钮和日志，再导航Activity。",
+          "expected": "实际主题切换，文本、焦点、状态和日志仍可读，跨页保持。",
+          "evidence": "两页主题截图。"
+        },
+        {
+          "action": "浏览器Reload并等待数据恢复，再切回基线主题。",
+          "expected": "所选主题在reload后保持，切回后恢复基线且业务记录不变。",
+          "evidence": "reload后和恢复后的截图。"
+        }
+      ],
+      "postconditions": [
+        "无新业务任务。"
+      ],
+      "cleanup": [
+        "恢复开始时主题。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-009",
+      "revision": 1,
+      "title": "七个真实tooltip的hover和focus内容",
+      "feature_ids": [
+        "F-SHELL-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "accessibility"
+      ],
+      "preconditions": [
+        "Run tests与Dependencies正常可达。"
+      ],
+      "data_ids": [
+        "TD-SHELL-03"
+      ],
+      "steps": [
+        {
+          "action": "依次找到Test source、Samples per case、Parallel boards、Automatic reconnect attempts、Automatic restart的问号，以及Dependencies的两个问号；逐个hover。",
+          "expected": "七个实际help均显示与标签一致的说明；不存在的Action help主机不计入当前可达触发器。",
+          "evidence": "七项标签和实际说明对应截图/记录。"
+        },
+        {
+          "action": "移开指针，使用Tab逐个聚焦相应问号，再移焦到正常控件。",
+          "expected": "focus可打开帮助，失焦关闭；问号不切换旁边switch或提交表单。",
+          "evidence": "键盘focus与字段/开关未被改变的证据。"
+        }
+      ],
+      "postconditions": [
+        "未更改任何运行参数或switch。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-010",
+      "revision": 1,
+      "title": "tooltip固定、重复点击和三种关闭方式",
+      "feature_ids": [
+        "F-SHELL-04"
+      ],
+      "priority": "P2",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "accessibility"
+      ],
+      "preconditions": [
+        "Dependency profile help可见。"
+      ],
+      "data_ids": [
+        "TD-SHELL-03"
+      ],
+      "steps": [
+        {
+          "action": "点击问号固定tooltip，移开指针，再点击同一问号。",
+          "expected": "固定后可继续阅读；第二次点击关闭，业务选择不变。",
+          "evidence": "两次点击前后tooltip与profile截图。"
+        },
+        {
+          "action": "再次打开，分别用Escape和外部非业务空白处点击关闭；然后从一个help移到另一个help。",
+          "expected": "两种关闭均有效，同一时刻不残留多个旧tooltip。",
+          "evidence": "Escape、外部点击和切换help后的截图。"
+        }
+      ],
+      "postconditions": [
+        "没有启动dependency操作。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-011",
+      "revision": 1,
+      "title": "长tooltip在窄视口的可读和关闭",
+      "feature_ids": [
+        "F-SHELL-04"
+      ],
+      "priority": "P2",
+      "suite": "Extended",
+      "types": [
+        "boundary",
+        "accessibility"
+      ],
+      "preconditions": [
+        "可以通过正常浏览器UI取得约390px窄视口。"
+      ],
+      "data_ids": [
+        "TD-SHELL-02",
+        "TD-SHELL-03"
+      ],
+      "steps": [
+        {
+          "action": "在窄视口打开Task status and environment readiness说明，正常滚动tooltip到末尾。",
+          "expected": "说明保持在viewport可读范围，所有段落和状态定义可达到，不因截断丢失Clear说明。",
+          "evidence": "tooltip顶部和末尾截图，记录实际viewport。"
+        },
+        {
+          "action": "关闭后重新打开，滚动页面或通过正常窗口resize。",
+          "expected": "浮层正确关闭，不留固定位置残影；Dependencies仍可继续操作。",
+          "evidence": "滚动/resize后页面和后续正常选择profile的证据。"
+        }
+      ],
+      "postconditions": [
+        "不通过脚本设置tooltip位置或尺寸。"
+      ],
+      "cleanup": [
+        "恢复原窗口大小和缩放。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-012",
+      "revision": 1,
+      "title": "Skip to workspace保留当前业务页",
+      "feature_ids": [
+        "F-SHELL-01",
+        "F-SHELL-05"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "accessibility",
+        "negative"
+      ],
+      "preconditions": [
+        "已显示Dependencies且当前焦点可通过正常Tab返回文档开头。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01"
+      ],
+      "steps": [
+        {
+          "action": "用键盘Tab聚焦Skip to workspace，记录当前Dependencies，再按Enter。",
+          "expected": "跳过侧栏进入当前workspace；当前业务页应仍为Dependencies，不应意外切回Run tests。",
+          "evidence": "操作前后h1、hash、焦点/滚动位置截图。"
+        },
+        {
+          "action": "继续Tab到当前workspace首个可交互控件并操作profile选择。",
+          "expected": "焦点路径可继续完成当前页工作，不陷入隐藏页或失去焦点。",
+          "evidence": "后续键盘到达控件及实际选择结果。"
+        }
+      ],
+      "postconditions": [
+        "静态风险：href=#main会被通用hash路由解释为未知页并回退Run；当前未实测，不预填FAIL。"
+      ],
+      "cleanup": [
+        "恢复原页面。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-013",
+      "revision": 1,
+      "title": "键盘可达、焦点和禁用控件语义",
+      "feature_ids": [
+        "F-SHELL-05"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "accessibility"
+      ],
+      "preconditions": [
+        "控制台正常连接；未打开模态dialog。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01"
+      ],
+      "steps": [
+        {
+          "action": "只用Tab、Shift+Tab、Enter、Space遍历可见导航、Refresh data、profile select、help与details。",
+          "expected": "焦点可见且顺序符合页面；导航和details实际生效，没有键盘死路。",
+          "evidence": "键盘路径记录和关键焦点截图。"
+        },
+        {
+          "action": "观察disabled安装/清理和Automatic restart；以正常键盘尝试到达和激活。",
+          "expected": "禁用控件不能触发业务操作；帮助按钮仍与其字段独立可达。",
+          "evidence": "Activity无新操作记录及字段状态证据。"
+        }
+      ],
+      "postconditions": [
+        "不解除disabled，不通过快捷键绕过准入。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-014",
+      "revision": 1,
+      "title": "700px导航断点边界",
+      "feature_ids": [
+        "F-SHELL-02",
+        "F-SHELL-06"
+      ],
+      "priority": "P2",
+      "suite": "Extended",
+      "types": [
+        "boundary"
+      ],
+      "preconditions": [
+        "可取得约701px与700px真实viewport。"
+      ],
+      "data_ids": [
+        "TD-SHELL-02"
+      ],
+      "steps": [
+        {
+          "action": "在701px桌面状态折叠侧栏，再将viewport调整至700px。",
+          "expected": "700px使用横向可滚动导航，桌面toggle隐藏；main不保留桌面空白侧栏偏移。",
+          "evidence": "两侧断点截图和实际viewport记录。"
+        },
+        {
+          "action": "横向滚动导航并进入Dependencies，再回到701px展开。",
+          "expected": "所有六页入口可到达；回桌面后偏好和展开入口有效，不发生内容被rail覆盖。",
+          "evidence": "窄屏实际导航结果和回桌面截图。"
+        }
+      ],
+      "postconditions": [
+        "不以窗口外尺寸代替记录的viewport。"
+      ],
+      "cleanup": [
+        "恢复原viewport和侧栏状态。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-015",
+      "revision": 1,
+      "title": "instruction grid桌面、手机和窄手机布局",
+      "feature_ids": [
+        "F-SHELL-06"
+      ],
+      "priority": "P2",
+      "suite": "Extended",
+      "types": [
+        "boundary"
+      ],
+      "preconditions": [
+        "Run tests中真实instruction catalog已加载；只观察不启动run。"
+      ],
+      "data_ids": [
+        "TD-SHELL-02"
+      ],
+      "steps": [
+        {
+          "action": "分别在预登记1920px、1280px桌面和390px手机viewport查看instruction cards；无法取得的实例记BLOCKED，不缩减参数集。",
+          "expected": "桌面呈多列；390px采用两列；编号、instruction、case count顺序正确，文字不为塞入一行而缩小。",
+          "evidence": "各viewport卡片截图与实际尺寸。"
+        },
+        {
+          "action": "调整到370px再到369px，滚动检查首末卡片。",
+          "expected": "≤370px窄手机采用单列；卡片内容和checkbox可达，无页面横向溢出或首末卡片丢失。",
+          "evidence": "边界和首末卡片截图。"
+        }
+      ],
+      "postconditions": [
+        "不改变组选项，不以静态CSS通过替代浏览器布局证据。"
+      ],
+      "cleanup": [
+        "恢复原viewport。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-016",
+      "revision": 1,
+      "title": "Refresh data刷新真实记录且不产生新任务",
+      "feature_ids": [
+        "F-SHELL-07"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "已有可识别的真实列表记录或明确空状态。"
+      ],
+      "data_ids": [
+        "TD-SHELL-04"
+      ],
+      "steps": [
+        {
+          "action": "记录当前Activity最新job及Reports/Devices可见基线，点击顶部Refresh data并等待忙碌态结束。",
+          "expected": "按钮恢复可用；实际数据/空状态完成刷新，无永久busy；错误若存在应明示而非全局假成功。",
+          "evidence": "刷新前后数据和按钮状态截图。"
+        },
+        {
+          "action": "进入Activity核对任务数量及最新ID，再回Dependencies。",
+          "expected": "未因Refresh data新增run、check、install或clear任务；已有依赖证据仍对应原job。",
+          "evidence": "Activity前后ID与Dependencies metadata对照。"
+        }
+      ],
+      "postconditions": [
+        "Refresh data不是浏览器Reload；不宣称已加载新静态资源。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-SHELL-017",
+      "revision": 1,
+      "title": "200%缩放后的workspace与局部滚动",
+      "feature_ids": [
+        "F-SHELL-06",
+        "F-SHELL-05"
+      ],
+      "priority": "P2",
+      "suite": "Extended",
+      "types": [
+        "boundary",
+        "accessibility"
+      ],
+      "preconditions": [
+        "可通过正常浏览器菜单调整缩放；依赖证据或列表有足够内容。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01",
+        "TD-SHELL-02"
+      ],
+      "steps": [
+        {
+          "action": "记录基线缩放，通过浏览器正常菜单设为200%，检查导航、profile、按钮、日志和details。",
+          "expected": "文字、标签和动作仍可读可达；必要表格/日志在局部容器滚动，页面不出现无法到达的操作。",
+          "evidence": "缩放值与关键内容截图。"
+        },
+        {
+          "action": "键盘展开长details并滚动至末尾，再恢复原缩放。",
+          "expected": "内容末尾与主要操作可达；恢复后业务数据与选择保持。",
+          "evidence": "末尾内容和恢复后的页面证据。"
+        }
+      ],
+      "postconditions": [
+        "不宣称已覆盖屏幕阅读器或所有浏览器平台。"
+      ],
+      "cleanup": [
+        "恢复基线缩放、viewport。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-001",
+      "revision": 1,
+      "title": "Core framework真实readiness与Activity一致",
+      "feature_ids": [
+        "F-DEP-01",
+        "F-DEP-02"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "服务连接；无维护变更占用。"
+      ],
+      "data_ids": [
+        "TD-DEP-01"
+      ],
+      "steps": [
+        {
+          "action": "选择Core framework，点击Check readiness，等待新任务达到真实终态。",
+          "expected": "创建真实core check job；页面分别显示Task status和Environment readiness；不得把COMPLETED自动解释为READY。",
+          "evidence": "开始、进行中如可观察、终态截图及metadata job ID。"
+        },
+        {
+          "action": "展开实际checks与Dependency result metadata，再点View activities并打开同ID。",
+          "expected": "profile、实际检查结果、任务终态、阶段和events与同job相符；缺失组件如实显示。",
+          "evidence": "Dependencies与Activity同job的对应证据。"
+        }
+      ],
+      "postconditions": [
+        "仅创建检查job、日志和events；不安装/删除环境。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-002",
+      "revision": 1,
+      "title": "Native board execution真实readiness与所有权事实",
+      "feature_ids": [
+        "F-DEP-01",
+        "F-DEP-02"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "当前环境允许readiness探测，不打开serial或执行硬件测试。"
+      ],
+      "data_ids": [
+        "TD-DEP-01"
+      ],
+      "steps": [
+        {
+          "action": "选择Native board execution，点击Check readiness，等待终态。",
+          "expected": "真实native检查完成或显示明确失败原因；环境NOT_READY也是有效结果，不自动修复。",
+          "evidence": "native job ID、实际readiness与检查项截图。"
+        },
+        {
+          "action": "查看Environment paths、ownership、Install permitted、Clear permitted等实际有记录字段，再在Activity打开同job。",
+          "expected": "SDK/工具/Python事实来自本任务；无记录字段不捏造；Activity状态和日志一致。",
+          "evidence": "字段证据与同job Activity对照。"
+        }
+      ],
+      "postconditions": [
+        "不执行编译、刷写、serial连接或安装。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-003",
+      "revision": 1,
+      "title": "Upstream ACT4真实检查遵守不构建限制",
+      "feature_ids": [
+        "F-DEP-01",
+        "F-DEP-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "用户允许Upstream版本探测；当前不允许构建镜像。"
+      ],
+      "data_ids": [
+        "TD-DEP-01"
+      ],
+      "steps": [
+        {
+          "action": "选择Upstream ACT4，仅点击Check readiness，等待实际结果。",
+          "expected": "真实检查Linux container engine和已有镜像工具版本；无镜像时如实NOT_READY，不自动pull或build。",
+          "evidence": "检查项、reason、diagnostics和metadata job ID。"
+        },
+        {
+          "action": "在Activity核对同job行动为check，并查看实际可用worker/diagnostics证据。",
+          "expected": "没有install/pull/build阶段；已有镜像可能出现docker run --rm --pull=never临时容器探测，不能误称完全不运行容器。",
+          "evidence": "同job action、阶段和实际记录的命令证据；无记录时写明证据边界。"
+        }
+      ],
+      "postconditions": [
+        "不点击Install；不安装Docker/WSL；不读取用户配置补证据。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "若用户进一步限制不运行任何容器，本例及All check需BLOCKED。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-004",
+      "revision": 1,
+      "title": "Console environment真实检查与禁止安装清理",
+      "feature_ids": [
+        "F-DEP-01",
+        "F-DEP-04",
+        "F-DEP-07"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "当前console正常运行。"
+      ],
+      "data_ids": [
+        "TD-DEP-01"
+      ],
+      "steps": [
+        {
+          "action": "选择Console environment，点击Check readiness，等待真实终态并打开Activity同job。",
+          "expected": "实际检查console运行环境，readiness和Activity相符；显示launcher维护解释。",
+          "evidence": "ui profile、readiness、reason和Activity同job证据。"
+        },
+        {
+          "action": "核对Install managed dependencies与Clear installed dependencies，用正常鼠标/键盘尝试激活禁用动作。",
+          "expected": "两者均不可执行，无install/clear任务；不能删除正在使用的console环境。",
+          "evidence": "禁用状态和Activity无新增变更任务对照。"
+        }
+      ],
+      "postconditions": [
+        "未修改console运行环境。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-005",
+      "revision": 1,
+      "title": "依赖details在真实轮询更新中保持可读",
+      "feature_ids": [
+        "F-DEP-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "accessibility"
+      ],
+      "preconditions": [
+        "真实依赖检查存在足够日志/检查项；可观察更新窗口。"
+      ],
+      "data_ids": [
+        "TD-DEP-01"
+      ],
+      "steps": [
+        {
+          "action": "在真实check运行期间展开Technical details、Full dependency diagnostics、Worker stdout and stderr、Persisted task events及Dependency result metadata；聚焦并滚动一个长输出。",
+          "expected": "各输出有明确来源，无输出时明确说明，不伪造日志。",
+          "evidence": "展开面板、来源名称、同job ID和输出截图。"
+        },
+        {
+          "action": "保持该面板等待真实轮询更新，再使用键盘继续阅读。",
+          "expected": "同job更新不意外折叠、不抢走日志焦点或重置阅读位置；新job不错误复用旧check披露内容。",
+          "evidence": "更新前后面板开合、滚动位置与焦点录制/截图。"
+        }
+      ],
+      "postconditions": [
+        "未产生额外变更任务。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "没有可观察轮询或长输出时相关断言BLOCKED，不注入日志或延迟。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-006",
+      "revision": 1,
+      "title": "四profile证据隔离与新检查替换",
+      "feature_ids": [
+        "F-DEP-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "四单项已有真实检查终态。"
+      ],
+      "data_ids": [
+        "TD-DEP-01"
+      ],
+      "steps": [
+        {
+          "action": "依次切换四单项并记录各自metadata job ID、profile和readiness。",
+          "expected": "证据对应所选profile，不串用其他单项结果。",
+          "evidence": "四项ID/profile/readiness对照表。"
+        },
+        {
+          "action": "在Core发起一次新的Check readiness，完成后切到Native再回Core。",
+          "expected": "Core显示新job；Native保留其原实际证据，不被Core覆盖。",
+          "evidence": "新旧Core ID及Native不变证据。"
+        }
+      ],
+      "postconditions": [
+        "只新增一次core check任务。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-007",
+      "revision": 1,
+      "title": "All dependencies真实四项聚合检查",
+      "feature_ids": [
+        "F-DEP-03"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "All dependencies由真实服务advertise且UI可选；允许Upstream版本探测。"
+      ],
+      "data_ids": [
+        "TD-DEP-02"
+      ],
+      "steps": [
+        {
+          "action": "选择All dependencies，点击Check readiness并等待真实终态。",
+          "expected": "产生一个父maintenance job；四项均有真实readiness/action行，不因某项缺失或失败隐藏剩余profile。",
+          "evidence": "父job ID、四项状态和整体状态截图。"
+        },
+        {
+          "action": "逐项核对Core、Native、Upstream、Console行，再到Activity打开父job。",
+          "expected": "每行readiness和operation outcome独立；只有四项均实际READY才整体READY；Activity同父ID、阶段和日志一致，无捏造子job。",
+          "evidence": "四行与父Activity详情对照。"
+        }
+      ],
+      "postconditions": [
+        "仅检查和临时版本探测，不安装、pull、build或删除。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-008",
+      "revision": 1,
+      "title": "较新All证据继承与更新单项覆盖",
+      "feature_ids": [
+        "F-DEP-03",
+        "F-DEP-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "先有真实单项检查，再有时间较新的完整All check。"
+      ],
+      "data_ids": [
+        "TD-DEP-01",
+        "TD-DEP-02"
+      ],
+      "steps": [
+        {
+          "action": "All check完成后逐个选择四单项，查看readiness、Evidence source与metadata。",
+          "expected": "各单项显示All中相应实际结果，提示共享父job/log，旧权限不继续作为当前证据。",
+          "evidence": "All四行与各单项同父ID对应记录。"
+        },
+        {
+          "action": "再单独检查Core并等待终态；查看Core和另一个单项。",
+          "expected": "Core切换到自己的较新job；另一个单项仍来自All，不混用旧新事实。",
+          "evidence": "较新Core ID与其余All来源对照。"
+        }
+      ],
+      "postconditions": [
+        "只新增允许的check任务。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-009",
+      "revision": 1,
+      "title": "外部或无所有权环境拒绝安装与清理",
+      "feature_ids": [
+        "F-DEP-04",
+        "F-DEP-07"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "自然真实环境的当前readiness报告external/unowned且不允许变更。"
+      ],
+      "data_ids": [
+        "TD-DEP-05"
+      ],
+      "steps": [
+        {
+          "action": "选择该Core或Native profile，完成真实Check readiness并查看ownership及permission事实。",
+          "expected": "UI如实显示外部/无独占所有权与不允许安装、清理，不声称owned。",
+          "evidence": "最新job ID、ownership和permission证据。"
+        },
+        {
+          "action": "通过正常UI尝试激活禁用的Install与Clear，随后检查Activity。",
+          "expected": "不能提交变更、不能打开未经许可的删除确认；无新增install/clear任务。",
+          "evidence": "操作前后Activity ID对照及禁用状态。"
+        }
+      ],
+      "postconditions": [
+        "外部SDK、Python和共享工具未被测试动作修改。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "无真实external/unowned前置则BLOCKED，禁止改receipt制造。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-010",
+      "revision": 1,
+      "title": "Clear Cancel不提交删除且可观察环境保持",
+      "feature_ids": [
+        "F-DEP-07"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "真实Core或Native满足清理准入；框架idle、证据完整，精确target已记录。"
+      ],
+      "data_ids": [
+        "TD-DEP-03"
+      ],
+      "steps": [
+        {
+          "action": "记录当前profile、target、readiness、ownership和最新job；点击Clear installed dependencies，核对dialog内容与精确目标。",
+          "expected": "dialog针对所选独占环境，包含永久删除、需重装及preserved范围，Cancel初始获焦。",
+          "evidence": "基线和确认dialog截图，不点击确认按钮。"
+        },
+        {
+          "action": "点击Cancel，观察dialog关闭和焦点，然后在Activity检查最近操作。",
+          "expected": "未提交clear job；焦点回Clear或profile；原profile与证据保持。",
+          "evidence": "关窗后的焦点/页面和Activity无clear记录。"
+        },
+        {
+          "action": "回该profile点击Check readiness并等待终态，与基线对比。",
+          "expected": "仅新增check，原环境路径、ownership和readiness等可观察事实保持；无Removed paths事实。",
+          "evidence": "前后两次真实check及Activity对照。"
+        }
+      ],
+      "postconditions": [
+        "Cancel只证明未提交清理及UI可观察状态保持，不证明文件逐字节一致。"
+      ],
+      "cleanup": [
+        "如仍有dialog，仅使用Cancel关闭。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-011",
+      "revision": 1,
+      "title": "Clear Escape不提交删除且清除待确认状态",
+      "feature_ids": [
+        "F-DEP-07"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "accessibility",
+        "recovery"
+      ],
+      "preconditions": [
+        "以新的完整readiness再次满足Core或Native清理准入。"
+      ],
+      "data_ids": [
+        "TD-DEP-03"
+      ],
+      "steps": [
+        {
+          "action": "记录profile、target和当前job，打开Clear installed dependencies dialog，然后按Escape。",
+          "expected": "dialog关闭，焦点回Clear或profile，无删除任务提交。",
+          "evidence": "打开/关闭状态、焦点和Activity无clear证据。"
+        },
+        {
+          "action": "重新打开dialog，核对目标仍来自当前新鲜证据，再按Escape。",
+          "expected": "重新打开有效，不保留上次过期pending；Escape可再次退出。",
+          "evidence": "第二次dialog目标和退出证据。"
+        },
+        {
+          "action": "重新Check readiness并与基线比对，同时检查Activity。",
+          "expected": "只有新check任务；环境路径、ownership、readiness等可观察事实保持，无clear任务。",
+          "evidence": "前后readiness和Activity对照。"
+        }
+      ],
+      "postconditions": [
+        "不会以Esc能关窗替代实际未提交和后检。"
+      ],
+      "cleanup": [
+        "如果仍有dialog，用Escape或Cancel关闭。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-012",
+      "revision": 1,
+      "title": "清理dialog过期证据被真实并发失效",
+      "feature_ids": [
+        "F-DEP-07",
+        "F-DEP-09"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "Core/Native可打开清理dialog；允许第二真实UI页形成新的独立readiness任务。"
+      ],
+      "data_ids": [
+        "TD-DEP-03",
+        "TD-DEP-04"
+      ],
+      "steps": [
+        {
+          "action": "在第一页打开Clear dialog并记录精确target；第二真实UI页面仅发起允许的Check readiness，使框架真实busy或证据更新。",
+          "expected": "第二页有真实新check job，不使用API、DOM或伪造事件。",
+          "evidence": "两个页面与新job的对应截图。"
+        },
+        {
+          "action": "回第一页等待实际轮询；观察dialog和清理错误提示，检查Activity。",
+          "expected": "旧确认失效并关闭或被拒绝，要求重新检查；无clear提交。",
+          "evidence": "失效提示、关闭状态与Activity无clear证据。"
+        },
+        {
+          "action": "等待check结束，在第一页完成新鲜检查，重新打开dialog再Cancel。",
+          "expected": "只有基于新证据才可重新进入确认，旧快照不可复用。",
+          "evidence": "新job、重新打开的target和取消后记录。"
+        }
+      ],
+      "postconditions": [
+        "不点击任何真实删除确认。"
+      ],
+      "cleanup": [
+        "关闭额外测试页，保留原浏览器入口；确认dialog均取消。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "无法形成真实并发/更新窗口则BLOCKED；不人为延迟服务。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-013",
+      "revision": 1,
+      "title": "真实忙碌期间禁止安装和清理",
+      "feature_ids": [
+        "F-DEP-04",
+        "F-DEP-09"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "有满足准入的Core/Native证据；允许形成真实活动check或已有授权Offline self-test。"
+      ],
+      "data_ids": [
+        "TD-DEP-03",
+        "TD-DEP-04"
+      ],
+      "steps": [
+        {
+          "action": "从真实UI发起允许任务，在Activity确认实际ACTIVE，再回原Core/Native profile。",
+          "expected": "框架busy状态是真实job，不依赖伪造；变更按钮按忙碌规则禁用。",
+          "evidence": "Activity ACTIVE ID及Dependencies按钮/说明截图。"
+        },
+        {
+          "action": "用正常UI尝试Install与Clear并检查Activity；等待任务真实终态后刷新证据。",
+          "expected": "忙碌期间无变更任务；idle且新鲜权限成立后恢复正常准入，未误用旧busy或旧权限。",
+          "evidence": "尝试前后任务ID及终态后按钮状态。"
+        }
+      ],
+      "postconditions": [
+        "只运行已授权的非硬件任务；不为测试点击变更动作。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "任务窗口不足则BLOCKED，不能仅凭静态禁用断言并发通过。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-014",
+      "revision": 1,
+      "title": "All与Upstream不能进入清理确认",
+      "feature_ids": [
+        "F-DEP-03",
+        "F-DEP-07"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "All真实可选，Upstream有实际检查结果。"
+      ],
+      "data_ids": [
+        "TD-DEP-01",
+        "TD-DEP-02"
+      ],
+      "steps": [
+        {
+          "action": "选择All，完成或显示其真实检查；核对Clear及Select an individual profile说明，尝试正常激活。",
+          "expected": "Clear不可用，不打开dialog、不产生清理任务。",
+          "evidence": "All状态、说明与Activity对照。"
+        },
+        {
+          "action": "选择Upstream ACT4并核对Clear与共享container policy，再尝试正常激活。",
+          "expected": "共享镜像/engine不被认领为独占环境，Clear始终不可执行，无clear任务。",
+          "evidence": "Upstream policy、禁用状态和无clear记录。"
+        }
+      ],
+      "postconditions": [
+        "不对disabled按钮编程点击，不调用aggregate clear API。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-015",
+      "revision": 1,
+      "title": "Core实际安装和真实后检预留",
+      "feature_ids": [
+        "F-DEP-05"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "当前不满足执行许可；未来需执行批次授权覆盖且暂缓明确解除真实Core安装且自然存在eligible missing managed依赖。"
+      ],
+      "data_ids": [
+        "TD-DEP-06"
+      ],
+      "steps": [
+        {
+          "action": "未来获得许可后，先以UI完成Core Check readiness，确认最新missing、ownership和Install permitted；不符合则停止。",
+          "expected": "安装准入来自真实新鲜证据，未安装前不写READY或PASS。",
+          "evidence": "安装前job ID、missing及permission截图。"
+        },
+        {
+          "action": "仅在明确许可下点击Install managed dependencies，跟踪真实Activity至终态，再执行Check readiness。",
+          "expected": "安装job、日志、operation outcome与真实后检一致；只有实际安装成功且后检READY才判本成功路径PASS。失败保持失败事实，不因后检READY掩盖安装错误。",
+          "evidence": "安装job及后检job对应证据。"
+        }
+      ],
+      "postconditions": [
+        "当前必须保持NOT_RUN；执行后记录真实安装副作用与未解决缺失。"
+      ],
+      "cleanup": [
+        "未来仅按另行批准恢复方案处理，不自动删除安装。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "本轮不得执行安装；未授权记BLOCKED，不能以UI-DEP-009或按钮状态替代。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-016",
+      "revision": 1,
+      "title": "Native实际安装与外部环境保护预留",
+      "feature_ids": [
+        "F-DEP-05"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "当前不满足执行许可；未来需执行批次授权覆盖且暂缓明确解除Native安装，实际为可受管缺失环境且非adopted external。"
+      ],
+      "data_ids": [
+        "TD-DEP-06"
+      ],
+      "steps": [
+        {
+          "action": "未来获准后从Native真实readiness核对SDK、tools、Python路径和ownership/permission。",
+          "expected": "任一采用外部只读环境或不允许安装时不提交；需要的宿主OS prerequisites明确显示。",
+          "evidence": "真实Native前检路径/permission和阻断原因。"
+        },
+        {
+          "action": "只有全满足已授权条件才通过UI安装，跟踪Activity，然后真实重新检查Native。",
+          "expected": "实际安装成功且真实Native后检READY才满足本成功路径；失败或BLOCKED理由及后检如实保留，不能替代安装成功。不得打开serial、编译硬件测试或修改外部SDK/Python。",
+          "evidence": "安装任务、后检任务、实际日志和preserved事实。"
+        }
+      ],
+      "postconditions": [
+        "当前保持NOT_RUN，不能声称外部文件已逐字节验证。"
+      ],
+      "cleanup": [
+        "未来按独立获准的恢复方案处理。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "本轮不安装Native或OS prerequisites；缺条件明确BLOCKED。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-017",
+      "revision": 1,
+      "title": "All实际安装与逐profile后检预留",
+      "feature_ids": [
+        "F-DEP-06"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "当前不可执行；未来执行批次覆盖All安装且用户暂缓已明确解除。",
+        "Upstream不构建限制仍须满足；若All可能build且无法从正常既有证据保证合规，则BLOCKED，不执行。"
+      ],
+      "data_ids": [
+        "TD-DEP-02",
+        "TD-DEP-07"
+      ],
+      "steps": [
+        {
+          "action": "未来条件成立后选择All dependencies，执行真实Check readiness，记录四项missing、readiness、ownership及eligible install证据；逐项核对既有运行说明与Upstream限制。",
+          "expected": "只有存在真实eligible missing项且批次覆盖全部可能变更才继续；不能从按钮存在推断安装已完成。",
+          "evidence": "四项前检、父check ID、安装准入与Upstream边界证据。"
+        },
+        {
+          "action": "在条件确实满足的授权批次内点击Install managed dependencies，跟踪一个真实父Activity直到终态，查看各profile operation和diagnostics。",
+          "expected": "顺序处理四项；READY项SKIPPED；只尝试允许的缺失受管项；Console只检查且SKIPPED；失败不阻止其余可处理结果被记录。",
+          "evidence": "父install job ID、四行operation、实际阶段和日志。"
+        },
+        {
+          "action": "安装结束后执行All Check readiness，再对有尝试的profile查看/执行单项后检，与安装行readiness和父job核对。",
+          "expected": "逐profile后检反映实际环境；只有四项实际READY才aggregate READY；安装ERROR仍保留，即使后检READY；单项证据来源与最新真实任务相符。",
+          "evidence": "安装与后检两个父ID、受影响单项后检和失败保留对照。"
+        }
+      ],
+      "postconditions": [
+        "当前保持NOT_RUN；在现有限制下无法满足完整前置时结果为BLOCKED，不进入安装成功PASS分子。",
+        "不把任务COMPLETED、允许按钮或人工遵守限制当作All安装成功。"
+      ],
+      "cleanup": [
+        "保留实际安装、检查、错误和日志证据；不自动删除环境或共享镜像，按批次已批准恢复策略处理。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "执行批次必须覆盖所需动作且用户对此动作的暂缓已明确解除；条件缺失记录BLOCKED。不得为测试前置修改应用或配置，归档保持暂停。",
+        "当前禁止点击All Install；用户Upstream不构建要求持续生效，不能改应用/配置绕开。",
+        "该用户限制不是应用现有拒绝分支；UI没有逐profile排除入口，不能把人工遵守限制计为应用拒绝功能PASS。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-018",
+      "revision": 1,
+      "title": "实际清理独占Core或Native及恢复预留",
+      "feature_ids": [
+        "F-DEP-08"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "当前不可执行；未来执行批次授权覆盖且暂缓明确解除删除、精确target、保留范围与恢复方案均确认。"
+      ],
+      "data_ids": [
+        "TD-DEP-08"
+      ],
+      "steps": [
+        {
+          "action": "未来许可成立后完成新鲜readiness，在Clear dialog逐字核对profile、精确目标和preserved范围。",
+          "expected": "只允许指定独占Core/Native目标；任何不匹配则Cancel，不能继续。",
+          "evidence": "前检job、目标和确认内容证据。"
+        },
+        {
+          "action": "仅在另行授权下点击确认，跟踪真实clear job终态，再重新Check readiness。",
+          "expected": "实际operation、Removed paths、Preserved items、后检和Activity同事实；已清环境不再被误报原READY。",
+          "evidence": "clear任务、removed/preserved、后检job对照。"
+        },
+        {
+          "action": "按获准方案从正常入口恢复，再做readiness后检。",
+          "expected": "恢复后真实可用性得到确认，不能只凭安装任务COMPLETED收尾。",
+          "evidence": "恢复记录和最终readiness。"
+        }
+      ],
+      "postconditions": [
+        "当前NOT_RUN；Cancel/Escape通过不代表此项通过。"
+      ],
+      "cleanup": [
+        "未来按获准恢复计划执行；如失败保留事实并上报，不自创删除路径。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "本轮不点击真正Clear确认；不能从UI证明全部保留文件逐字节未变。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-019",
+      "revision": 1,
+      "title": "真实All check取消和NOT_RUN边界",
+      "feature_ids": [
+        "F-DEP-03",
+        "F-DEP-09"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "All可用且实际检查有足够运行窗口；仅检查、无安装。"
+      ],
+      "data_ids": [
+        "TD-DEP-02",
+        "TD-DEP-04"
+      ],
+      "steps": [
+        {
+          "action": "通过UI发起All Check readiness，立即到Activity打开真实父job，在ACTIVE时点Cancel。",
+          "expected": "显示Cancellation requested，不能立即声称worker已停止；重复取消受限。",
+          "evidence": "父ID、取消前状态和取消请求后状态。"
+        },
+        {
+          "action": "等待实际终态再回All，逐行核对已完成、当前及未处理profile。",
+          "expected": "取消在安全profile边界生效；未处理项NOT_RUN，已得证据保留；父任务与Dependencies一致。",
+          "evidence": "终态、四行readiness/operation和events对照。"
+        }
+      ],
+      "postconditions": [
+        "若任务先完成导致未能取消，记录BLOCKED/未观察，不能算取消成功。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "不通过安装制造长任务，不注入延迟或伪造CANCELLED。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-020",
+      "revision": 1,
+      "title": "旧服务隐藏All capability",
+      "feature_ids": [
+        "F-DEP-10"
+      ],
+      "priority": "P2",
+      "suite": "Extended",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已提供真实正常运行的旧服务浏览器入口；当前不安装或启动。"
+      ],
+      "data_ids": [
+        "TD-DEP-09"
+      ],
+      "steps": [
+        {
+          "action": "在该真实旧服务通过Dependencies正常UI查看profile选项。",
+          "expected": "All dependencies隐藏且不可通过正常select选中，四单项仍可见。",
+          "evidence": "服务可见版本及profile选项截图。"
+        },
+        {
+          "action": "选择可用的Core，仅通过正常UI完成Check readiness并核对Activity。",
+          "expected": "单项功能仍工作，没有把unsupported All操作提交给旧服务。",
+          "evidence": "Core真实check和Activity证据。"
+        }
+      ],
+      "postconditions": [
+        "当前服务若支持All，本例条件不成立，不伪造旧服务。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "不得移除feature字段、修改DOM或直调All接口。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REC-001",
+      "revision": 1,
+      "title": "正常页面加载建立真实session",
+      "feature_ids": [
+        "F-REC-01"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "当前已有正常运行的用户浏览器控制台入口。"
+      ],
+      "data_ids": [
+        "TD-SHELL-01"
+      ],
+      "steps": [
+        {
+          "action": "在当前真实入口用浏览器Reload，观察连接标记、版本和初始数据加载。",
+          "expected": "由Connecting过渡为Service connected，显示实际Framework版本，页面数据完成或明示错误。",
+          "evidence": "连接状态、可见版本和数据截图。"
+        },
+        {
+          "action": "导航Dependencies再点击Refresh data，观察实际数据和连接状态。",
+          "expected": "session可支撑真实后续UI读取，不出现伪在线空壳或重复初始化任务。",
+          "evidence": "后续页面加载结果与Activity任务对照。"
+        }
+      ],
+      "postconditions": [
+        "不读取或输出session token；精确403 retry分支仍未覆盖。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REC-002",
+      "revision": 1,
+      "title": "真实断线保留已有依赖证据",
+      "feature_ids": [
+        "F-REC-02"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "另行允许真实浏览器Offline条件；已有完整依赖检查证据。"
+      ],
+      "data_ids": [
+        "TD-REC-01",
+        "TD-DEP-01"
+      ],
+      "steps": [
+        {
+          "action": "记录当前job ID与readiness，通过浏览器正常UI进入真实Offline，回控制台等待轮询或点击Refresh data。",
+          "expected": "显示Reconnecting或明确服务不可用；不声称新任务已成功提交。",
+          "evidence": "Offline设置、连接提示和错误截图。"
+        },
+        {
+          "action": "在断线期间查看已有Dependencies和Activity显示，勿启动新run或安装。",
+          "expected": "已记录证据保留，刷新失败有说明；不把UNKNOWN、旧记录或空白当新READY。",
+          "evidence": "断线前后同job证据对照。"
+        }
+      ],
+      "postconditions": [
+        "只验证真实失败条件，非合成响应。"
+      ],
+      "cleanup": [
+        "通过浏览器正常UI恢复Online；继续UI-REC-003。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "当前不执行Offline设置；不停止服务代替本前置。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REC-003",
+      "revision": 1,
+      "title": "恢复连接后继续同job且不重复提交",
+      "feature_ids": [
+        "F-REC-02",
+        "F-REC-01"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "recovery"
+      ],
+      "preconditions": [
+        "UI-REC-002或真实自然断线已形成；恢复条件允许且原job已记录。"
+      ],
+      "data_ids": [
+        "TD-REC-01"
+      ],
+      "steps": [
+        {
+          "action": "通过浏览器正常UI恢复Online，等待轮询，必要时点Refresh data。",
+          "expected": "Service connected恢复，实际数据继续加载；原证据可追溯而非重建假结果。",
+          "evidence": "恢复前后连接与同job截图。"
+        },
+        {
+          "action": "进入Activity和Dependencies比对原job终态、events与readiness。",
+          "expected": "同job内容更新一致，没有因重连新增重复run/check/install/clear。",
+          "evidence": "恢复前后任务ID和事件对照。"
+        }
+      ],
+      "postconditions": [
+        "环境若真实发生外部变化据实记录，不预设readiness恒定。"
+      ],
+      "cleanup": [
+        "恢复基线浏览器联网设置。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REC-004",
+      "revision": 1,
+      "title": "浏览器回前台恢复真实任务更新",
+      "feature_ids": [
+        "F-REC-03"
+      ],
+      "priority": "P2",
+      "suite": "Core",
+      "types": [
+        "recovery"
+      ],
+      "preconditions": [
+        "已有允许的可在后台完成任务，当前job ID已记录。"
+      ],
+      "data_ids": [
+        "TD-REC-02"
+      ],
+      "steps": [
+        {
+          "action": "在Activity打开该真实job后切到已有其他浏览器页，使控制台处于后台；不关闭服务。",
+          "expected": "不进行额外业务提交；任务由真实worker自行继续。",
+          "evidence": "切后台前job ID、状态与时间记录。"
+        },
+        {
+          "action": "回到原控制台前台，等待正常刷新，必要时用Refresh data。",
+          "expected": "同job显示最新实际状态/终态和events；无重复job，页面可继续操作。",
+          "evidence": "回前台后同job记录和任务列表对照。"
+        }
+      ],
+      "postconditions": [
+        "不宣称已逐个验证所有隐藏期间轮询次数；只验证用户可见恢复结果。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-LIFE-001",
+      "revision": 1,
+      "title": "Stop console service真实停机预留",
+      "feature_ids": [
+        "F-LIFE-01"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "当前不可执行；未来维护窗口、业务idle、独立许可和正常恢复入口已确认；安排最后执行。"
+      ],
+      "data_ids": [
+        "TD-LIFE-01"
+      ],
+      "steps": [
+        {
+          "action": "未来获得许可后记录版本和业务基线，点击底部Stop console service。",
+          "expected": "真实发出停止动作，显示shutdown requested及独立worker继续说明，连接转为不可用。",
+          "evidence": "点击、toast、连接状态和时间证据。"
+        },
+        {
+          "action": "等待服务实际停止后用浏览器正常Reload验证不可连接，再由用户通过已确认的正式入口恢复。",
+          "expected": "不是仅本地改为红点；服务确实不可连接，恢复后session和真实页面数据重建。",
+          "evidence": "停止后真实不可连接画面和恢复后的可见版本/数据。"
+        }
+      ],
+      "postconditions": [
+        "本轮不执行Stop或restart；服务停止成功不能推出worker已停止。"
+      ],
+      "cleanup": [
+        "未来由用户按既有正式入口恢复；恢复失败保留记录。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "执行批次未覆盖或暂缓未明确解除时保持NOT_RUN，不能只看按钮就算覆盖。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-LIFE-002",
+      "revision": 1,
+      "title": "独立worker跨console停机继续预留",
+      "feature_ids": [
+        "F-LIFE-01"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "当前不可执行；未来允许的真实独立worker正在运行，已另行授权console停机和正常恢复。"
+      ],
+      "data_ids": [
+        "TD-LIFE-01",
+        "TD-LIFE-02"
+      ],
+      "steps": [
+        {
+          "action": "未来记录真实worker的job ID、当前stage和events，在获准维护窗口通过UI停止console。",
+          "expected": "console停止时明确提示worker独立；不能据提示直接宣称worker实际继续。",
+          "evidence": "停机前同job事实及停止提示。"
+        },
+        {
+          "action": "用户通过既有正式入口恢复console后，从正常UI打开同job并检查后续events、阶段和最终结果。",
+          "expected": "有跨停机时段实际推进的证据，ID连续且无重启/重复执行假象；报告若产生可正常打开。",
+          "evidence": "前后同job时间线、终态和真实结果证据。"
+        }
+      ],
+      "postconditions": [
+        "若无足够长真实任务窗口，本例BLOCKED；不创建假job或修改时间戳。"
+      ],
+      "cleanup": [
+        "未来确认console已恢复，按原授权处理仍运行的worker。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "本轮不启动worker、停止或启动服务，不把提示文本视为实际生命周期覆盖。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DB-001",
+      "revision": 1,
+      "title": "默认隐藏Test database导航与报告来源",
+      "feature_ids": [
+        "F-DB-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "当前正常服务采用database关闭的默认模式。"
+      ],
+      "data_ids": [
+        "TD-DB-01"
+      ],
+      "steps": [
+        {
+          "action": "在展开和折叠侧栏检查六个业务页入口，并进入Reports打开Source正常下拉列表。",
+          "expected": "Test database导航和数据库Source不可见且不可正常选择；现有Local run、Imported CSV等仍可用。",
+          "evidence": "侧栏和Source完整可见选项截图。"
+        },
+        {
+          "action": "通过键盘遍历导航和Source选项，不操作已有连接或凭据。",
+          "expected": "隐藏数据库控件没有成为可正常激活的入口，常规导航仍能使用。",
+          "evidence": "键盘路径和实际可见选择结果记录。"
+        }
+      ],
+      "postconditions": [
+        "不解除hidden，不调用数据库API。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DB-002",
+      "revision": 1,
+      "title": "直接#database跳转被默认门控拦截",
+      "feature_ids": [
+        "F-DB-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "database关闭；当前真实控制台正常连接。"
+      ],
+      "data_ids": [
+        "TD-DB-01"
+      ],
+      "steps": [
+        {
+          "action": "从Dependencies通过浏览器地址栏访问同控制台的#database。",
+          "expected": "实际跳回Run tests，hash变为#run；database表单和已有连接未暴露。",
+          "evidence": "地址、h1、breadcrumb、活动项和未显示DB表单截图。"
+        },
+        {
+          "action": "再用正常导航打开Dependencies并浏览器Reload。",
+          "expected": "业务页正常恢复，门控不会让导航或初始化卡死。",
+          "evidence": "后续页面实际加载和连接状态证据。"
+        }
+      ],
+      "postconditions": [
+        "不读取数据库连接/密码，不使用API绕过门控。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DB-003",
+      "revision": 1,
+      "title": "正常刷新和session重建后数据库继续隐藏",
+      "feature_ids": [
+        "F-DB-01",
+        "F-SHELL-07",
+        "F-REC-01"
+      ],
+      "priority": "P2",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "database关闭且默认六页正常可达。"
+      ],
+      "data_ids": [
+        "TD-DB-01"
+      ],
+      "steps": [
+        {
+          "action": "点击Refresh data，等待真实加载完成，检查导航和Reports Source。",
+          "expected": "数据库入口与来源仍隐藏，没有刷新后短暂暴露连接表单。",
+          "evidence": "刷新前后导航和Source截图或录制。"
+        },
+        {
+          "action": "用浏览器Reload重建session后重复检查，并打开一个现有本地报告或明确空状态。",
+          "expected": "门控持续有效；本地报告正常可达，不能因隐藏database而使Reports失效。",
+          "evidence": "重新加载后门控和本地Reports实际结果。"
+        }
+      ],
+      "postconditions": [
+        "只能证明UI门控和本地可用性；不能从UI证明后台从未构造DB manager或访问数据库。"
+      ],
+      "cleanup": [
+        "无额外清理；保留实际记录和证据，不删除或隐藏Activity。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "条件缺失记录BLOCKED；除执行批次授权覆盖且暂缓明确解除的条件用例外，不修改应用或配置、不安装依赖、不清理环境、不启动或停止服务；归档保持暂停。",
+        "完整连接、保存、同步、history、restore归F-DB-02 disabled缺口，未列当前可见UI验收。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-021",
+      "revision": 1,
+      "title": "Upstream预置镜像实际安装成功与工具后检",
+      "feature_ids": [
+        "F-DEP-11",
+        "F-DEP-02"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "当前不可执行；未来执行批次覆盖Upstream安装且暂缓已明确解除。",
+        "仅使用已存在且可证实的digest镜像pull模式，Linux engine可用；不构建源码，无法证实则BLOCKED。"
+      ],
+      "data_ids": [
+        "TD-DEP-10"
+      ],
+      "steps": [
+        {
+          "action": "未来条件成立后，在Upstream ACT4点击Check readiness并记录最新缺失、Linux engine结果和Install permitted；核对既有获准说明确认预置镜像pull路径。",
+          "expected": "仅真实NOT_READY且安装允许、模式符合不构建限制时继续；READY环境不为凑安装测试强制破坏。",
+          "evidence": "安装前check job、permission、engine及镜像模式证据。"
+        },
+        {
+          "action": "在授权批次内点击Install managed dependencies，跟踪Activity同job直到实际终态，查看完整阶段和diagnostics。",
+          "expected": "真实安装取得预置镜像并记录实际结果，不出现源码build；错误如实显示，不因按钮busy结束就判成功。",
+          "evidence": "install job ID、真实pull阶段/日志、任务终态与诊断。"
+        },
+        {
+          "action": "再通过Check readiness核对六个工具版本与engine，将结果和安装job相互关联。",
+          "expected": "只有实际后检READY且工具版本满足检查要求才判安装成功；后检NOT_READY/ERROR作为真实结果保留。",
+          "evidence": "后检job、各工具检查结果和Activity对照。"
+        }
+      ],
+      "postconditions": [
+        "当前保持NOT_RUN；不将此成功路径与仅检查版本的UI-DEP-003混为同一覆盖。"
+      ],
+      "cleanup": [
+        "保留真实新增镜像、job和证据；不自动删除共享镜像，按批次批准的恢复计划处理。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "执行批次必须覆盖所需动作且用户对此动作的暂缓已明确解除；条件缺失记录BLOCKED。不得为测试前置修改应用或配置，归档保持暂停。",
+        "当前不执行Upstream安装；不安装Docker/WSL；禁止源码build，条件缺失BLOCKED。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-022",
+      "revision": 1,
+      "title": "真实受管安装失败保留错误与实际后检",
+      "feature_ids": [
+        "F-DEP-05",
+        "F-DEP-12",
+        "F-DEP-02"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "当前不可执行；未来执行批次覆盖指定受管安装且暂缓已明确解除。",
+        "具有范围可控的真实自然下载/网络/工具故障；没有实际故障条件则BLOCKED。"
+      ],
+      "data_ids": [
+        "TD-DEP-06",
+        "TD-DEP-11"
+      ],
+      "steps": [
+        {
+          "action": "未来条件成立后，在指定Core或Native profile真实Check readiness，记录缺失、所有权和允许安装事实。",
+          "expected": "只在获准独占受管目标上继续；不为制造失败破坏现有正常环境。",
+          "evidence": "前检job、目标和ownership/permission。"
+        },
+        {
+          "action": "从真实UI提交一次Install managed dependencies，观察自然失败，等待实际终态并展开worker/diagnostics。",
+          "expected": "真实已尝试安装后显示ERROR/FAILED、实际失败阶段和诊断；不在网络/工具失败后伪报完成或READY。如果仅准入BLOCKED且没有实际安装尝试，本失败处理用例记BLOCKED。",
+          "evidence": "失败install job、实际错误、阶段和日志。"
+        },
+        {
+          "action": "失败后只运行Check readiness，核对可能已部分安装的真实环境，并在Activity再次打开失败job。",
+          "expected": "原安装失败保持可见；新的readiness反映实际状态，即使READY也不覆盖错误；没有未经用户操作自动重复安装。",
+          "evidence": "失败job保留、后检job和任务数量对照。"
+        }
+      ],
+      "postconditions": [
+        "保留真实失败及部分安装副作用记录；当前NOT_RUN，未自然失败不能记为此例PASS。"
+      ],
+      "cleanup": [
+        "不自动重试、清理或改配置；按批次已批准的恢复策略处理受管目标并保留失败证据。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "执行批次必须覆盖所需动作且用户对此动作的暂缓已明确解除；条件缺失记录BLOCKED。不得为测试前置修改应用或配置，归档保持暂停。",
+        "不伪造HTTP、下载源、退出码或后台状态；不使用浏览器Offline冒充后端下载网络失败。",
+        "准入拒绝不能替代实际安装失败；没有真实失败attempt时不得将本例记PASS。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEP-023",
+      "revision": 1,
+      "title": "All实际安装中途取消及逐profile后检",
+      "feature_ids": [
+        "F-DEP-06",
+        "F-DEP-09",
+        "F-DEP-03"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "当前不可执行；未来执行批次覆盖All实际安装和取消且暂缓已明确解除。",
+        "Upstream不构建约束得到满足或相关限制明确解除；具有真实可观察中途安装窗口。"
+      ],
+      "data_ids": [
+        "TD-DEP-12"
+      ],
+      "steps": [
+        {
+          "action": "未来条件成立后，先All Check readiness，记录四项基线与eligible missing项，再从UI点击Install managed dependencies。",
+          "expected": "产生一个真实All install父job，READY项跳过、Console只检查不安装；开始阶段和profile进度可追踪。",
+          "evidence": "前检四行、install父ID和开始阶段。"
+        },
+        {
+          "action": "在真实安装仍ACTIVE时从Activity打开父job点击Cancel，等待实际安全profile边界终态。",
+          "expected": "Cancellation requested与实际停止区分；不承诺立即回滚或中断当前profile；重复取消受限。",
+          "evidence": "取消请求时阶段、请求状态及实际终态events。"
+        },
+        {
+          "action": "回All检查四行operation/readiness，再对已尝试或部分变更的profile分别真实Check readiness。",
+          "expected": "未处理项NOT_RUN；已完成/失败/已尝试的结果和日志保留；单项后检反映实际部分安装状态，不把取消当清理或回滚。",
+          "evidence": "All四行、父events及受影响单项后检ID对照。"
+        }
+      ],
+      "postconditions": [
+        "当前NOT_RUN；窗口太短无法取消则BLOCKED/未观察，不算取消通过。",
+        "保留真实部分安装副作用，未自动继续后续profile或重试安装。"
+      ],
+      "cleanup": [
+        "不自动删除已安装部分；按执行批次批准的恢复策略处理，保留父任务、失败与取消证据。"
+      ],
+      "restrictions": [
+        "当前仅文档规划，本次不得执行用例。",
+        "未来执行从用户当前打开的真实浏览器UI开始；不直接调用API、fetch、脚本注入、修改DOM、解除disabled或伪造后台结果。",
+        "执行批次必须覆盖所需动作且用户对此动作的暂缓已明确解除；条件缺失记录BLOCKED。不得为测试前置修改应用或配置，归档保持暂停。",
+        "当前不运行All install；禁止用源码构建或注入延时凑取消窗口。"
+      ],
+      "status": "NOT_RUN"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Install into the activated ESP-IDF Python environment.
+# ESP-IDF supplies its own compatible esptool/build tools.
+pyserial==3.5
+reportlab>=4.2,<5

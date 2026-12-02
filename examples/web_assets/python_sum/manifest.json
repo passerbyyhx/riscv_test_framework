@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "name": "Python addition example",
+  "kind": "python",
+  "entry": "test_sum.py",
+  "data": "data.json",
+  "target": {
+    "backend": "host"
+  }
+}

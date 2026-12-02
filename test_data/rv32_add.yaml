@@ -1,0 +1,26 @@
+schema_version: "1.0"
+suite: rv32_add
+description: Fixed RV32 addition examples with independently specified expected values.
+tests:
+  - id: one_plus_one
+    name: One plus one
+    description: Add two integer operands and compare the 32-bit architectural result.
+    input:
+      instruction: ADD
+      lhs: 1
+      rhs: 1
+      xlen: 32
+    expected: 2
+    requirements: [RV32I]
+    tags: [arithmetic, smoke]
+  - id: unsigned_wrap
+    name: Unsigned wraparound
+    description: Addition wraps modulo 2^32.
+    input:
+      instruction: ADD
+      lhs: 4294967295
+      rhs: 1
+      xlen: 32
+    expected: 0
+    requirements: [RV32I]
+    tags: [arithmetic, boundary]

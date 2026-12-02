@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "profiles": [
+    {
+      "id": "xiao-esp32c6",
+      "name": "Seeed Studio XIAO ESP32-C6",
+      "manufacturer": "Seeed Studio",
+      "model": "XIAO ESP32-C6",
+      "chip": "ESP32-C6",
+      "architecture": "riscv32",
+      "hardware_revision": null,
+      "parameters": {"flash_bytes": 4194304, "sram_bytes": 524288},
+      "parameter_sources": {"flash_bytes": "manufacturer specification", "sram_bytes": "manufacturer specification"},
+      "match": {"vid": 12346, "pid": 4097},
+      "identity_scope": "chip",
+      "runtime_adapter": {"backend": "native", "board_type": "xiao", "lcd": false},
+      "validation": {"status": "UNVERIFIED", "scope": []},
+      "sources": ["https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/"],
+      "notes": "Shared USB identifiers only produce a candidate. No hardware verification was performed for this catalog."
+    },
+    {
+      "id": "waveshare-esp32-c6-lcd-1.47",
+      "name": "Waveshare ESP32-C6-LCD-1.47",
+      "manufacturer": "Waveshare",
+      "model": "ESP32-C6-LCD-1.47",
+      "chip": "ESP32-C6",
+      "architecture": "riscv32",
+      "hardware_revision": null,
+      "parameters": {"flash_bytes": 4194304, "sram_bytes": 524288, "display_width": 172, "display_height": 320, "touch": false},
+      "parameter_sources": {"flash_bytes": "manufacturer specification", "sram_bytes": "manufacturer specification", "display_width": "manufacturer specification", "display_height": "manufacturer specification", "touch": "manufacturer specification"},
+      "match": {"vid": 12346, "pid": 4097},
+      "identity_scope": "chip",
+      "runtime_adapter": {"backend": "native", "board_type": "waveshare", "lcd": true},
+      "validation": {"status": "UNVERIFIED", "scope": []},
+      "sources": ["https://docs.waveshare.com/ESP32-C6-LCD-1.47"],
+      "notes": "Shared USB identifiers only produce a candidate. Non-touch LCD model; no hardware verification was performed for this catalog."
+    }
+  ]
+}

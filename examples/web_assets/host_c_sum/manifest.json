@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "name": "Host C addition example",
+  "kind": "c",
+  "entry": "test_sum.c",
+  "data": "data.json",
+  "target": {
+    "backend": "host"
+  },
+  "build": {
+    "compiler": "cc",
+    "flags": [
+      "-std=c11",
+      "-O0",
+      "-Wall"
+    ]
+  }
+}

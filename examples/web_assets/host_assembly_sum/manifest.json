@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "name": "Host assembly addition example",
+  "kind": "assembly",
+  "entry": "add.S",
+  "data": "data.json",
+  "target": {
+    "backend": "host"
+  },
+  "build": {
+    "compiler": "cc",
+    "sources": [
+      "add.S",
+      "driver.c"
+    ],
+    "flags": [
+      "-O0"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+"""Independent compatibility versions; updated by the release workflow."""
+__version__ = "0.2.2"
+CONFIG_SCHEMA_VERSION = "1.0"
+PLAN_SCHEMA_VERSION = "1.0"
+RESULT_SCHEMA_VERSION = "1.0"
+EVENT_SCHEMA_VERSION = "1.0"
+PLUGIN_API_VERSION = "1.0"
+BUNDLE_SCHEMA_VERSION = "1.0"

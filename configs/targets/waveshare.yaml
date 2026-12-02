@@ -1,0 +1,9 @@
+schema_version: "1.0"
+id: waveshare
+backend: native
+capabilities:
+  xlen: 32
+config:
+  type: waveshare
+  port: COM5
+  lcd: true

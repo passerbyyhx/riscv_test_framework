@@ -1,0 +1,10 @@
+recursive-include vendor *
+recursive-include toolchains *.json *.lock *.tsv
+recursive-include common *.ini
+recursive-exclude * __pycache__ *py[cod]
+include README.md CHANGELOG.md
+include launch_ui.py Start_UI.cmd Start_UI.command Start_UI.sh requirements.txt requirements-web.txt
+recursive-include web_console/static *.html *.css *.js
+recursive-include web_console/catalog *.json
+recursive-include examples/web_assets *
+recursive-include docs *.md

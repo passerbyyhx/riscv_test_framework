@@ -1,0 +1,3314 @@
+{
+  "schema_version": "1.0",
+  "document_id": "UI-CASES-DEVICES-ASSETS",
+  "features": [
+    {
+      "id": "F-DEV-01",
+      "name": "被动设备扫描与详情",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:916",
+        "web_console/static/app.js:949",
+        "web_console/devices.py:359"
+      ],
+      "notes": "依赖真实驱动/接口条件；扫描不打开串口、烧录或重启。无设备与发现失败必须区分，不伪造响应。"
+    },
+    {
+      "id": "F-DEV-02",
+      "name": "检查对象与执行目标独立",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:938",
+        "web_console/static/app.js:942",
+        "web_console/static/index.html:45"
+      ],
+      "notes": "至少两个真实设备才完整覆盖独立性。"
+    },
+    {
+      "id": "F-DEV-03",
+      "name": "创建与持久保存本地型号",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:985",
+        "web_console/static/app.js:990",
+        "web_console/devices.py:109",
+        "web_console/devices.py:347"
+      ],
+      "notes": "本地型号强制UNVERIFIED。UI自动生成ID，无既有型号编辑/删除及独立参数详情页。"
+    },
+    {
+      "id": "F-DEV-04",
+      "name": "物理设备注册与身份范围",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:979",
+        "web_console/devices.py:391",
+        "web_console/devices.py:448"
+      ],
+      "notes": "稳定chip身份可持久化，普通接口注册为服务器会话分配。注册写本地状态，不改变公共规则验证。"
+    },
+    {
+      "id": "F-DEV-05",
+      "name": "候选规则来源与验证范围",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:959",
+        "web_console/devices.py:402"
+      ],
+      "notes": "需真实匹配设备；人工确认一块板不推广同型号规则或其它物理单元。"
+    },
+    {
+      "id": "F-CAT-01",
+      "name": "检查公共目录更新",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:998",
+        "web_console/devices.py:471"
+      ],
+      "notes": "UI无更新源编辑器；无源可测UNCONFIGURED，远程分支需受控HTTPS源。"
+    },
+    {
+      "id": "F-CAT-02",
+      "name": "手动导入与保留本地记录",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/index.html:107",
+        "web_console/static/app.js:1010",
+        "web_console/devices.py:510"
+      ],
+      "notes": "变更目录与快照，仅在可恢复专用状态执行。"
+    },
+    {
+      "id": "F-CAT-03",
+      "name": "目录模式及版本冲突保护",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:1488",
+        "web_console/devices.py:197",
+        "web_console/devices.py:514"
+      ],
+      "notes": "前端要求JSON对象；后端校验模式、版本、私有ID冲突与expected_version。"
+    },
+    {
+      "id": "F-CAT-04",
+      "name": "高级文件驱动显式回滚",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:1013",
+        "web_console/static/app.js:1488",
+        "web_console/devices.py:521"
+      ],
+      "notes": "无专用回滚按钮；所选JSON对象原样提交，显式rollback控制文件可触发回滚。"
+    },
+    {
+      "id": "F-ASSET-01",
+      "name": "文件选择与资产上传",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/index.html:113",
+        "web_console/static/app.js:1048",
+        "web_console/static/app.js:1491"
+      ],
+      "notes": "上传存储不等于执行；无资产删除UI。"
+    },
+    {
+      "id": "F-ASSET-02",
+      "name": "文件类型ZIP与自动关联",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/assets.py:28",
+        "web_console/assets.py:181",
+        "web_console/assets.py:237"
+      ],
+      "notes": "静态发现选择器声明.asm而后端允许集合未含.asm，待真实浏览器验证，不记为实测失败。"
+    },
+    {
+      "id": "F-ASSET-03",
+      "name": "内容身份版本与持久化",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/assets.py:190",
+        "web_console/assets.py:252",
+        "web_console/static/app.js:1028"
+      ],
+      "notes": "同filename和内容去重；同名改内容新版本；metadata可回读ID/version/hash/files。"
+    },
+    {
+      "id": "F-ASSET-04",
+      "name": "上传路径与资源边界",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/assets.py:55",
+        "web_console/assets.py:181",
+        "web_console/assets.py:206"
+      ],
+      "notes": "用预制文件经原生文件选择器触发。纯UI不能独立证明临时清理或无目录外写入。"
+    },
+    {
+      "id": "F-AVAL-01",
+      "name": "静态分层与独立数据契约",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/assets.py:74",
+        "web_console/assets.py:283",
+        "web_console/static/app.js:1028"
+      ],
+      "notes": "files/data/syntax/dependencies/contract/target/compile/offline/hardware独立。静态PASS不证明执行安全或硬件正确。"
+    },
+    {
+      "id": "F-AVAL-02",
+      "name": "Python接口与主机运行",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/assets.py:325",
+        "docs/WEB_ASSET_CONTRACT.md:28"
+      ],
+      "notes": "需可信代码与独立expected；核对worker完整报告及每case结果。"
+    },
+    {
+      "id": "F-AVAL-03",
+      "name": "C汇编与compile-only",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/assets.py:112",
+        "web_console/assets.py:339",
+        "docs/WEB_ASSET_CONTRACT.md:34"
+      ],
+      "notes": "需已安装匹配工具链；本轮不安装；compile-only无架构/硬件PASS。"
+    },
+    {
+      "id": "F-AVAL-04",
+      "name": "执行失败与证据保留",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/assets.py:377",
+        "docs/WEB_ASSET_CONTRACT.md:30"
+      ],
+      "notes": "PASS/FAIL/ERROR/TIMEOUT区分；顶层EXECUTED不代表逐case成功。"
+    },
+    {
+      "id": "F-AVAL-05",
+      "name": "ESP-IDF验证与真板范围",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:1041",
+        "web_console/assets.py:342",
+        "docs/WEB_ASSET_CONTRACT.md:42"
+      ],
+      "notes": "资产页不烧录；真实build/flash/serial从Run tests明确选板发起。"
+    },
+    {
+      "id": "F-AVAL-06",
+      "name": "验证持久化与内容完整性",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/assets.py:305",
+        "web_console/assets.py:414"
+      ],
+      "notes": "刷新检查持久化；篡改分支需环境维护者在专用测试状态另行制造真实文件故障，普通UI不可触发。"
+    },
+    {
+      "id": "F-AVAL-07",
+      "name": "验证页直接烧录设备",
+      "scope": "disabled",
+      "source_refs": [
+        "web_console/static/app.js:1042",
+        "web_console/assets.py:377"
+      ],
+      "notes": "设计禁用路径，不解禁DOM、不注入API、不以host成功代替真板结果。"
+    }
+  ],
+  "test_data": [
+    {
+      "id": "TD-DEV-01",
+      "description": "无设备基线",
+      "preparation": "在未来执行前由人工断开专用测试板，记录OS/驱动条件；不得影响用户在用设备。",
+      "oracle": "Scan应空且不可注册；发现失败不能当正常空态。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEV-02",
+      "description": "两块可区分真实设备",
+      "preparation": "准备获准测试的A/B板，人工贴标签并记录实际COM端口；至少一块native USB提供稳定chip身份，另一块可为USB桥。只使用UI可见身份。",
+      "oracle": "物理标签和安全接拔确定端口对应；USB候选不等于已注册。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEV-03",
+      "description": "本地型号及参数",
+      "preparation": "name=UIREG-DEV-<批次>-C6，manufacturer=UI Regression，chip=ESP32-C6，revision=R1，Specifications={\"ram_kib\":512,\"clock_mhz\":160,\"tags\":[\"regression\"]}，match={}。匹配变体仅用测试板UI显示的真实vid/pid/manufacturer/product。",
+      "oracle": "local选项可选择；注册后Parameters应含预设ram/clock/tags及hardware_revision=R1；规则UNVERIFIED。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEV-04",
+      "description": "型号名称JSON匹配边界",
+      "preparation": "每个变体独立唯一名称：空名/3空格/256或257 ASCII字符；specs和match分别{bad、[]、null、1、\"x\"；match未知serial_number/mac键；vid=-1/65535/65536/true/\"0x303a\"/\"bad\"；product=\"\"。",
+      "oracle": "非对象/格式/不允许字段拒绝；65535合法，65536/负数/布尔非法，十六进制字符串可归一。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-DEV-05",
+      "description": "规格深度大小边界",
+      "preparation": "未来准备对象根参数：深度样本为{\"k1\":{\"k2\":...{\"k8\":1}}}（parameters根depth=0，k8叶值depth=8）及多一层k9叶值depth=9；数组样本必须为{\"items\":[0,...]}，分别1000/1001元素，不能顶层数组；字符串样本{\"value\":\"x重复4096/4097次\"}。精确编码大小样本先设specs={\"chunks\":[\"x重复4096次\"]共15项,\"tail\":\"x重复N次\"}；计算最终对象final={...specs,\"hardware_revision\":\"R1\"}的UTF-8 JSON字节，序列化参数ensure_ascii=False,sort_keys=True,separators=(\",\",\":\"),allow_nan=False；分别调N使最终编码为65536和65537字节。UI会把Hardware revision写入parameters，因此必须把R1计入；每字符串不超过4096且数组不超1000，确保只命中总字节限制。不在本轮生成文件。",
+      "oracle": "parameters对象根depth=0，递归值depth>8拒绝；8层叶值合法、9层叶值非法。字段数组1000合法、1001非法；字符串4096合法、4097非法；最终包含hardware_revision的参数编码<=65536合法、65537非法。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-CAT-01",
+      "description": "合法公共目录V1/V2",
+      "preparation": "准备UTF-8文件：V1={\"schema_version\":1,\"version\":\"<高于专用环境当前版的X.Y.Z>\",\"profiles\":[{\"id\":\"uireg-public-c6\",\"name\":\"UIREG Public C6\",\"chip\":\"ESP32-C6\",\"match\":{},\"validation\":{\"status\":\"UNVERIFIED\",\"scope\":[]}}]}；V2递增patch、名称改UIREG Public C6 V2并加id=uireg-public-second。标签变体validation.status为SOFTWARE_TESTED或HARDWARE_TESTED，scope=[\"fixture-label-only\"]，evidence=\"synthetic label fixture, not actual hardware proof\"；匹配字段使用获准板的真实共享USB字段。记录起始版和恢复快照。",
+      "oracle": "数字major.minor.patch比较；public/local同时可用；合成标签只验证展示，不能获得真实硬件资格。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-CAT-02",
+      "description": "目录模式负面矩阵",
+      "preparation": "从TD-CAT-01单字段派生：截断JSON、[]、null、schema_version=\"1\"/2、version=\"1.2\"/\"01.2.3\"、profiles=[]、重复ID、额外root或profile字段、HARDWARE_TESTED缺evidence/scope、sources=[\"http://example.invalid/a\"]。",
+      "oracle": "非对象前端拒绝，其余明确模式错误；当前目录不变。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-CAT-03",
+      "description": "版本私有ID及expected_version冲突",
+      "preparation": "准备完全相同目录、同版不同profile名、低一patch版；私有ID冲突必须先把TD-DEV-03本地型号注册给TD-DEV-02真实测试板，再Inspect从Profile ID读取真实local ID，填入公共profile.id。无真实注册详情时此变体前置不满足，不能猜自动ID。另准备新catalog包装expected_version=\"0.0.0\"（若现版相同则另选明确旧版）。",
+      "oracle": "同内容UNCHANGED；同版冲突/降级/私有ID冲突/旧expected_version拒绝且不覆盖。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-CAT-04",
+      "description": "显式回滚控制文件",
+      "preparation": "已有V1/V2快照时准备{\"rollback\":true,\"expected_version\":\"<当前版>\",\"version\":\"<存在的先前版>\"}；负例version为不存在的0.0.0及rollback=\"true\"。这是控制对象，非普通catalog。",
+      "oracle": "合法请求回到指定快照；无快照/flag非布尔明确错误。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-CAT-05",
+      "description": "受控远程更新与故障源",
+      "preparation": "未来由环境维护者在专用状态配置获准GitHub HTTPS源；提供TD-CAT-01目录或version/catalog_url/sha256 manifest。准备正确SHA、错误SHA、版本不符、同版内容冲突；无源基线、人工断网各单独记录。浏览器无源编辑器，不在本轮写配置。",
+      "oracle": "真实源版本与字节SHA确定UPDATE_AVAILABLE/UP_TO_DATE/CHECK_FAILED；检查不自动应用，不伪造响应。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-ASSET-01",
+      "description": "最小独立Python bundle",
+      "preparation": "未来生成ui-reg-python.zip：manifest.json={\"schema_version\":\"1.0\",\"name\":\"UIREG Python Sum\",\"kind\":\"python\",\"entry\":\"runner.py\",\"data\":\"cases.json\",\"target\":{\"backend\":\"host\"},\"run\":{\"timeout_s\":30}}；runner.py定义普通def run_tests(data, context)，return列表[{\"id\":c[\"id\"],\"actual\":c[\"input\"][\"a\"]+c[\"input\"][\"b\"]} for c in data[\"cases\"]]；cases.json={\"cases\":[{\"id\":\"add-01\",\"input\":{\"a\":2,\"b\":3},\"expected\":5},{\"id\":\"add-02\",\"input\":{\"a\":-1,\"b\":1},\"expected\":0}]}。3文件放ZIP根。",
+      "oracle": "人工整数加法独立预期5/0；2个实际case逐项PASS；host hardware_tested=false。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-ASSET-02",
+      "description": "单文件及无manifest推断",
+      "preparation": "从TD-ASSET-01分离runner.py/cases.json，并生成语义相同cases.yaml。无manifest ZIP包含runner.py+cases.json；多程序ZIP加other.py；多数据ZIP加cases.yaml。通过真实多选再测试runner.py+cases.json自动关联。",
+      "oracle": "单程序无data可存储但不就绪；唯一data可推断；多程序需manifest，多data不得任意选oracle。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-ASSET-03",
+      "description": "版本与Unicode名称",
+      "preparation": "ui-reg-version.json V1为TD-ASSET-02数据；同名同字节重传；V2只把第二case input改a=2,b=-2，expected仍0。另备中文 文件.json及OS允许的特殊符号名称；Windows不允许的名称不伪造HTTP。",
+      "oracle": "V1重复ID/version不变，V2新ID/version且旧版仍可回读；名称按文本显示。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-ASSET-04",
+      "description": "扩展名矩阵",
+      "preparation": "准备.py/.c/.h/.s/.S/.asm/.json/.yaml/.yml/.txt/.md/.ld/.exe：C=int f(void){return 0;}，汇编仅无害注释，数据复用两cases；只检查存储，代码不执行。过滤器外样本用原生All files。",
+      "oracle": "以后记录真实接受/拒绝；.S归一.s；.asm选择器与后端集合静态不一致，只是待实测疑点。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-ASSET-05",
+      "description": "字节和basename边界",
+      "preparation": "未来准备0/1/16MiB/16MiB+1字节.txt，填无害文本；160和161字符ASCII简单basename（含扩展名且OS允许），唯一ui-reg前缀。",
+      "oracle": "1字节至16MiB含边界、最多160字符；存储txt不代表DATA_VALID。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-ASSET-06",
+      "description": "容器及成员错误",
+      "preparation": "分别生成非ZIP字节bad.zip、空ZIP、仅目录ZIP、含readme.exe ZIP、坏成员CRC ZIP、manifest.json=[]及截断JSON ZIP；每个只一个缺陷。",
+      "oracle": "明确上传失败且无可用新资产；坏容器不记作存储成功。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-ASSET-07",
+      "description": "ZIP路径冲突特殊成员",
+      "preparation": "用ZIP工具分别制造../escape.py、/absolute.py、反斜线a/b变体、C:/x.py、a/./b.py、>240字符名、重复same.py、A.py+a.py、a.py与a.py/child.py、Unix symlink/FIFO模式、加密ZIP；每个附无害runner.py且仅一个目标缺陷。",
+      "oracle": "全部目标样本拒绝；纯UI不能独立证明无目录外写入或staging清理。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-ASSET-08",
+      "description": "ZIP资源边界",
+      "preparation": "生成128/129个1字节.txt成员；展开32MiB/32MiB+1及单成员16MiB/16MiB+1；总上传<=16MiB且目标外限制合法。展开样本用多段可压缩但实际比率<250内容；250:1上下样本按真实ZIP元信息计算比率，记录精确压缩/展开字节，防止其它限额抢先触发。",
+      "oracle": "目标边界独立命中才算覆盖；128、32MiB、250:1以内合法，超限拒绝。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-01",
+      "description": "case数据契约矩阵",
+      "preparation": "独立派生cases=[]、100000/100001条、重复ID、空/空白/201字符/换行ID、非对象case、缺expected、input=[]、JSON NaN/Infinity、坏YAML；合法expected=null/true/9007199254740993。大整数直接保存文本，不经JS数值序列化。",
+      "oracle": "非法data FAIL；合法JSON类型及精确整数保持；缺input实现允许，不误判必填。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-02",
+      "description": "Python语法接口依赖矩阵",
+      "preparation": "派生runner.py：def broken(:；无run_tests；两个顶层同名run_tests；1参/3参/*args/**kwargs；正确两参但顶层import ui_reg_missing_module_987654321。其余manifest/data合法。",
+      "oracle": "syntax与contract失败区分；缺import静态UNVERIFIED，仅显式运行才ERROR，无自动安装。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-03",
+      "description": "manifest和target矩阵",
+      "preparation": "从Python bundle派生schema_version=\"2.0\"、kind未知/c与.py不符、entry缺文件/../x.py、build=[]、run=[]、target=[]、target.architecture=1、未知backend、Python compile-only、host architecture=\"ui-reg-nonexistent-arch\"。",
+      "oracle": "上传存储与静态可执行分离；files或target对应FAIL/UNSUPPORTED，不伪造READY。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-04",
+      "description": "真实FAIL及协议ERROR",
+      "preparation": "独立ZIP变体runner输出actual=a+b+1；return []；重复同ID；额外unknown-01；缺actual/error；actual=float(\"nan\")；raise RuntimeError(\"UIREG expected failure\")；单case {\"id\":...,\"error\":\"UIREG per-case error\"}。原expected保持5/0。",
+      "oracle": "加1实际6/1为FAIL，其余协议/运行错误ERROR，保留已观测结果；不改oracle迎合输出。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-05",
+      "description": "expected输入隔离探针",
+      "preparation": "Python两参runner返回[{\"id\":c[\"id\"],\"actual\":(\"expected\" not in c)} for c in data[\"cases\"]]；两case expected均true，input不含expected；runner不打开原数据文件。",
+      "oracle": "实际true/true证明此输入契约不带expected；不宣称代码安全沙箱或oracle绝对独立。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-06",
+      "description": "已有C汇编示例",
+      "preparation": "未来人工审读并打包examples/web_assets/host_c_sum/的manifest.json/test_sum.c/data.json；negative使用data_negative.json。汇编打包host_assembly_sum/的manifest.json/driver.c/add.S/data.json。人工独立确认整数和，编译器仅选已装获准GCC/Clang。",
+      "oracle": "正例actual逐case等于独立整数和，negative真实FAIL；编译PASS不能代替offline结果。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-07",
+      "description": "构建限制和C语法错",
+      "preparation": "派生C manifest：compiler=\"ui-reg-compiler-does-not-exist\"，sources空/33项/缺文件/.json，flags含-o输出覆盖、@args、-fplugin=x；合法对照-O0/-Wall；语法错源单独变体。",
+      "oracle": "错误依赖/源码/flags静态BLOCKED；C语法仅真正编译失败，静态不虚报已编译。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-08",
+      "description": "compile-only",
+      "preparation": "单add.c内容int add(int a,int b){return a+b;}；manifest kind=c,entry=add.c,data=cases.json,target.backend=compile-only,build.sources=[\"add.c\"]，compiler为已装获准交叉编译器。双单元变体另加other.c及sources项。",
+      "oracle": "单单元COMPLETED/compile-only，零架构PASS、无hardware；双单元静态BLOCKED。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-09",
+      "description": "有界超时及部分输出",
+      "preparation": "Python bundle run.timeout_s=1，runner先yield第一个case真实整数和，再time.sleep(10)后yield其它；代码无网络/文件写。另备timeout_s=0和超当前上限变体。",
+      "oracle": "真实超时ERROR/TIMEOUT且已观测case保留；部分结果不是完整PASS；非法预算明确拒绝。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-10",
+      "description": "ESP32-C6示例及不支持目标",
+      "preparation": "未来审读并打包examples/web_assets/esp32c6_sum/的manifest.json/test_sum.c/add.S/data.json；negative用data_negative.json；派生chip=\"unsupported-chip\"、Python kind+esp-idf-serial变体。人工确认独立加法oracle。",
+      "oracle": "资产页静态不flash；只有明确选真实板Run产生board-serial证据；negative expected不迎合实测。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-AVAL-11",
+      "description": "完整性故障交接条件",
+      "preparation": "先UI上传Python fixture记录真实ID；未来仅在该批次允许的专用状态，由环境维护者改此测试runner.py一字节或删除该文件，保留恢复副本。本轮不制造故障、不改私人资产。",
+      "oracle": "files FAIL说明hash改变或文件缺失；普通UI不能编辑存储资产，不注入响应补覆盖。",
+      "availability": "NOT_PREPARED"
+    }
+  ],
+  "cases": [
+    {
+      "id": "UI-DEV-001",
+      "revision": 1,
+      "title": "无设备扫描与注册保护",
+      "feature_ids": [
+        "F-DEV-01"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-DEV-01"
+      ],
+      "steps": [
+        {
+          "action": "进入 Devices & models，记录设备列表，点击 Scan devices。",
+          "expected": "正常无设备显示空列表和No serial devices found；发现/驱动失败须区别记录。",
+          "evidence": "扫描结束notice及全图。"
+        },
+        {
+          "action": "用键盘查看 Connected device 与 Confirm device registration。",
+          "expected": "无可选设备且不能提交注册，不出现虚构设备。",
+          "evidence": "选择项与禁用状态。"
+        },
+        {
+          "action": "进入Run tests再返回Devices，重复Scan。",
+          "expected": "无凭空出现的目标或注册，结果与人工无设备条件一致。",
+          "evidence": "两页空列表和重复扫描结果。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "保留界面/报告证据与本轮测试记录；不删除用户数据。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEV-002",
+      "revision": 1,
+      "title": "设备详情切换与执行目标独立",
+      "feature_ids": [
+        "F-DEV-01",
+        "F-DEV-02"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "两块可区分获准真实设备已连接；人工标签与端口已对应。"
+      ],
+      "data_ids": [
+        "TD-DEV-02"
+      ],
+      "steps": [
+        {
+          "action": "Scan后在Run tests只选物理板A。",
+          "expected": "目标端口对应实物A，未选B。",
+          "evidence": "A勾选状态及端口。"
+        },
+        {
+          "action": "进入Devices点击B的Inspect，再用Connected device切A/B。",
+          "expected": "端口、USB、身份、参数随检查对象变化，无上一设备残留。",
+          "evidence": "A/B逐项详情。"
+        },
+        {
+          "action": "回Run tests核对勾选，再回Devices检查B。",
+          "expected": "执行目标仍只有A；检查对象改变不改变执行选择。",
+          "evidence": "返回前后目标集合。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "保留界面/报告证据与本轮测试记录；不删除用户数据。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEV-003",
+      "revision": 1,
+      "title": "创建本地型号并刷新回读",
+      "feature_ids": [
+        "F-DEV-03"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-DEV-03"
+      ],
+      "steps": [
+        {
+          "action": "填写Model name、Manufacturer、Chip family、Hardware revision、Specifications与Shared model matching features。",
+          "expected": "所有输入符合精确fixture配方。",
+          "evidence": "填写后表单。"
+        },
+        {
+          "action": "点击Save local model profile，展开Model profile。",
+          "expected": "出现唯一名称与local来源且可选择；不只看成功toast。",
+          "evidence": "新下拉选项及来源。"
+        },
+        {
+          "action": "刷新并Scan，再选择新型号。",
+          "expected": "同型号仍可用；无独立详情页时只断言名称来源持久，参数由UI-DEV-007注册回读验证。",
+          "evidence": "刷新后的选项及关联用例记录。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEV-004",
+      "revision": 1,
+      "title": "名称与JSON对象负面校验",
+      "feature_ids": [
+        "F-DEV-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-DEV-04"
+      ],
+      "steps": [
+        {
+          "action": "逐次填写空/空白名称、坏JSON或非对象specs/match，其余字段保持合法。",
+          "expected": "每次只有一个目标缺陷，唯一名称可追踪。",
+          "evidence": "每个变体输入。"
+        },
+        {
+          "action": "点击Save local model profile，记录原生表单或应用错误。",
+          "expected": "非法输入明确阻止，不产生正常创建结果。",
+          "evidence": "错误原文。"
+        },
+        {
+          "action": "Scan并刷新核对同名前缀，再保存合法对照。",
+          "expected": "负例没有新增可用型号，合法对照可保存；不声称磁盘未写任何临时数据。",
+          "evidence": "选项前后对照和合法ID。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEV-005",
+      "revision": 1,
+      "title": "共享匹配字面值与USB边界",
+      "feature_ids": [
+        "F-DEV-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "boundary"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-DEV-04"
+      ],
+      "steps": [
+        {
+          "action": "逐个填写serial_number/mac/未知键及非法vid/pid/product。",
+          "expected": "只改变匹配字段，避免其它错误遮蔽。",
+          "evidence": "match原文。"
+        },
+        {
+          "action": "分别Save，随后提交vid=65535及十六进制字符串合法对照。",
+          "expected": "未知键/负数/65536/布尔/空product拒绝；合法边界接受。",
+          "evidence": "逐变体错误或新选项。"
+        },
+        {
+          "action": "刷新再核对型号列表。",
+          "expected": "合法样本持续可选，负例无可见记录；无参数详情时不声称归一值已独立回读。",
+          "evidence": "刷新后选项矩阵。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEV-006",
+      "revision": 1,
+      "title": "名称规格深度与编码大小边界",
+      "feature_ids": [
+        "F-DEV-03"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "boundary",
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-DEV-04",
+        "TD-DEV-05"
+      ],
+      "steps": [
+        {
+          "action": "填256/257字符名称及深度、字符串、数组、总编码边界fixture。",
+          "expected": "每次独立目标边界，记录精确长度/字节与层数。",
+          "evidence": "输入与计数配方。"
+        },
+        {
+          "action": "逐项Save并记录结果。",
+          "expected": "合法限内样本可保存；超限明确拒绝，不被无关字段错误遮蔽。",
+          "evidence": "逐样本错误/创建结果。"
+        },
+        {
+          "action": "刷新核对唯一名称与local来源。",
+          "expected": "仅接受样本可选；有限JSON要求没有被绕过。",
+          "evidence": "刷新选项及边界矩阵。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEV-007",
+      "revision": 1,
+      "title": "稳定chip身份注册与参数持久化",
+      "feature_ids": [
+        "F-DEV-04",
+        "F-DEV-03"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "稳定native USB测试板与本地型号实际可用；允许注册及安全接拔，不执行固件。"
+      ],
+      "data_ids": [
+        "TD-DEV-02",
+        "TD-DEV-03"
+      ],
+      "steps": [
+        {
+          "action": "选择稳定chip身份A、本地测试profile和唯一Local nickname。",
+          "expected": "身份、profile及实物对应。",
+          "evidence": "注册前Identity scope/ID、profile、alias。"
+        },
+        {
+          "action": "点击Confirm device registration，再Scan和Inspect A。",
+          "expected": "已注册状态与alias回读，Parameters含ram/clock/tags及R1。",
+          "evidence": "注册详情和Parameters。"
+        },
+        {
+          "action": "刷新；在无活动任务时人工安全接拔A再Scan。",
+          "expected": "同一物理身份注册持续，不串到B。",
+          "evidence": "刷新/接拔前后身份、alias与参数。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEV-008",
+      "revision": 1,
+      "title": "无稳定身份注册仅服务器会话分配",
+      "feature_ids": [
+        "F-DEV-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "真实无稳定chip身份接口可用；未来新服务会话由批次环境管理提供，不在此例擅自重启。"
+      ],
+      "data_ids": [
+        "TD-DEV-02",
+        "TD-DEV-03"
+      ],
+      "steps": [
+        {
+          "action": "Inspect仅usb_interface身份的真实桥接设备。",
+          "expected": "没有稳定Identity ID，不把桥接serial当chip。",
+          "evidence": "scope/ID/serial详情。"
+        },
+        {
+          "action": "选择profile及唯一alias并确认，再Scan。",
+          "expected": "提示session only，同服务器会话显示session_assigned及alias。",
+          "evidence": "提示原文和重扫详情。"
+        },
+        {
+          "action": "刷新浏览器；在批次已有允许的新服务器会话条件后重新Scan同接口。",
+          "expected": "浏览器刷新仍可能保留服务器会话；真正新服务器会话中无持久注册；无该条件时此子断言受限。",
+          "evidence": "刷新和新会话标识、registration对照。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。",
+        "不将浏览器刷新当服务器会话结束；不能注入状态制造session-only证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEV-009",
+      "revision": 1,
+      "title": "注册缺选择超长alias及拔出竞争",
+      "feature_ids": [
+        "F-DEV-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "安全接拔测试板；原注册和alias已记录。"
+      ],
+      "data_ids": [
+        "TD-DEV-02",
+        "TD-DEV-03"
+      ],
+      "steps": [
+        {
+          "action": "选设备但保持Choose a model尝试确认，再选profile并填257字符alias。",
+          "expected": "缺profile明确错误，未静默采用其它型号。",
+          "evidence": "缺项错误与alias输入。"
+        },
+        {
+          "action": "提交长alias后重扫核对原注册；恢复短alias，人工拔当前板后立即确认。",
+          "expected": "超长alias/已断开设备明确拒绝，不覆盖旧注册。",
+          "evidence": "两次错误及旧alias。"
+        },
+        {
+          "action": "重连接Scan并Inspect，必要时以合法短alias恢复本批次注册。",
+          "expected": "设备对应正确，负样本alias未落成可见注册。",
+          "evidence": "重扫profile/alias与实物对应。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEV-010",
+      "revision": 1,
+      "title": "候选规则标签不被物理注册提升",
+      "feature_ids": [
+        "F-DEV-05",
+        "F-DEV-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "匹配真实共享USB字段的测试规则已经UI导入；两板才完整覆盖。"
+      ],
+      "data_ids": [
+        "TD-DEV-02",
+        "TD-CAT-01"
+      ],
+      "steps": [
+        {
+          "action": "对具有匹配公共规则的板Inspect。",
+          "expected": "候选显示source、matched fields、status和scope，仍需确认。",
+          "evidence": "候选标签及scope。"
+        },
+        {
+          "action": "选择候选profile确认该物理板，重扫检查。",
+          "expected": "设备注册成功，但规则验证状态不因确认升级。",
+          "evidence": "注册前后候选状态。"
+        },
+        {
+          "action": "Inspect另一块未注册同类板。",
+          "expected": "不能把它自动标为已注册；合成HARDWARE_TESTED标签只验证显示，不证明真实硬件。",
+          "evidence": "第二板身份/recognition/候选。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-DEV-011",
+      "revision": 1,
+      "title": "接拔重扫保留有效目标剔除失效目标",
+      "feature_ids": [
+        "F-DEV-01",
+        "F-DEV-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "无活动任务占用，允许人工安全接拔。"
+      ],
+      "data_ids": [
+        "TD-DEV-02"
+      ],
+      "steps": [
+        {
+          "action": "Run中选A/B，Devices检查B，记录所选集合。",
+          "expected": "实物与端口对应，无任务在执行。",
+          "evidence": "选择与详情基线。"
+        },
+        {
+          "action": "人工拔B后点击Scan devices。",
+          "expected": "B消失、A仍选中；失效B不映射成A，详情无错误残留。",
+          "evidence": "扫描后列表/勾选/详情。"
+        },
+        {
+          "action": "重连B后Scan并检查目标集合。",
+          "expected": "B身份正确，需按实际设计显式重新选择；检查动作不会执行或自动新增错误目标。",
+          "evidence": "重连端口、身份及选择。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "保留界面/报告证据与本轮测试记录；不删除用户数据。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-001",
+      "revision": 1,
+      "title": "无源更新检查保留离线目录",
+      "feature_ids": [
+        "F-CAT-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "专用状态已由环境维护者确认为未配置源，不读取私人配置。"
+      ],
+      "data_ids": [
+        "TD-CAT-05"
+      ],
+      "steps": [
+        {
+          "action": "进入Public catalog updates，记录公共/local选项和现版。",
+          "expected": "现目录正常可读。",
+          "evidence": "版本与选项基线。"
+        },
+        {
+          "action": "点击Check for updates，展开返回信息。",
+          "expected": "无源时UNCONFIGURED且说明手动导入可用，无伪造下载。",
+          "evidence": "状态和返回展示。"
+        },
+        {
+          "action": "Scan并刷新核对profile。",
+          "expected": "检查未自动改变目录，原型号可用。",
+          "evidence": "刷新前后选项。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "保留界面/报告证据与本轮测试记录；不删除用户数据。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-002",
+      "revision": 1,
+      "title": "远程发现更新不自动应用",
+      "feature_ids": [
+        "F-CAT-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "受控GitHub HTTPS源已配置且真有更高合法版。"
+      ],
+      "data_ids": [
+        "TD-CAT-01",
+        "TD-CAT-05"
+      ],
+      "steps": [
+        {
+          "action": "记录旧版和profile名，点击Check for updates。",
+          "expected": "真实受控源有新版时显示UPDATE AVAILABLE及新旧版。",
+          "evidence": "返回版本与状态。"
+        },
+        {
+          "action": "不点Apply，Scan并展开Model profile。",
+          "expected": "仍为旧版profile内容，新目录未自动生效。",
+          "evidence": "旧profile对照。"
+        },
+        {
+          "action": "重复Check并刷新后再核对目录。",
+          "expected": "提示仍准确且未自动应用。",
+          "evidence": "两次检查与刷新后目录。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "保留界面/报告证据与本轮测试记录；不删除用户数据。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-003",
+      "revision": 1,
+      "title": "离线导入持久保留私有型号与注册",
+      "feature_ids": [
+        "F-CAT-02"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "专用可恢复状态，起始版本与快照恢复方案已记录；本地测试profile及注册存在。"
+      ],
+      "data_ids": [
+        "TD-CAT-01",
+        "TD-DEV-03",
+        "TD-DEV-02"
+      ],
+      "steps": [
+        {
+          "action": "记录起始版本/local型号/注册，展开Apply a catalog data file选择V1。",
+          "expected": "JSON选择尚不改变目录，可核对文件名。",
+          "evidence": "导入前基线与文件名。"
+        },
+        {
+          "action": "点击Apply selected catalog，查看返回再Scan。",
+          "expected": "APPLIED且version/previous_version正确；public更新可选，local与注册仍在。",
+          "evidence": "真实Apply回执（APPLIED/version/previous_version，注意随后Check覆盖风险）及重扫后公共/local选项和注册；可读回执缺失记受限。"
+        },
+        {
+          "action": "刷新，选择新公共profile，再回读原注册参数。",
+          "expected": "目录持久且私有参数/alias保留，不仅toast成功。",
+          "evidence": "刷新后公共/local和Parameters。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。",
+        "必须分别核对Apply回执与刷新后的实际目录；回执被自动Check覆盖而不可核实时，不宣称完整通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。",
+        "用批次授权的显式快照回滚恢复起始目录；无匹配快照时保留并标待恢复，不擅改文件。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。",
+        "静态实现风险待浏览器验证：Apply返回先写result，随后自动checkCatalog可能覆盖同区，使APPLIED/UNCHANGED/previous_version瞬时可见。要在真实UI保留可读Apply证据（必要时获准屏幕录制回看）；若无法读取则此断言受限/未通过，不以toast或后续Check JSON冒充Apply返回，不注入拦截。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-004",
+      "revision": 1,
+      "title": "完全相同目录重复导入幂等",
+      "feature_ids": [
+        "F-CAT-02",
+        "F-CAT-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-CAT-01",
+        "TD-CAT-03"
+      ],
+      "steps": [
+        {
+          "action": "选择已应用过且字节完全相同的V1。",
+          "expected": "对照当前版和内容一致。",
+          "evidence": "当前版与文件配方。"
+        },
+        {
+          "action": "点击Apply并查看返回。",
+          "expected": "UNCHANGED，不递增版本或重复profile。",
+          "evidence": "真实Apply的UNCHANGED回执，不能拿后续自动Check JSON替代；被覆盖无法取证时记受限。"
+        },
+        {
+          "action": "刷新检查选项数量与原注册。",
+          "expected": "同ID无重复，版本和私有记录不变。",
+          "evidence": "前后选项/注册。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。",
+        "必须分别核对Apply回执与刷新后的实际目录；回执被自动Check覆盖而不可核实时，不宣称完整通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。",
+        "静态实现风险待浏览器验证：Apply返回先写result，随后自动checkCatalog可能覆盖同区，使APPLIED/UNCHANGED/previous_version瞬时可见。要在真实UI保留可读Apply证据（必要时获准屏幕录制回看）；若无法读取则此断言受限/未通过，不以toast或后续Check JSON冒充Apply返回，不注入拦截。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-005",
+      "revision": 1,
+      "title": "坏JSON非对象目录及旧选择清除",
+      "feature_ids": [
+        "F-CAT-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-CAT-02"
+      ],
+      "steps": [
+        {
+          "action": "依次选择坏JSON、[]、null文件。",
+          "expected": "明确Cannot read catalog或JSON object错误，不得到正常候选。",
+          "evidence": "每个选择后的错误。"
+        },
+        {
+          "action": "检查Apply状态并Scan型号。",
+          "expected": "无效候选不能正常应用，当前目录不变。",
+          "evidence": "按钮状态与当前选项。"
+        },
+        {
+          "action": "先选合法V1后换无效文件，再核对Apply和现目录。",
+          "expected": "无效新选择不误用先前合法候选应用；未点Apply前不改变目录。",
+          "evidence": "选择切换与目录证据。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-006",
+      "revision": 1,
+      "title": "目录模式及规则证据负面矩阵",
+      "feature_ids": [
+        "F-CAT-03"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "boundary"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-CAT-02"
+      ],
+      "steps": [
+        {
+          "action": "逐个选择合法JSON对象但schema/profile/validation/source错误的文件。",
+          "expected": "一次一目标错误，不被根JSON问题遮蔽。",
+          "evidence": "选择文件与缺陷配方。"
+        },
+        {
+          "action": "Apply并记录模式错误。",
+          "expected": "错误明确且无APPLIED；缺evidence/scope不能声称已验证。",
+          "evidence": "逐样本错误原文。"
+        },
+        {
+          "action": "刷新重扫核对目录，再用合法对照继续。",
+          "expected": "拒绝不替换现版或local；合法对照仍可用。",
+          "evidence": "前后版本/选项矩阵。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-007",
+      "revision": 1,
+      "title": "同版内容冲突和降级保护",
+      "feature_ids": [
+        "F-CAT-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-CAT-03"
+      ],
+      "steps": [
+        {
+          "action": "选同版不同profile内容文件并Apply。",
+          "expected": "同版冲突明确拒绝，原内容保留。",
+          "evidence": "错误与原profile名。"
+        },
+        {
+          "action": "再选低版本目录Apply。",
+          "expected": "要求新版或显式回滚，不静默降级。",
+          "evidence": "版本错误原文。"
+        },
+        {
+          "action": "刷新扫描核对版本、公共profile和注册。",
+          "expected": "两次拒绝均无覆盖。",
+          "evidence": "状态对照。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-008",
+      "revision": 1,
+      "title": "公共更新不得覆盖私有型号ID",
+      "feature_ids": [
+        "F-CAT-03",
+        "F-CAT-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "真实测试板已注册到TD-DEV-03本地profile；Inspect可见Profile ID。仅创建local下拉只显示name/source，无法取得自动ID时本例不执行。"
+      ],
+      "data_ids": [
+        "TD-CAT-03",
+        "TD-DEV-03",
+        "TD-DEV-02"
+      ],
+      "steps": [
+        {
+          "action": "先Inspect已注册本地测试profile的真实板，从Profile ID抄录精确local ID；选择含该冲突ID的合法新版目录。",
+          "expected": "真实注册profile ID与fixture精确相等；未注册/无板卡不能从name/source下拉猜自动ID。",
+          "evidence": "注册详情Profile ID、local名称与冲突fixture配方。"
+        },
+        {
+          "action": "Apply检查返回。",
+          "expected": "明确private model IDs冲突，拒绝整体更新。",
+          "evidence": "错误原文。"
+        },
+        {
+          "action": "刷新核对local来源及原注册参数。",
+          "expected": "local和注册保留，现公共版本未变。",
+          "evidence": "刷新后详情和版本。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-009",
+      "revision": 1,
+      "title": "文件包装旧expected_version保护",
+      "feature_ids": [
+        "F-CAT-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-CAT-03"
+      ],
+      "steps": [
+        {
+          "action": "记录现版，选择catalog加旧expected_version包装文件。",
+          "expected": "前端允许JSON对象，但尚未改变目录。",
+          "evidence": "现版及包装字段。"
+        },
+        {
+          "action": "点击Apply查看返回。",
+          "expected": "Catalog changed明确拒绝，不应用内部合法新版。",
+          "evidence": "错误原文。"
+        },
+        {
+          "action": "刷新扫描核对profile与local。",
+          "expected": "现版本与私有数据保持。",
+          "evidence": "前后版本与选项。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-010",
+      "revision": 1,
+      "title": "已下载更新并发版本保护",
+      "feature_ids": [
+        "F-CAT-01",
+        "F-CAT-03"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "同服务两个真实tab、受控源、专用可恢复目录；无活动测试。",
+        "tab A必须新建或整页reload后开始，以确保内存catalogFile为空；仅Check不会清除先前本地文件，且Apply优先采用catalogFile。"
+      ],
+      "data_ids": [
+        "TD-CAT-01",
+        "TD-CAT-05"
+      ],
+      "steps": [
+        {
+          "action": "打开新tab A或整页reload，确认本轮从未选择本地目录文件，然后Check远程新版并保留待Apply。",
+          "expected": "A的候选来自downloaded catalog，current_version已记录；不得让旧catalogFile优先遮蔽并发保护路径。",
+          "evidence": "新tab/reload起点、未选本地文件与A检查返回版本。"
+        },
+        {
+          "action": "tab B用真实文件导入另一合法新版，再回A点Apply。",
+          "expected": "B真改变版本；A旧expected_version冲突而不覆盖B。",
+          "evidence": "B返回与A错误。"
+        },
+        {
+          "action": "A重新Check并刷新，两tab核对。",
+          "expected": "当前目录一致，必须审查最新版本再应用。",
+          "evidence": "两tab版本对照。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-011",
+      "revision": 1,
+      "title": "高级回滚控制文件及无快照错误",
+      "feature_ids": [
+        "F-CAT-04"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "专用环境已有真实目录快照；批次允许回滚。"
+      ],
+      "data_ids": [
+        "TD-CAT-04",
+        "TD-CAT-01"
+      ],
+      "steps": [
+        {
+          "action": "确认V1/V2快照存在，记录现版，经Apply a catalog data file选择rollback控制文件。",
+          "expected": "没有专用回滚按钮；控制对象和目标版明确。",
+          "evidence": "文件名及现版/目标版。"
+        },
+        {
+          "action": "Apply后刷新核对公共profile和私有注册。",
+          "expected": "恢复指定快照，local/注册保留。",
+          "evidence": "真实Apply回执版本（留意自动Check覆盖）与刷新后的profile/注册；回执无法读取不记完整通过。"
+        },
+        {
+          "action": "选不存在快照或非布尔flag控制文件Apply。",
+          "expected": "明确错误，不再改变现目录。",
+          "evidence": "错误及现版本。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。",
+        "必须分别核对Apply回执与刷新后的实际目录；回执被自动Check覆盖而不可核实时，不宣称完整通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。",
+        "这是文件驱动高级路径，不宣称有专门可发现按钮，不对用户目录试验。",
+        "静态实现风险待浏览器验证：Apply返回先写result，随后自动checkCatalog可能覆盖同区，使APPLIED/UNCHANGED/previous_version瞬时可见。要在真实UI保留可读Apply证据（必要时获准屏幕录制回看）；若无法读取则此断言受限/未通过，不以toast或后续Check JSON冒充Apply返回，不注入拦截。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-CAT-012",
+      "revision": 1,
+      "title": "远程失败及网络恢复仍可用离线目录",
+      "feature_ids": [
+        "F-CAT-01"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "受控源和故障版本已准备；网络切换不影响用户任务。"
+      ],
+      "data_ids": [
+        "TD-CAT-05"
+      ],
+      "steps": [
+        {
+          "action": "针对维护者实际配置的SHA/版本错误远程fixture点击Check。",
+          "expected": "真实条件产生CHECK_FAILED与原因，不注入返回。",
+          "evidence": "源条件交接及错误。"
+        },
+        {
+          "action": "在批次允许的人工断网后Check，再读型号与设备详情。",
+          "expected": "失败但本地公共/local仍可读。",
+          "evidence": "断网错误及离线目录。"
+        },
+        {
+          "action": "恢复网络对合法源再Check。",
+          "expected": "检查恢复正确，失败期间未自动改目录。",
+          "evidence": "恢复后版本与现用目录。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "保留界面/报告证据与本轮测试记录；不删除用户数据。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-001",
+      "revision": 1,
+      "title": "空资产库与无资产操作保护",
+      "feature_ids": [
+        "F-ASSET-01",
+        "F-AVAL-01"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "专用环境原本无资产，不删除用户资产构造空库。"
+      ],
+      "data_ids": [],
+      "steps": [
+        {
+          "action": "在专用空资产状态进入Test assets并点击Refresh。",
+          "expected": "Available assets为空，Uploaded asset无虚构条目。",
+          "evidence": "空库与选择项。"
+        },
+        {
+          "action": "键盘遍历验证控件，再进Run tests选择Uploaded test asset。",
+          "expected": "无资产不能提交验证或选不存在资产，不生成验证任务。",
+          "evidence": "两页选择与禁用状态。"
+        },
+        {
+          "action": "回Test assets刷新，再查看Jobs任务基线。",
+          "expected": "无新增资产、验证或执行报告；禁用保护的功能结果不仅是按钮外观。",
+          "evidence": "空库与任务前后对照。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "保留界面/报告证据与本轮测试记录；不删除用户数据。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-002",
+      "revision": 1,
+      "title": "单文件上传持久化与Run选择回读",
+      "feature_ids": [
+        "F-ASSET-01",
+        "F-ASSET-03"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-02"
+      ],
+      "steps": [
+        {
+          "action": "在Choose files or a test bundle用原生选择器选择cases.json。",
+          "expected": "预览名称/KB与实际文件相符，选择未立即上传。",
+          "evidence": "文件名与预览。"
+        },
+        {
+          "action": "点击Upload selected files，点击新Available assets条目并展开metadata。",
+          "expected": "filename/files/size/kind/id/version符合fixture，NOT_VALIDATED且未伪造执行。",
+          "evidence": "完整metadata。"
+        },
+        {
+          "action": "刷新重选同ID，再进Run tests的Uploaded asset下拉。",
+          "expected": "同一ID持久且Run可选，上传成功后文件预览清空。",
+          "evidence": "刷新ID、Run选项及预览状态。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-003",
+      "revision": 1,
+      "title": "多选文件自动关联bundle",
+      "feature_ids": [
+        "F-ASSET-01",
+        "F-ASSET-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-02"
+      ],
+      "steps": [
+        {
+          "action": "原生多选runner.py及cases.json，核对两文件预览。",
+          "expected": "名称大小完整，选择不执行代码。",
+          "evidence": "双文件预览。"
+        },
+        {
+          "action": "Upload后点新记录查看files/manifest。",
+          "expected": "两成员同bundle关联，entry=runner.py且data=cases.json，不拆成无关联资产。",
+          "evidence": "files/manifest及ID。"
+        },
+        {
+          "action": "Check without execution后刷新重读。",
+          "expected": "data识别2个case，关联持久且compile/offline/hardware未运行。",
+          "evidence": "分层与持久metadata。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-004",
+      "revision": 1,
+      "title": "扩展名矩阵与asm静态契约疑点核实",
+      "feature_ids": [
+        "F-ASSET-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-04"
+      ],
+      "steps": [
+        {
+          "action": "逐类型单选fixture，过滤器外用原生All files，不改DOM。",
+          "expected": "记录正常选择器可选择范围，选择成功不等于上传接受。",
+          "evidence": "过滤器与文件名。"
+        },
+        {
+          "action": "逐项Upload后查看metadata或拒绝错误。",
+          "expected": "允许类型真实入库，.exe拒绝，.S按.s归一；.asm实际结果在此取证。",
+          "evidence": "每类型ID/kind或错误。"
+        },
+        {
+          "action": "Refresh对照列表与页面支持类型文案。",
+          "expected": "若声明与接受不符记录缺陷；本计划只列.asm静态疑点，不提前记实测失败或通过。",
+          "evidence": "类型结果矩阵及文案。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-005",
+      "revision": 1,
+      "title": "同内容去重同名新版本保留旧版",
+      "feature_ids": [
+        "F-ASSET-03"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-03"
+      ],
+      "steps": [
+        {
+          "action": "上传ui-reg-version.json V1并记录id/version/sha256。",
+          "expected": "明确内容身份，不只记录名称。",
+          "evidence": "V1 metadata。"
+        },
+        {
+          "action": "同名同字节重复上传并Refresh。",
+          "expected": "ID/version不变，无重复条目。",
+          "evidence": "前后数量与身份。"
+        },
+        {
+          "action": "上传同basename改内容V2，分别点V1/V2。",
+          "expected": "新ID和递增version，旧ID仍可回读，旧内容未被覆盖。",
+          "evidence": "两版本metadata。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-006",
+      "revision": 1,
+      "title": "上传字节和basename长度边界",
+      "feature_ids": [
+        "F-ASSET-04"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "boundary"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-05"
+      ],
+      "steps": [
+        {
+          "action": "逐个选择0/1/16MiB/16MiB+1及160/161字符basename样本。",
+          "expected": "每次一文件，精确记录字节与OS允许条件。",
+          "evidence": "预览及fixture计数。"
+        },
+        {
+          "action": "Upload查看接受metadata或错误。",
+          "expected": "零字节/超16MiB/超160名称拒绝，合法边界可存；传输层先拒绝需如实记层次。",
+          "evidence": "逐样本返回与错误。"
+        },
+        {
+          "action": "Refresh核对成功记录与旧资产。",
+          "expected": "仅接受样本可选，旧资产可读；txt存储不当作DATA_VALID。",
+          "evidence": "记录矩阵。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-007",
+      "revision": 1,
+      "title": "坏空ZIP及不支持成员拒绝",
+      "feature_ids": [
+        "F-ASSET-02",
+        "F-ASSET-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-06"
+      ],
+      "steps": [
+        {
+          "action": "逐个原生选择坏ZIP、空ZIP、仅目录、.exe、坏CRC/manifest样本。",
+          "expected": "每个只有一个目标缺陷，文件选择正确。",
+          "evidence": "文件名及配方。"
+        },
+        {
+          "action": "逐项Upload并记录错误。",
+          "expected": "容器/无支持文件/成员/manifest错误明确，无正常资产结果。",
+          "evidence": "错误原文。"
+        },
+        {
+          "action": "Refresh列表，并选旧合法资产做静态检查。",
+          "expected": "无失败样本可用条目，旧资产未损坏；UI不能证明staging清理。",
+          "evidence": "前后列表及合法对照。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-008",
+      "revision": 1,
+      "title": "ZIP相对路径遍历保护",
+      "feature_ids": [
+        "F-ASSET-04"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-07"
+      ],
+      "steps": [
+        {
+          "action": "依次选择路径非法单缺陷ZIP，不选真实系统文件。",
+          "expected": "仅fixture容器携带不安全路径。",
+          "evidence": "文件与成员配方。"
+        },
+        {
+          "action": "Upload记录每个具体拒绝。",
+          "expected": "../、绝对、反斜线、盘符、点路径和超长成员拒绝。",
+          "evidence": "错误原文。"
+        },
+        {
+          "action": "Refresh核对资产列表及合法对照。",
+          "expected": "无非法bundle可用；不从toast推断目录外写入/临时清理已获证明。",
+          "evidence": "列表及证据范围记录。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-009",
+      "revision": 1,
+      "title": "ZIP碰撞链接特殊文件和加密保护",
+      "feature_ids": [
+        "F-ASSET-04"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-07"
+      ],
+      "steps": [
+        {
+          "action": "逐个选择真实具有重复/大小写碰撞/文件目录冲突/symlink/FIFO/加密属性的ZIP。",
+          "expected": "不用仅改扩展名代替真实目标属性。",
+          "evidence": "fixture属性交接与文件名。"
+        },
+        {
+          "action": "逐项Upload并查看错误。",
+          "expected": "对应冲突或特殊成员明确拒绝，不生成可用资产。",
+          "evidence": "逐样本错误。"
+        },
+        {
+          "action": "Refresh检查旧bundle仍可读。",
+          "expected": "可用库未被失败样本污染；不伪造multipart或API补覆盖。",
+          "evidence": "列表和合法metadata。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-010",
+      "revision": 1,
+      "title": "ZIP成员数展开量和压缩比限额",
+      "feature_ids": [
+        "F-ASSET-04"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "boundary",
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-08"
+      ],
+      "steps": [
+        {
+          "action": "选择精确记录元信息的限额上下样本，核对其它限制都合法。",
+          "expected": "128/129成员及展开/单成员/比率可独立命中，不被上传限额遮蔽。",
+          "evidence": "元信息与计算记录。"
+        },
+        {
+          "action": "逐项Upload记录结果与错误层。",
+          "expected": "限内可储存，超限明确拒绝；其它限制先拒绝不记目标分支覆盖。",
+          "evidence": "metadata或具体错误。"
+        },
+        {
+          "action": "Refresh核对成功记录数量与旧资产。",
+          "expected": "只接受样本入库，旧资产不受影响。",
+          "evidence": "结果矩阵及列表。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-011",
+      "revision": 1,
+      "title": "无manifest推断和多程序歧义",
+      "feature_ids": [
+        "F-ASSET-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-02"
+      ],
+      "steps": [
+        {
+          "action": "分别上传单程序单数据、多程序无manifest、多数据ZIP。",
+          "expected": "唯一程序/数据可推断，多程序需manifest，多数据不得任意选oracle。",
+          "evidence": "各上传结果。"
+        },
+        {
+          "action": "点接受资产查看manifest并Check without execution。",
+          "expected": "entry/data正确；多程序拒绝；多数据若存储则data未任意关联且不能错误READY。",
+          "evidence": "manifest及data层。"
+        },
+        {
+          "action": "Refresh回读同ID和关联。",
+          "expected": "推断持久，刷新不切换数据源。",
+          "evidence": "持久metadata与验证。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-012",
+      "revision": 1,
+      "title": "独立程序可存储但无oracle不得执行",
+      "feature_ids": [
+        "F-ASSET-02",
+        "F-AVAL-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-02"
+      ],
+      "steps": [
+        {
+          "action": "仅上传runner.py并查看manifest。",
+          "expected": "kind=python且无虚构data。",
+          "evidence": "files/manifest。"
+        },
+        {
+          "action": "Check without execution查看所有层。",
+          "expected": "syntax/contract可PASS，data FAIL、NOT_READY，hardware NOT_RUN。",
+          "evidence": "完整分层。"
+        },
+        {
+          "action": "正常点击Run executable validation，查看错误/任务终态，再刷新。",
+          "expected": "缺数据执行被明确阻止，无完整PASS报告，负面证据持久。",
+          "evidence": "执行错误及刷新证据。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ASSET-013",
+      "revision": 1,
+      "title": "键盘文件选择取消和Unicode文本显示",
+      "feature_ids": [
+        "F-ASSET-01",
+        "F-ASSET-03"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "accessibility"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-03"
+      ],
+      "steps": [
+        {
+          "action": "Tab到Choose files or a test bundle，打开原生选择器Cancel，再选择Unicode文件。",
+          "expected": "取消不上传；记录浏览器是否保留旧选择，所选名称可读。",
+          "evidence": "焦点和预览变化。"
+        },
+        {
+          "action": "用键盘完成Upload，点记录展开metadata。",
+          "expected": "真实入库，名称按文本显示，不产生意外HTML或执行。",
+          "evidence": "文件名和ID。"
+        },
+        {
+          "action": "刷新并以键盘从Uploaded asset选择同记录并展开证据。",
+          "expected": "同ID与名称持久，键盘可完成流程；OS不允许名称变体如实记受限。",
+          "evidence": "键盘操作与持久metadata。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-001",
+      "revision": 1,
+      "title": "Python静态分层和未执行范围",
+      "feature_ids": [
+        "F-AVAL-01",
+        "F-AVAL-02"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-01"
+      ],
+      "steps": [
+        {
+          "action": "选择唯一Python Sum资产，展开manifest确认entry/data与2个case配方。",
+          "expected": "关联精确且新资产NOT_VALIDATED。",
+          "evidence": "files/manifest/ID。"
+        },
+        {
+          "action": "Check without execution展开全部验证。",
+          "expected": "files/data/syntax/contract相应PASS，dependencies UNVERIFIED；compile/offline/hardware NOT_RUN、hardware_tested=false。",
+          "evidence": "每层状态/message和总状态。"
+        },
+        {
+          "action": "Refresh重选同ID，再核对Jobs/Reports。",
+          "expected": "静态证据持久，无本次伪造执行结果；READY不等于已执行或代码安全。",
+          "evidence": "持久验证和任务/报告对照。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-002",
+      "revision": 1,
+      "title": "缺独立数据不就绪且执行阻止",
+      "feature_ids": [
+        "F-AVAL-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-02"
+      ],
+      "steps": [
+        {
+          "action": "选择仅程序或多数据歧义资产，查看manifest缺唯一data。",
+          "expected": "前置是真缺独立oracle。",
+          "evidence": "manifest/data字段。"
+        },
+        {
+          "action": "Check without execution。",
+          "expected": "data FAIL说明独立expected数据缺失，syntax/contract独立呈现，总状态NOT_READY。",
+          "evidence": "各层与原因。"
+        },
+        {
+          "action": "Refresh重选并正常尝试可执行验证。",
+          "expected": "仍不能无oracle执行，无伪造case PASS。",
+          "evidence": "持久层和执行错误。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-003",
+      "revision": 1,
+      "title": "JSON和YAML纯数据验证持久化",
+      "feature_ids": [
+        "F-AVAL-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-ASSET-02"
+      ],
+      "steps": [
+        {
+          "action": "分别上传并选择合法cases.json/cases.yaml。",
+          "expected": "kind=data且entry正确。",
+          "evidence": "两条metadata。"
+        },
+        {
+          "action": "分别Check without execution展开证据。",
+          "expected": "DATA_VALID，data PASS且2个唯一case；执行/硬件层不虚构PASS。",
+          "evidence": "状态和case数量。"
+        },
+        {
+          "action": "Refresh重新选择两ID。",
+          "expected": "数据身份和验证持续，两格式的预期含义一致。",
+          "evidence": "刷新后ID与验证。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-004",
+      "revision": 1,
+      "title": "数据case格式数量及JSON值边界",
+      "feature_ids": [
+        "F-AVAL-01"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "boundary"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-AVAL-01"
+      ],
+      "steps": [
+        {
+          "action": "逐个上传独立命名负样本和合法边界对照。",
+          "expected": "一次一缺陷，100000/100001精确计数；大整数不经JS舍入。",
+          "evidence": "样本名及构造计数。"
+        },
+        {
+          "action": "逐个Check without execution看data层。",
+          "expected": "空/超量/重复/非法ID/缺expected/非对象input/NaN明确FAIL；合法null/bool/整数接受。",
+          "evidence": "逐样本data状态与message。"
+        },
+        {
+          "action": "Refresh回读，再记录UI无法显示原值的受限项。",
+          "expected": "错误持久；若未实际运行/回读大整数，不能声称已证明执行传递精度。",
+          "evidence": "持久结果与后续验证范围。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-005",
+      "revision": 1,
+      "title": "Python语法接口与导入依赖分层",
+      "feature_ids": [
+        "F-AVAL-01",
+        "F-AVAL-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-AVAL-02"
+      ],
+      "steps": [
+        {
+          "action": "逐个上传语法、缺/重复接口、参数错误和缺依赖bundle。",
+          "expected": "manifest/data合法，不遮蔽目标错误。",
+          "evidence": "样本ID与配方。"
+        },
+        {
+          "action": "Check without execution逐层查看。",
+          "expected": "语法错误syntax FAIL；接口错误contract FAIL；缺导入依赖静态UNVERIFIED，不执行import。",
+          "evidence": "syntax/contract/dependencies。"
+        },
+        {
+          "action": "Refresh回读，重新验合法接口对照。",
+          "expected": "负面层稳定，合法对照可READY；静态不虚称运行依赖可用。",
+          "evidence": "持久负例和合法对照。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-006",
+      "revision": 1,
+      "title": "manifest与文件引用错误层",
+      "feature_ids": [
+        "F-AVAL-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-AVAL-03"
+      ],
+      "steps": [
+        {
+          "action": "上传schema/kind/entry/build/run非法的独立bundle。",
+          "expected": "容器可存储不等于manifest可执行；记录早期拒绝或接受。",
+          "evidence": "上传结果和manifest。"
+        },
+        {
+          "action": "选择接受资产Check without execution。",
+          "expected": "schema/kind/entry/type/build/run问题落files FAIL，后续层无凭空PASS。",
+          "evidence": "files错误及总状态。"
+        },
+        {
+          "action": "Refresh回读并选择合法Python对照。",
+          "expected": "错误持续且合法对照不受污染。",
+          "evidence": "负例和合法对照状态。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-007",
+      "revision": 1,
+      "title": "编译器源码flags依赖静态限制",
+      "feature_ids": [
+        "F-AVAL-03",
+        "F-AVAL-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "boundary"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-AVAL-07"
+      ],
+      "steps": [
+        {
+          "action": "选择缺编译器、sources数量/路径/类型、违规flags资产。",
+          "expected": "只使用已安装工具作对照，不安装依赖。",
+          "evidence": "manifest与环境说明。"
+        },
+        {
+          "action": "逐个Check without execution。",
+          "expected": "非法依赖BLOCKED；合法工具/flags为依赖PASS但syntax/compile未实际编译。",
+          "evidence": "dependencies和compile层。"
+        },
+        {
+          "action": "Refresh，再对C语法错误源静态检查。",
+          "expected": "不能静态声称C语法/编译已通过；真编译失败由UI-AVAL-013覆盖。",
+          "evidence": "持久阶段与未执行范围。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-008",
+      "revision": 1,
+      "title": "target类型能力及架构限制",
+      "feature_ids": [
+        "F-AVAL-01",
+        "F-AVAL-03",
+        "F-AVAL-05"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-AVAL-03",
+        "TD-AVAL-10"
+      ],
+      "steps": [
+        {
+          "action": "依次选择target数组、architecture数字、未知backend、Python compile-only、异架构host、不支持chip。",
+          "expected": "一次一目标缺陷且数据/entry合法。",
+          "evidence": "manifest target。"
+        },
+        {
+          "action": "Check without execution查看target层。",
+          "expected": "类型FAIL，能力/架构UNSUPPORTED，均不READY。",
+          "evidence": "target状态原因。"
+        },
+        {
+          "action": "Refresh后检查合法host/esp32c6对照。",
+          "expected": "合法能力可选但无硬件执行；不得静默fallback执行异架构binary。",
+          "evidence": "对照target/hardware层。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-009",
+      "revision": 1,
+      "title": "Python主机显式执行真实PASS",
+      "feature_ids": [
+        "F-AVAL-02",
+        "F-AVAL-04"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "执行批次允许上传的可信无害代码运行；Python worker可用，无依赖安装。"
+      ],
+      "data_ids": [
+        "TD-ASSET-01"
+      ],
+      "steps": [
+        {
+          "action": "选择Python Sum并静态检查，核对独立expected=5/0。",
+          "expected": "READY只为运行前置，尚无本次输出。",
+          "evidence": "ID与静态层。"
+        },
+        {
+          "action": "点击Run executable validation，等真实worker终态；如返回job，进关联Jobs再回资产证据。",
+          "expected": "2个actual=5/0、expected=5/0且逐casePASS，offline与报告一致。",
+          "evidence": "完整report、job/run ID及每case值。"
+        },
+        {
+          "action": "Refresh重选同ID展开验证。",
+          "expected": "报告可回读、hardware_tested=false；顶层EXECUTED或toast不能替代case证据。",
+          "evidence": "持久report与scope。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-010",
+      "revision": 1,
+      "title": "独立预期不匹配的真实FAIL",
+      "feature_ids": [
+        "F-AVAL-02",
+        "F-AVAL-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "可信FAIL变体及显式运行已纳入执行批次授权。"
+      ],
+      "data_ids": [
+        "TD-AVAL-04"
+      ],
+      "steps": [
+        {
+          "action": "选择actual=a+b+1变体，确认expected仍5/0并静态检查。",
+          "expected": "不修改oracle迎合输出。",
+          "evidence": "fixture、ID及静态结果。"
+        },
+        {
+          "action": "Run executable validation等终态展开完整report。",
+          "expected": "actual=6/1对expected=5/0为逐caseFAIL，而非PASS或协议ERROR。",
+          "evidence": "每case值、状态和总计。"
+        },
+        {
+          "action": "Refresh重新查看同ID。",
+          "expected": "FAIL证据持久，hardware未验证，EXECUTED不掩盖FAIL。",
+          "evidence": "持久报告。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-011",
+      "revision": 1,
+      "title": "缺失重复未知输出和异常ERROR",
+      "feature_ids": [
+        "F-AVAL-02",
+        "F-AVAL-04"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "可信runner变体执行已允许，一次只运行一个样本。"
+      ],
+      "data_ids": [
+        "TD-AVAL-04"
+      ],
+      "steps": [
+        {
+          "action": "逐个选择空/重复/未知/缺字段/NaN/异常/per-case error变体。",
+          "expected": "原独立case集合及expected保持不变。",
+          "evidence": "各资产ID及变体。"
+        },
+        {
+          "action": "逐个Run executable validation等终态展开报告。",
+          "expected": "协议或运行错误明确ERROR，指出原因；未覆盖case不被省略成完整PASS。",
+          "evidence": "每case/error及总计。"
+        },
+        {
+          "action": "Refresh回读每条报告核对已观测值。",
+          "expected": "错误和已观测结果持久，不因某阶段绿色判整体成功。",
+          "evidence": "持久错误矩阵。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-012",
+      "revision": 1,
+      "title": "缺Python依赖仅显式运行暴露",
+      "feature_ids": [
+        "F-AVAL-02",
+        "F-AVAL-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "专用缺失模块名实际不存在；可信代码运行在执行批次范围。"
+      ],
+      "data_ids": [
+        "TD-AVAL-02"
+      ],
+      "steps": [
+        {
+          "action": "选择缺模块bundle并Check without execution。",
+          "expected": "syntax/contract可PASS，dependencies UNVERIFIED，无自动安装。",
+          "evidence": "静态各层。"
+        },
+        {
+          "action": "Run executable validation等待终态查看报告。",
+          "expected": "真实import失败ERROR，不把静态PASS等同成功，不自动下载模块。",
+          "evidence": "模块错误和完整report。"
+        },
+        {
+          "action": "Refresh回读，再运行合法无依赖对照。",
+          "expected": "错误持久，不污染合法后续任务。",
+          "evidence": "错误与对照终态。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-013",
+      "revision": 1,
+      "title": "主机C编译运行FAIL和语法错误",
+      "feature_ids": [
+        "F-AVAL-03",
+        "F-AVAL-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "已装受支持GCC/Clang；可信编译/执行已允许，本用例不安装或改工具链。"
+      ],
+      "data_ids": [
+        "TD-AVAL-06",
+        "TD-AVAL-07"
+      ],
+      "steps": [
+        {
+          "action": "分别选择C正例、negative数据和C语法错资产做静态检查。",
+          "expected": "依赖反映真实工具；静态不声称完成编译。",
+          "evidence": "manifest及静态层。"
+        },
+        {
+          "action": "逐个Run executable validation等编译/运行终态。",
+          "expected": "正例compile PASS且case真PASS；negative真FAIL；语法错compile失败且无虚构offline PASS。",
+          "evidence": "编译输出与逐case结果。"
+        },
+        {
+          "action": "Refresh回读三个报告。",
+          "expected": "不同失败层和actual保留，所有host hardware_tested=false。",
+          "evidence": "持久验证与scope。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-014",
+      "revision": 1,
+      "title": "汇编多源关联与真实主机执行",
+      "feature_ids": [
+        "F-AVAL-03"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "工具链支持本机汇编架构，示例与独立oracle已人工核实，允许编译执行。"
+      ],
+      "data_ids": [
+        "TD-AVAL-06"
+      ],
+      "steps": [
+        {
+          "action": "上传含manifest/driver.c/add.S/data.json的示例，核对build.sources。",
+          "expected": "C和.S关联正确，汇编不误识别为数据。",
+          "evidence": "files/entry/sources。"
+        },
+        {
+          "action": "静态后Run executable validation等终态。",
+          "expected": "真工具链完成编译链接；每case符合独立整数和，否则明确架构/编译错误。",
+          "evidence": "compile与逐case报告。"
+        },
+        {
+          "action": "Refresh回读完整证据。",
+          "expected": "结果持久且scope=host，hardware未验证。",
+          "evidence": "metadata与scope。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-015",
+      "revision": 1,
+      "title": "compile-only范围和单单元限制",
+      "feature_ids": [
+        "F-AVAL-03"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "已存在获准交叉编译器，允许编译；不安装工具或执行目标binary。"
+      ],
+      "data_ids": [
+        "TD-AVAL-08"
+      ],
+      "steps": [
+        {
+          "action": "选择单单元compile-only资产Check without execution。",
+          "expected": "真实交叉编译器存在，target/sources符合限制。",
+          "evidence": "manifest/依赖。"
+        },
+        {
+          "action": "Run executable validation展开report。",
+          "expected": "COMPLETED且verification_scope=compile-only，无架构case PASS、hardware_tested=false，不执行foreign binary。",
+          "evidence": "compile、scope与case统计。"
+        },
+        {
+          "action": "选择双单元变体静态检查，再Refresh回读两者。",
+          "expected": "双单元BLOCKED；单单元结果不被误称硬件或架构PASS。",
+          "evidence": "限制错误与持久scope。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-016",
+      "revision": 1,
+      "title": "有界超时及部分实际结果保留",
+      "feature_ids": [
+        "F-AVAL-04"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "有界超时fixture执行在批次许可内，不影响用户任务。"
+      ],
+      "data_ids": [
+        "TD-AVAL-09"
+      ],
+      "steps": [
+        {
+          "action": "选择1秒预算先yield后延迟的可信资产，静态核对run配置。",
+          "expected": "接口和数据合法，超时可重现且不是无限失控程序。",
+          "evidence": "timeout配置与静态层。"
+        },
+        {
+          "action": "Run executable validation等待明确终态。",
+          "expected": "按预算终止且ERROR/TIMEOUT清晰，已观测case保留，不伪造全部PASS。",
+          "evidence": "时间、终态、partial case和原因。"
+        },
+        {
+          "action": "Refresh回读，并运行正常短时资产作恢复对照。",
+          "expected": "超时证据持续，后续正常任务可完成；UI不足证明进程树清理时记录受限。",
+          "evidence": "持久report与恢复对照。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-017",
+      "revision": 1,
+      "title": "验证结果刷新列表与入口同步",
+      "feature_ids": [
+        "F-AVAL-06"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "可信代码运行已允许，同ID不做外部变更。"
+      ],
+      "data_ids": [
+        "TD-ASSET-01"
+      ],
+      "steps": [
+        {
+          "action": "对新资产静态验证并记录ID、validated时间与Available assets状态。",
+          "expected": "列表和详情是同一ID最新静态结果。",
+          "evidence": "ID/状态/时间。"
+        },
+        {
+          "action": "完成一次真实可执行验证，再Refresh重选。",
+          "expected": "更新为真实运行证据，不残留误导旧阶段。",
+          "evidence": "前后列表和详情。"
+        },
+        {
+          "action": "刷新浏览器，通过记录按钮和下拉各进入同ID。",
+          "expected": "两入口回读同一报告，expected/actual/scope一致。",
+          "evidence": "两入口完整证据。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-018",
+      "revision": 1,
+      "title": "ESP-IDF资产页静态验证不烧录",
+      "feature_ids": [
+        "F-AVAL-05",
+        "F-AVAL-07"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。"
+      ],
+      "data_ids": [
+        "TD-AVAL-10"
+      ],
+      "steps": [
+        {
+          "action": "选择esp-idf-serial资产查看target和验证控件。",
+          "expected": "显示Host execution only且禁用，帮助文字指向Run tests选板。",
+          "evidence": "target、按钮和帮助。"
+        },
+        {
+          "action": "Check without execution展开各层。",
+          "expected": "依赖按实际SDK PASS/BLOCKED，contract UNVERIFIED；compile/offline/hardware未运行。",
+          "evidence": "完整分层。"
+        },
+        {
+          "action": "Refresh重选，再进Run tests确认可选但不提交。",
+          "expected": "资产持久可供明确Run，当前无烧录/硬件报告。",
+          "evidence": "Run选项与未执行范围。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。",
+        "此例只上传/静态验证，不点Start run，不解除DOM禁用或注入硬件验证请求。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-019",
+      "revision": 1,
+      "title": "明确选板运行资产获得真实板卡证据",
+      "feature_ids": [
+        "F-AVAL-05"
+      ],
+      "priority": "P0",
+      "suite": "Extended",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "真实ESP32-C6、已装SDK、稳定身份均满足；执行批次明确允许指定板固件变更与恢复。",
+        "与RUN模块真板用例交叉引用，避免无意义重复烧录。"
+      ],
+      "data_ids": [
+        "TD-AVAL-10",
+        "TD-DEV-02"
+      ],
+      "steps": [
+        {
+          "action": "Run tests选Uploaded test asset、ESP32-C6 fixture和明确物理板，审查计划与固件改变范围。",
+          "expected": "真实稳定身份目标/受支持SDK明确，静态结果仅前置。",
+          "evidence": "计划、端口身份与manifest。"
+        },
+        {
+          "action": "在批次明确允许烧录后发起真实Run，等build/flash/serial终态。",
+          "expected": "报告关联实际板，case actual对独立expected，含board-serial及编译/烧录/串口证据。",
+          "evidence": "runID、身份、阶段与每case。"
+        },
+        {
+          "action": "Reports刷新回读；negative数据按同流程运行并核对。",
+          "expected": "正例真PASS、negative真FAIL，失败/中断保留已观测结果；host/static不能替代真板证据。",
+          "evidence": "持久报告与negative对照。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。",
+        "记录测试后板固件状态，按批次已有恢复方案处理，不自行猜测或下载固件。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-020",
+      "revision": 1,
+      "title": "真实存储内容故障的完整性保护",
+      "feature_ids": [
+        "F-AVAL-06"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "TD-AVAL-11故障条件由环境维护者在本批次允许的专用状态实际准备，普通UI不能触发。"
+      ],
+      "data_ids": [
+        "TD-AVAL-11"
+      ],
+      "steps": [
+        {
+          "action": "UI选已上传测试ID并记录原静态PASS。",
+          "expected": "准确定位专用测试资产，不改用户资产。",
+          "evidence": "ID、原hash和验证。"
+        },
+        {
+          "action": "环境维护者按执行批次范围实际变更该fixture后，回浏览器Check without execution。",
+          "expected": "files FAIL说明hash变化/文件缺失，不就绪执行。",
+          "evidence": "真实错误和故障交接记录。"
+        },
+        {
+          "action": "Refresh回读，再用原生选择器上传原文件恢复使用。",
+          "expected": "损坏旧ID保留失败，新上传内容可验证；若原内容同名去重仍指损坏ID须如实记录，不能假称新ID恢复成功。",
+          "evidence": "旧ID错误及重上传结果/恢复状态。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。",
+        "当前仅记录配方，不是现在改资产授权；缺故障环境整例未运行，不伪造API补coverage。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-AVAL-021",
+      "revision": 1,
+      "title": "被测函数输入不包含expected字段",
+      "feature_ids": [
+        "F-AVAL-02"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "记录应用版本、OS、浏览器版本与专用测试批次；本用例所需fixture已实际准备。",
+        "执行批次的授权覆盖所需本地写入/代码执行/硬件副作用；未满足条件不执行对应步骤。",
+        "可信探针运行在执行批次范围，runner无原文件读取。"
+      ],
+      "data_ids": [
+        "TD-AVAL-05"
+      ],
+      "steps": [
+        {
+          "action": "上传探针并核对fixture expected=true，input本身不带expected。",
+          "expected": "oracle按契约预置；runner不读原数据文件。",
+          "evidence": "manifest与配方。"
+        },
+        {
+          "action": "静态后Run executable validation展开两个case。",
+          "expected": "actual=true/true且逐casePASS，表明传入data不含expected字段。",
+          "evidence": "expected/actual与完整report。"
+        },
+        {
+          "action": "Refresh回读并记录证据范围。",
+          "expected": "host结果持久；只证明该输入契约，不推断进程安全沙箱或oracle绝对独立。",
+          "evidence": "持久scope及范围说明。"
+        }
+      ],
+      "postconditions": [
+        "按逐步实际结果判定；独立证据不足项记受限/未覆盖，不记通过。"
+      ],
+      "cleanup": [
+        "记录唯一前缀、实际ID、版本及前后状态；现UI无删除入口，保留测试数据。",
+        "后续清理或恢复只按批次已授权的专用测试范围进行，不擅删用户记录或私人状态。"
+      ],
+      "restrictions": [
+        "实际执行只用真实浏览器点击、键盘与原生文件选择；不直接调用API、不注入fetch、不改DOM、不伪造后端结果。",
+        "当前仅编写文档，fixture未准备、用例未运行；成功toast不能替代功能证据。"
+      ],
+      "status": "NOT_RUN"
+    }
+  ]
+}

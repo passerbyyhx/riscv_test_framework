@@ -1,0 +1,8 @@
+schema_version: "1.0"
+id: xiao
+backend: native
+capabilities:
+  xlen: 32
+config:
+  type: xiao
+  port: COM4

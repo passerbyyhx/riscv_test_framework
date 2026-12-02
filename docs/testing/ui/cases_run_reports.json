@@ -1,0 +1,4104 @@
+{
+  "schema_version": "1.0",
+  "document_id": "UI-CASES-RUN-REPORTS",
+  "features": [
+    {
+      "id": "F-RUN-01",
+      "name": "Instruction groups与选择摘要",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:274",
+        "web_console/static/index.html:38"
+      ],
+      "notes": "当前目录驱动；不得假设固定19组。"
+    },
+    {
+      "id": "F-RUN-02",
+      "name": "Test source、Run configuration与Plan preview",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:307",
+        "web_console/static/index.html:48"
+      ],
+      "notes": "真实页面名Run tests；无独立Overview/New run或Run preflight按钮。"
+    },
+    {
+      "id": "F-RUN-03",
+      "name": "执行目标选择与Scan",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:916",
+        "web_console/static/app.js:934"
+      ],
+      "notes": "目标选择独立于Devices页面的检视下拉；Scan为真实枚举。"
+    },
+    {
+      "id": "F-RUN-04",
+      "name": "开始前输入校验",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:329",
+        "web_console/static/app.js:353"
+      ],
+      "notes": "正确输入会实际提交任务；错误toast不应冒充后端预检已验证。"
+    },
+    {
+      "id": "F-RUN-05",
+      "name": "Offline console self-test执行",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:321",
+        "docs/WEB_CONSOLE.md:54"
+      ],
+      "notes": "仅离线工作流验证，非硬件证据；会新增任务和报告。"
+    },
+    {
+      "id": "F-RUN-06",
+      "name": "Native串行与并行执行",
+      "scope": "conditional",
+      "source_refs": [
+        "docs/WEB_CONSOLE.md:47",
+        "docs/WEB_CONSOLE.md:50",
+        "web_console/static/app.js:337"
+      ],
+      "notes": "需要已确认、获准烧录的真实板和READY SDK。"
+    },
+    {
+      "id": "F-RUN-07",
+      "name": "Uploaded test asset执行",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:342",
+        "docs/WEB_ASSET_CONTRACT.md:23"
+      ],
+      "notes": "可信上传代码在本机子进程执行；host/compile-only/esp-idf-serial按声明分开验收。"
+    },
+    {
+      "id": "F-RUN-08",
+      "name": "任务持续与设备重连",
+      "scope": "conditional",
+      "source_refs": [
+        "docs/WEB_CONSOLE.md:56",
+        "docs/WEB_CONSOLE.md:62",
+        "web_console/static/app.js:1450"
+      ],
+      "notes": "仅真实可控故障；原生runner不承诺任意case续跑。"
+    },
+    {
+      "id": "F-RUN-09",
+      "name": "Automatic restart禁用边界",
+      "scope": "disabled",
+      "source_refs": [
+        "web_console/static/index.html:52",
+        "web_console/static/app.js:336"
+      ],
+      "notes": "当前开关disabled，提交auto_reset固定false；不通过DOM解禁测试不存在的重启能力。"
+    },
+    {
+      "id": "F-ACT-01",
+      "name": "Latest activities与任务列表",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:395",
+        "web_console/static/app.js:561"
+      ],
+      "notes": "首页最近5项与Activity独立；导航徽标统计活动任务。"
+    },
+    {
+      "id": "F-ACT-02",
+      "name": "Activity搜索与组合筛选",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:419",
+        "web_console/static/app.js:466"
+      ],
+      "notes": "条件相交；清筛选不恢复已隐藏ID。"
+    },
+    {
+      "id": "F-ACT-03",
+      "name": "Job details、进度及事件",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:361",
+        "web_console/static/app.js:597"
+      ],
+      "notes": "事件最多最近500条；没有全部旧事件翻页控件。"
+    },
+    {
+      "id": "F-ACT-04",
+      "name": "Request cancellation",
+      "scope": "conditional",
+      "source_refs": [
+        "web_console/static/app.js:616",
+        "web_console/static/app.js:656",
+        "docs/WEB_CONSOLE.md:56"
+      ],
+      "notes": "请求不等于已停止；原生runner可到当前invocation结束才确认。"
+    },
+    {
+      "id": "F-ACT-05",
+      "name": "Clear jobs浏览器可见性",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:425",
+        "web_console/static/app.js:484",
+        "web_console/static/app.js:530"
+      ],
+      "notes": "仅隐藏本浏览器项目ID；没有UI恢复隐藏ID按钮，不清用户实际历史。"
+    },
+    {
+      "id": "F-REP-01",
+      "name": "Report library与显示名",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:738",
+        "web_console/static/app.js:762",
+        "docs/CONSOLE_0.2.2.md:188"
+      ],
+      "notes": "无排序、批量选择或报告删除控件；本地时区命名。"
+    },
+    {
+      "id": "F-REP-02",
+      "name": "报告库搜索、筛选与加载旧报告",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:662",
+        "web_console/static/app.js:719"
+      ],
+      "notes": "先加载200份；搜索仅覆盖已加载集合。"
+    },
+    {
+      "id": "F-REP-03",
+      "name": "报告打开、关闭与切换",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:782",
+        "web_console/static/app.js:798"
+      ],
+      "notes": "同名按钮再次点击关闭；恢复焦点；版本代次保护异步切换。"
+    },
+    {
+      "id": "F-REP-04",
+      "name": "用例筛选、分页与Detail",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:846",
+        "web_console/static/app.js:886"
+      ],
+      "notes": "每页100条；Detail显示单行JSON；Failed test cases only仅FAIL。"
+    },
+    {
+      "id": "F-REP-05",
+      "name": "报告摘要、计时和原始证据",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:812",
+        "web_console/static/app.js:843",
+        "docs/WEB_CONSOLE.md:78"
+      ],
+      "notes": "cycles/ns按记录显示；大整数用精确文本；模拟fixture必须显式标非硬件。"
+    },
+    {
+      "id": "F-IO-01",
+      "name": "HTML、CSV、PDF下载及Export菜单",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:871",
+        "web_console/static/app.js:881",
+        "docs/WEB_CONSOLE.md:82"
+      ],
+      "notes": "下载完整所选报告；PDF是分页摘要；通用HTML不承诺原生timing_report全部交互。"
+    },
+    {
+      "id": "F-IO-02",
+      "name": "Versioned CSV无损导入及身份冲突",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/static/app.js:901",
+        "web_console/app.py:274",
+        "web_console/report_io.py:117",
+        "docs/WEB_CONSOLE.md:80"
+      ],
+      "notes": "相同证据幂等、同ID不同合法证据冲突；与checksum损坏分开测试。"
+    },
+    {
+      "id": "F-IO-03",
+      "name": "Legacy CSV部分恢复",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/report_io.py:180",
+        "docs/WEB_CONSOLE.md:80"
+      ],
+      "notes": "只恢复现有字段，不补配置、时间或统计。"
+    },
+    {
+      "id": "F-IO-04",
+      "name": "CSV格式、校验与大小拒绝",
+      "scope": "enabled",
+      "source_refs": [
+        "web_console/report_io.py:17",
+        "web_console/report_io.py:117"
+      ],
+      "notes": "精确边界为67108864字节；损坏文件不得改变已有报告。"
+    },
+    {
+      "id": "F-IO-05",
+      "name": "下载HTML的离线交互",
+      "scope": "enabled",
+      "source_refs": [
+        "reporters/html.py:16",
+        "reporters/html.py:36",
+        "reporters/html.py:38"
+      ],
+      "notes": "通用HTML实际有Search/Target/Status、Rows per page 25/50/100、分页、Detail modal及配置details；没有独立Instruction下拉。"
+    }
+  ],
+  "test_data": [
+    {
+      "id": "TD-RUN-01",
+      "description": "当前浏览器目录与空选择基线",
+      "preparation": "执行阶段在Run tests记录catalog snapshot、每组index/id/name/case_count；将第一和第二个实际组记G1/G2，组数记N，各组Cases记K_i。先Clear并取消所有目标；不改变公共目录。输入测试使用实际G1/G2的数字和一个明确不在目录的正整数U。",
+      "oracle": "选中组集合S的数量为|S|，CATALOG CASES=sum(K_i)；重复号只出现一次；U不应接受。保存手写目录清单与UI截图作为独立核对表。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-RUN-02",
+      "description": "单块专用可烧录板及Native独立预期",
+      "preparation": "执行前由用户指定一块允许覆盖固件的测试板A，记录物理标签、端口、已确认model profile和稳定identity；经页面确认Native依赖READY。选G1，使用经独立审阅的该组输入/expected清单和case_count K1；没有独立清单时只可验证任务闭环，不可声称计算正确。",
+      "oracle": "配置精确对应A和G1；实际case集合与独立清单一致，每case expected/actual逐项核对；未运行、超时或断联不得算PASS；不预设未知硬件必PASS。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-RUN-03",
+      "description": "两块可独立运行的专用测试板",
+      "preparation": "在TD-RUN-02基础上增加不同物理identity/端口的测试板B，确认两块均获准烧录、profile匹配且无其它任务占用；记录A/B照片标签与端口映射；两板采用同一G1和Samples=1。",
+      "oracle": "每板独立K1条计划case及状态、目标、计时证据；串行阶段先后、并行独立子目标与实际重叠事件时间可核对；不得把总计数当作每板样本。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-RUN-04",
+      "description": "可信host PASS资产",
+      "preparation": "后续制作UI_FIXTURE_SUM_PASS.zip：根manifest.json={\"schema_version\":\"1.0\",\"name\":\"UI_FIXTURE_SUM_PASS\",\"kind\":\"python\",\"entry\":\"runner.py\",\"data\":\"cases.json\",\"target\":{\"backend\":\"host\"},\"run\":{\"timeout_s\":30}}；cases.json含[{\"id\":\"sum-positive\",\"input\":{\"a\":2,\"b\":3},\"expected\":5},{\"id\":\"sum-negative\",\"input\":{\"a\":-7,\"b\":2},\"expected\":-5}]并包在cases字段。runner.py为def run_tests(data, context):后循环data['cases']，yield {'id':c['id'],'actual':c['input']['a']+c['input']['b']}。经Test assets页面真实上传并记录资产ID，不执行本配方于当前文档编写阶段。",
+      "oracle": "人工整数加法独立预期：sum-positive=5、sum-negative=-5；2条PASS；host scope且非硬件。资产ID和哈希取自页面证据，不手填假ID。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-RUN-05",
+      "description": "可信host确定FAIL资产",
+      "preparation": "复制TD-RUN-04为UI_FIXTURE_SUM_FAIL.zip并更改manifest.name；runner完全相同，仅第二条expected改为999，保留独立人工真值-5；通过Test assets上传并记录ID。",
+      "oracle": "sum-positive PASS且actual=5；sum-negative FAIL且expected=999、actual=-5；负样本故意错误预期，应完整保留，不能被吞成ERROR或PASS。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-RUN-06",
+      "description": "可信host确定ERROR资产",
+      "preparation": "复制TD-RUN-04为UI_FIXTURE_SUM_ERROR.zip并更改name；runner第一条照常yield actual，第二条yield {'id':'sum-negative','error':'UI_FIXTURE_EXPECTED_ERROR'}；通过Test assets上传并记录ID。",
+      "oracle": "第一条PASS=5；第二条ERROR并保留UI_FIXTURE_EXPECTED_ERROR；不算断言FAIL、不创造actual。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-RUN-07",
+      "description": "有取消窗口的可信host长任务",
+      "preparation": "后续制作UI_FIXTURE_LONG.zip，manifest同TD-RUN-04但name=UI_FIXTURE_LONG、timeout_s=120。cases为long-01..long-06，各input={a:i,b:1}、expected=i+1；runner import time，首case立即yield同加法actual，其后每case先time.sleep(15)再yield。通过UI上传。该sleep在受信任未来fixture内部，不是当前会话等待或执行。",
+      "oracle": "独立预期actual顺序2,3,4,5,6,7。取消前确已记录的case/event必须保留；取消后的未知case不能PASS；若UI未呈现任何中间观察，只能核对已有持久事件，不可声称验证了中途值恢复。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-RUN-08",
+      "description": "声明compile-only的最小可信C资产",
+      "preparation": "后续制作UI_FIXTURE_COMPILE_ONLY.zip：manifest schema_version=1.0,name=UI_FIXTURE_COMPILE_ONLY,kind=c,entry=fixture.c,data=cases.json,target.backend=compile-only,build.compiler为操作者已安装且允许的GCC/Clang兼容编译器，build.sources=['fixture.c']；fixture.c仅int ui_fixture_answer(void){return 5;}；dataset为一例compile-only-01,input={},expected=5。通过UI上传；不得为此安装编译器。",
+      "oracle": "仅生成对象的完成状态与compile-only scope，不产生架构PASS或硬件验证；缺实际编译器时BLOCKED，不猜测路径。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-RUN-09",
+      "description": "已审阅的ESP-IDF serial硬件资产",
+      "preparation": "执行前选用项目已公开、经资产流程审阅的esp-idf-serial示例，核实manifest target.chip=esp32c6、独立dataset及ABI；记录具体资产版本/ID和手算每例expected，并经Test assets真实上传；仅配合被授权烧录的兼容测试板。没有确定示例及独立expected时BLOCKED。",
+      "oracle": "报告必须有该资产和板identity、真实build/flash/serial证据；独立expected与actual逐例一致；host/compile-only结果不替代此数据。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-ACT-01",
+      "description": "Activity完整可见集合与字段清单",
+      "preparation": "执行阶段清除Activity筛选但不隐藏任何原记录，记录当前全部可见job ID为B；逐项记录status/kind/profile/groups及创建时选择的证据。至少通过UI新建：G1离线任务D1、G2离线任务D2、core Check readiness任务M1、TD-RUN-05任务F1；保留实际终态，不要求maintenance READY；加入TD-RUN-07活动任务L1。其它已有行一并列入B，否则无法完整核对集合时BLOCKED。",
+      "oracle": "按独立表B计算每个筛选谓词及组合交集；状态与type来自任务详情，不从过滤结果反推。记录IDs而非只比数量；轮询导致状态变化时重新取得稳定快照。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-ACT-02",
+      "description": "仅可隐藏的专用测试任务快照",
+      "preparation": "使用本轮新建、明确标记到执行记录的3个已结束离线job；保存ID、报告ID、日志截图、时间范围。选择一个可唯一限定其中任务的真实过滤条件；若不能唯一限定，用完整job ID搜索每次只隐藏一个。另保留一个真实活动任务以核对不能隐藏；不得将用户历史加入批准快照。",
+      "oracle": "确认只隐藏对话框批准快照与确认时仍已结束的交集；报告、日志保留；其它ID不隐藏；无UI恢复按钮，测试隐藏记录保留而不私下改localStorage恢复。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-REP-01",
+      "description": "205条可核对的非硬件canonical报告UI_FIXTURE_REPORT_205",
+      "preparation": "后续仅用标准库csv/json/hashlib生成fixture，禁止调用应用/API。report.schema_version='1.0',run_id='ui-fixture-report-205-v1',name='UI_FIXTURE_REPORT_205',provider='ui_fixture',verification_scope='ui_fixture_only',hardware_verified=false,status='FAIL',started_at='2026-01-02T03:04:05Z',finished_at='2026-01-02T03:05:05Z'，configuration.boards含snapshot.model=UI_BOARD_A/UI_BOARD_B，configuration.groups=['UI_ADD','UI_SLL']。cases i=1..205，case_id='UI-CASE-'+四位i，target_id奇数A偶数B，instruction前100个ADD其余SLL，group对应UI_ADD/UI_SLL；i<=200为PASS，201/202/203/204/205依次FAIL/ERROR/TIMEOUT/NOT_RUN/SKIP；普通expected=actual=2*i，201 expected=402/actual=403，202/203实际值缺失并有fixture错误，204/205没有实际执行值。第200例expected/actual均为精确整数9223372036854775807。PASS例measurement奇数用mean_cycles=10,sample_sd_cycles=2,sample_count=3,sum=30,sum_sq=308,min_cycles=8,max_cycles=12；偶数用mean_ns=100,sample_sd_ns=10,sample_count=3,sum=300,sum_sq=30200。counts明确scheduled=205,PASS=200,FAIL=1,ERROR=1,TIMEOUT=1,NOT_RUN=1,SKIP=1。CSV列严格按web_console/report_io.py:20：format,version,record_type,index,case_id,target_id,status,sample_count,mean_cycles,payload_sha256,payload_json；首行run/index0 payload={report:不含cases的元数据,cases_present:true,case_count:205}，后续case/index0..204各payload为原case；format='riscv-test-report',version='1'，payload用ensure_ascii=false,allow_nan=false,separators=(',',':')，sha256为该payload UTF-8字节；展示单元格按_safe_cell规则转义；csv.writer lineterminator='\\n'，整体UTF-8 BOM。通过Import CSV上传，保存原CSV为独立oracle；当前轮不生成文件。 配方中的\\n仅为LF记法，实际CSV记录终止字节必须是0A，不是反斜杠和字母n。target_id的A/B分别精确为UI_BOARD_A/UI_BOARD_B；第1例额外notes='<b>UI_FIXTURE_TEXT</b>'用于文本渲染核对。",
+      "oracle": "完整ID集合UI-CASE-0001..0205；A=103/B=102；ADD=100/SLL=105；PASS=200/FAIL=1/ERROR=1/TIMEOUT=1/NOT_RUN=1/SKIP=1；A∩SLL∩非PASS为201/203/205，B∩SLL∩PASS为102..200偶数50条。表格摘要205/200/1/2。任意fixture均明确非实机证据。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-REP-02",
+      "description": "报告命名、状态及缺失字段矩阵",
+      "preparation": "后续按TD-REP-01同一规范生成4份小canonical CSV并分别UI导入：NAME_SUBSET配置UI_BOARD_A及当前目录G1/G2、相同catalog_id和固定start；NAME_ALL配置当前全部groups及相同catalog_id；NAME_OTHER_CATALOG配置同一全部groups但catalog_id='ui-fixture-different-catalog'；NAME_MISSING只保留name='UI_FIXTURE_MISSING'、run_id和cases=[]，去除started_at/board/groups，另保留created_at='2026-01-03T00:00:00Z'以检测错误时间回填。所有run_id均ui-fixture-name-*，非硬件标记保留；复制日期与浏览器本地时区供手算。",
+      "oracle": "显示名使用英文/下划线与真实start的浏览器本地时间；只有完整集合且catalog_id匹配才能All_N_Groups；不同catalog用组数/短列表；缺失start的library Started=Not recorded，不能取created_at。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-REP-03",
+      "description": "超过200份报告的分页集合",
+      "preparation": "优先用获准浏览的现有完整报告库记录已知ID集合；不足201份时，后续按TD-REP-01格式生成201个空cases的非硬件小报告，ID=ui-fixture-library-0001..0201，固定递增started_at、name含对应序号，经Import CSV逐一真实上传（页面为单文件输入，不能批量API插入）。记录排序后完整201 ID、第一次加载边界及末尾专有搜索词。此配方会保留201份测试记录，执行前确认使用专用测试数据环境；本轮不生成/导入。",
+      "oracle": "最初仅已加载200份，旧记录加载后新增真实ID且无重复、总集合覆盖全部；初始未加载ID搜索不匹配且范围提示准确，Load older reports后可匹配。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-IO-01",
+      "description": "真实UI下载的完整canonical CSV及往返基线",
+      "preparation": "执行UI-IO-002时从TD-REP-01报告真实下载CSV，保留下载文件原始字节、报告ID、逐case oracle、配置、单位、大整数与原始证据；只通过浏览器Import CSV回传。若与原fixture序列化字节不同，以规范化canonical内容相等判断，不要求字节序/Source包装相等。",
+      "oracle": "cases顺序/集合、typed expected/actual、measurement、配置和原ID均无损；同内容再导入不新增不同证据；不以toast替代内容比对。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-IO-02",
+      "description": "同ID合法不同body与checksum损坏的独立文件",
+      "preparation": "后续从TD-REP-01已留存CSV制作两份：CONFLICT.csv将case201.actual由403改404，保持run_id，合法json重新序列化该payload并重新计算正确sha256，保持205 case和原顺序；CHECKSUM_BAD.csv只将同一payload的403改405但保留旧sha256。使用标准库csv读取/写入避免损坏引号；记录两个变更清单，不调用应用；文件经Import CSV真实上传。",
+      "oracle": "CONFLICT是校验合法但身份冲突，应拒绝覆盖；CHECKSUM_BAD应校验拒绝而非身份冲突；原report201.actual必须一直403。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-IO-03",
+      "description": "可复现legacy部分恢复CSV",
+      "preparation": "后续生成UTF-8文本，header=case_id,target_id,instruction,status,expected,actual,sample_count,mean_cycles,sample_sd_cycles；两行分别['legacy-pass','UI_LEGACY','ADD','PASS','5','5','3','10','2']与['legacy-fail','UI_LEGACY','ADD','FAIL','7','8','','','']，用标准库csv.writer产生；另用case_id='=UI_FORMULA'、expected='\"=1+1\"'、actual='\"=1+1\"'的合法JSON字符串行生成独立LEGACY_FORMULA.csv，保留原字符不去撇号。经Import CSV上传。",
+      "oracle": "IMPORTED_PARTIAL；两例PASS=1/FAIL=1；legacy-pass measurement=10 cycles,sd2,n3；第二例统计缺失；配置/开始时间缺失且有partial说明。Formula文件字符串逐字保留，不能偷偷计算或改写。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-IO-04",
+      "description": "格式损坏CSV变体",
+      "preparation": "后续制作独立小文件并记录字节：EMPTY.csv为0字节；HEADER_DUP.csv='case_id,status,status\\na,PASS,PASS\\n'；WIDTH.csv='case_id,status\\na,PASS,EXTRA\\n'；NON_UTF8.csv为字节FF FE 00 61；NUL.csv='case_id,status\\na,PASS\\u0000\\n'；MALFORMED.csv='case_id,status\\n\"unterminated,PASS\\n'。另从TD-REP-01制作VERSION_BAD.csv仅version改99且其它不变；ORDER_BAD.csv交换两个case的index而不改payload；COUNT_BAD.csv把run payload.case_count由205改204并重算该sha256。各次只能UI上传一个。 上述文本样本所有\\n表示实际LF字节0A，\\u0000表示实际NUL字节00；除NON_UTF8外用UTF-8编码，不写入反斜杠转义字面量。NON_UTF8必须是四个原始字节FF FE 00 61，NUL.csv必须在PASS后插入一个00字节。",
+      "oracle": "每文件具体无效原因可辨，拒绝后原报告库及已打开报告不被覆盖；VERSION/ORDER/COUNT不应误报为checksum问题；不把无法选择的文件后缀绕过DOM强制上传。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-IO-05",
+      "description": "64MiB精确边界合法CSV与超限CSV",
+      "preparation": "后续按versioned规范生成cases=[]的非硬件报告run_id='ui-fixture-size-exact-v1'，metadata包含ASCII padding字符串；用标准库精确调节padding使含BOM最终CSV字节数恰为67108864，且canonical report JSON<=67108864，输出生成器断言大小与sha256。另将该文件末尾追加1字节LF得67108865字节OVERSIZE.csv，payload不变。当前轮不生成；执行需专用浏览器资源和保存足够空间。",
+      "oracle": "恰64MiB合法文件在输入限制内；+1字节必须因大小拒绝；注意实际实现错误文案写smaller than 64MiB，判据按<=代码边界。大文件UI响应可较慢，应记录耗时而不预设通过。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-IO-06",
+      "description": "新版canonical公式外观与精确typed值",
+      "preparation": "后续按TD-REP-01规范生成ui-fixture-formula-v1：3例PASS，case_id依次'=UI_CASE','+UI_CASE','@UI_CASE'，expected/actual分别字符串'=1+1'、字符串'-7'、整数9223372036854775807；target_id='-UI_TARGET'，保留typed payload；按_safe_cell展示栏规则前缀撇号。经UI导入后再UI导出；不得打开为可执行电子表格公式。",
+      "oracle": "展示栏公式前缀有单引号防公式解释，payload中原字符串与integer不改；UI导回后Detail与原值类型/字符一致；不执行公式。",
+      "availability": "NOT_PREPARED"
+    },
+    {
+      "id": "TD-REP-04",
+      "description": "0/1/100/101条分页精确边界报告",
+      "preparation": "后续依TD-REP-01规范生成4份非硬件canonical CSV，run_id分别ui-fixture-page-000/001/100/101，cases取TD-REP-01前0/1/100/101条，case_count/counts同步按实际集合重算；其它fixture标记保留。通过Import CSV逐份真实导入；原文件分别保留，当前不生成。",
+      "oracle": "case数0/1/100时仅Page 1 of 1且Prev/Next均禁用；101时Page1含0001..0100、Page2仅0101，来回无丢失/重复；0条显示无匹配观察而非PASS。",
+      "availability": "NOT_PREPARED"
+    }
+  ],
+  "cases": [
+    {
+      "id": "UI-RUN-001",
+      "revision": 1,
+      "title": "组勾选与摘要按实际目录计数",
+      "feature_ids": [
+        "F-RUN-01"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "目录已加载且至少2组。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "在Run tests点Clear，勾选G1、G2。",
+          "expected": "组卡勾选对应G1/G2；SELECTED GROUPS=2；CATALOG CASES=K1+K2。",
+          "evidence": "目录清单、两组卡及摘要同屏截图。"
+        },
+        {
+          "action": "取消G1，再点Select all。",
+          "expected": "先只剩G2及K2；Select all后选中实际N组，Cases=sum(K_i)。",
+          "evidence": "两次选择集合与算术核对表。"
+        },
+        {
+          "action": "再点Clear。",
+          "expected": "所有组取消，SELECTED GROUPS和CATALOG CASES均0。",
+          "evidence": "Clear后截图。"
+        }
+      ],
+      "postconditions": [
+        "没有提交任务。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-002",
+      "revision": 1,
+      "title": "Group numbers合法输入、Enter与去重",
+      "feature_ids": [
+        "F-RUN-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "至少有G1/G2。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "输入G1号、空格、G2号、重复G1号，以逗号分隔，点Apply。",
+          "expected": "只选G1/G2各一次；输入栏标准化为当前目录顺序；摘要准确。",
+          "evidence": "原输入文本、选择集合及摘要。"
+        },
+        {
+          "action": "给G1数字补前导零后在输入栏按Enter。",
+          "expected": "仍映射同一G1；不新增虚构组、不提交任务。",
+          "evidence": "输入与标准化结果截图。"
+        },
+        {
+          "action": "输入空白并Apply。",
+          "expected": "选择集合变空；无格式错误。",
+          "evidence": "空选择及零摘要截图。"
+        }
+      ],
+      "postconditions": [
+        "任务列表不因Apply/Enter新增。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-003",
+      "revision": 1,
+      "title": "Group numbers格式错误不破坏已选集合",
+      "feature_ids": [
+        "F-RUN-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "G1已选，保存选择和数量。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "逐项输入负数、小数、分号分隔、尾逗号；每项点Apply。",
+          "expected": "每项显示逗号分隔数字的明确错误；G1勾选及摘要仍为原集合。",
+          "evidence": "输入变体、错误文案和原集合逐项截图。"
+        },
+        {
+          "action": "在最后一项非法输入上按Enter。",
+          "expected": "同样报错，不提交任务。",
+          "evidence": "Enter后的错误和Activity基线。"
+        },
+        {
+          "action": "改为合法G1号并Apply。",
+          "expected": "错误消失且选择可继续正常修改。",
+          "evidence": "恢复截图。"
+        }
+      ],
+      "postconditions": [
+        "未创建运行任务。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-004",
+      "revision": 1,
+      "title": "不存在的组号被拒绝",
+      "feature_ids": [
+        "F-RUN-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "已确定U不在当前目录；G1已选。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "输入G1号加U并Apply。",
+          "expected": "显示Unknown group number及U；原勾选G1未被部分替换。",
+          "evidence": "目录与错误截图。"
+        },
+        {
+          "action": "只输入U并按Enter。",
+          "expected": "仍拒绝并保持原集合；无目录外组卡。",
+          "evidence": "输入/错误/选择核对。"
+        },
+        {
+          "action": "重新Apply合法G1号。",
+          "expected": "恢复正常，错误清除。",
+          "evidence": "恢复结果。"
+        }
+      ],
+      "postconditions": [
+        "没有运行副作用。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-005",
+      "revision": 1,
+      "title": "三种Test source与计划文案一致",
+      "feature_ids": [
+        "F-RUN-02"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "host资产已上传；硬件资产存在时才核对硬件子分支。"
+      ],
+      "data_ids": [
+        "TD-RUN-04",
+        "TD-RUN-09"
+      ],
+      "steps": [
+        {
+          "action": "选择Native，再切Offline console self-test。",
+          "expected": "Native为Build, flash & run；Offline为Start offline self-test，说明不验证真实硬件，资产字段隐藏。",
+          "evidence": "两种模式的按钮、预览、帮助截图。"
+        },
+        {
+          "action": "切Uploaded test asset，先选host资产。",
+          "expected": "资产字段出现，按钮Run uploaded asset，预览说明host不使用板选择。",
+          "evidence": "资产ID及预览截图。"
+        },
+        {
+          "action": "若有硬件资产选择它，再切回Native。",
+          "expected": "硬件资产文案说明build/flash并显示板数；切回Native隐藏资产字段且恢复Native文案。",
+          "evidence": "各阶段截图；硬件分支无数据则单独记BLOCKED。"
+        }
+      ],
+      "postconditions": [
+        "只切模式，没有点击开始。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-006",
+      "revision": 1,
+      "title": "运行目标选择独立于设备检视",
+      "feature_ids": [
+        "F-RUN-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "两块可枚举测试板存在；本例不启动运行。"
+      ],
+      "data_ids": [
+        "TD-RUN-03"
+      ],
+      "steps": [
+        {
+          "action": "Run tests勾选A、B，再取消B。",
+          "expected": "SELECTED BOARDS从2变1，预览与A端口一致。",
+          "evidence": "选择/端口/摘要截图。"
+        },
+        {
+          "action": "到Devices & models在Connected device选B检视，再返回Run tests。",
+          "expected": "检视不把B自动变成执行目标；A仍是唯一目标。",
+          "evidence": "检视下拉与返回后选择截图。"
+        },
+        {
+          "action": "取消A。",
+          "expected": "目标数0；没有注册或执行动作。",
+          "evidence": "零目标截图。"
+        }
+      ],
+      "postconditions": [
+        "没有烧录或新任务。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "需要真实两板；不可用伪造DOM目标替代。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-007",
+      "revision": 1,
+      "title": "Scan移除已消失目标与空设备状态",
+      "feature_ids": [
+        "F-RUN-03"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "recovery",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "测试板无活动任务；允许物理拔插；只断开专用板。"
+      ],
+      "data_ids": [
+        "TD-RUN-02"
+      ],
+      "steps": [
+        {
+          "action": "勾选A并记录目标数和端口，拔掉A后点Run tests的Scan。",
+          "expected": "当前扫描不继续沿用A；A勾选被移除；若没有其它设备则显示No devices detected和0目标。",
+          "evidence": "拔插时点、Scan后列表与摘要。"
+        },
+        {
+          "action": "接回同一A并再Scan。",
+          "expected": "A按真实当前身份出现；不会未经用户选择自行恢复执行勾选。",
+          "evidence": "连接标签与端口/选择截图。"
+        },
+        {
+          "action": "重新手动选择A。",
+          "expected": "目标数按当前列表正确更新。",
+          "evidence": "重新选择证据。"
+        }
+      ],
+      "postconditions": [
+        "没有任何任务运行或固件更改。"
+      ],
+      "cleanup": [
+        "恢复物理连接，通过UI取消本例选择。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "若其它设备存在，断言只针对A，不伪造空列表。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-008",
+      "revision": 1,
+      "title": "Samples边界接受与可见配置传值核对",
+      "feature_ids": [
+        "F-RUN-04",
+        "F-RUN-05"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "离线模式获准创建2个测试任务；选G1。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "Samples设1、Reconnect设0，提交Offline console self-test。",
+          "expected": "新增独立任务，运行页无Samples范围错误。",
+          "evidence": "提交前配置及新job ID。"
+        },
+        {
+          "action": "返回Run tests，Samples设10000再提交离线任务。",
+          "expected": "第二个独立任务被接受；无范围拒绝。",
+          "evidence": "第二配置及job ID。"
+        },
+        {
+          "action": "查看两任务关联报告原始配置；若该模式未保存此参数则记录可观察范围。",
+          "expected": "控件接受1/10000与任务创建可分别验收；仅当可见原始配置明确timing_repeats分别为1/10000时才判传值核对通过。若Activity/报告不暴露该字段，此步骤记BLOCKED，不能把任务接受当作传值已验证；也不宣称离线实际采样10000次。",
+          "evidence": "报告原始配置或字段缺失记录。"
+        }
+      ],
+      "postconditions": [
+        "新增2个离线任务及可能报告，均明确非硬件。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "参数边界接受不等于Native计时重复数已实测；实际采样另见UI-RUN-020。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-009",
+      "revision": 1,
+      "title": "Samples per case非法值阻止提交",
+      "feature_ids": [
+        "F-RUN-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "Offline模式；记录Activity任务基线。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "逐项输入0、10001、1.5、空值，每项点Start offline self-test。",
+          "expected": "每项均显示1到10000整数错误；没有新job。",
+          "evidence": "每输入值、toast、前后任务基线。"
+        },
+        {
+          "action": "如浏览器原生number控件拒绝某项键入，记录控件拒绝而不改DOM。",
+          "expected": "原生拒绝有据；不得宣称已覆盖不可输入的后端路径。",
+          "evidence": "控件实际值截图。"
+        },
+        {
+          "action": "恢复100但不提交。",
+          "expected": "输入恢复，无新任务。",
+          "evidence": "恢复配置。"
+        }
+      ],
+      "postconditions": [
+        "任务集合不变。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-010",
+      "revision": 1,
+      "title": "Reconnect整数边界与非法值",
+      "feature_ids": [
+        "F-RUN-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "Offline模式可创建2个边界测试任务；Samples=1。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "分别设Reconnect为0和10并各提交一次离线任务，记录ID。",
+          "expected": "两边界均接受；不承诺实际发生重连。",
+          "evidence": "配置和2个job ID，记录的request字段。"
+        },
+        {
+          "action": "分别设-1、11、0.5并尝试提交。",
+          "expected": "每项提示0到10整数限制，没有第三个新任务。",
+          "evidence": "各输入/错误和任务ID集合。"
+        },
+        {
+          "action": "清空Reconnect并记录当前行为，再恢复3。",
+          "expected": "当前Number('')按0处理，应记录为接受0的现有行为；如提交则记录新增任务，不写成必须拒绝。",
+          "evidence": "空值行为、真实任务差异及恢复截图。"
+        }
+      ],
+      "postconditions": [
+        "仅合法0/10及可能空值分支创建测试任务。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-011",
+      "revision": 1,
+      "title": "Native无组选择阻止提交",
+      "feature_ids": [
+        "F-RUN-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "Native模式；目录已加载。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "点Clear确保无组；保留任意当前板选择但不新增注册。",
+          "expected": "组数0。",
+          "evidence": "零组截图。"
+        },
+        {
+          "action": "点Build, flash & run。",
+          "expected": "显示Select at least one instruction group；没有新任务。",
+          "evidence": "错误文案及前后job ID集合。"
+        },
+        {
+          "action": "选G1但不再点击开始。",
+          "expected": "能恢复有效选择，不发生运行。",
+          "evidence": "恢复选择截图。"
+        }
+      ],
+      "postconditions": [
+        "没有构建、烧录或job创建。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-012",
+      "revision": 1,
+      "title": "Native无目标阻止提交",
+      "feature_ids": [
+        "F-RUN-04"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "Native；已选G1。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "取消所有执行目标，Samples=1、Reconnect=0。",
+          "expected": "目标数0，预览无板。",
+          "evidence": "完整配置截图。"
+        },
+        {
+          "action": "点Build, flash & run。",
+          "expected": "显示Select at least one connected board；无新任务。",
+          "evidence": "错误与前后任务ID集合。"
+        },
+        {
+          "action": "离开页面返回核对没有误提交。",
+          "expected": "Activity未增加本例任务。",
+          "evidence": "Activity列表证据。"
+        }
+      ],
+      "postconditions": [
+        "没有硬件动作。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-013",
+      "revision": 1,
+      "title": "Native未注册目标被明确阻止",
+      "feature_ids": [
+        "F-RUN-04"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "真实未确认model profile的测试设备可枚举；不解除既有注册制造条件。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "选G1及真实无profile设备。",
+          "expected": "列表显示该设备实际未注册识别状态。",
+          "evidence": "设备状态、端口与选择截图。"
+        },
+        {
+          "action": "点Build, flash & run。",
+          "expected": "提示先在Devices确认model profile；没有运行任务。",
+          "evidence": "错误及job基线。"
+        },
+        {
+          "action": "仅取消目标，不为本用例确认注册。",
+          "expected": "目标0，历史注册未修改。",
+          "evidence": "结束配置。"
+        }
+      ],
+      "postconditions": [
+        "没有烧录或注册写入。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "没有天然未注册设备时BLOCKED；禁止删用户注册或伪造profile缺失。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-014",
+      "revision": 1,
+      "title": "Uploaded asset未选择资产阻止提交",
+      "feature_ids": [
+        "F-RUN-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "Uploaded test asset模式；Samples/ Reconnect有效。"
+      ],
+      "data_ids": [],
+      "steps": [
+        {
+          "action": "资产下拉保持Choose an uploaded asset，记录任务基线。",
+          "expected": "未选择asset ID。",
+          "evidence": "配置及基线。"
+        },
+        {
+          "action": "点Run uploaded asset。",
+          "expected": "显示Choose an uploaded test asset；没有新job。",
+          "evidence": "错误文案与任务集合。"
+        },
+        {
+          "action": "选择已存在资产但不运行。",
+          "expected": "预览正常更新；未自动执行。",
+          "evidence": "资产选择后的预览。"
+        }
+      ],
+      "postconditions": [
+        "无代码执行。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-015",
+      "revision": 1,
+      "title": "硬件资产无板目标阻止提交",
+      "feature_ids": [
+        "F-RUN-04",
+        "F-RUN-07"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "已上传合法esp-idf-serial资产；所有板取消选择。"
+      ],
+      "data_ids": [
+        "TD-RUN-09"
+      ],
+      "steps": [
+        {
+          "action": "Uploaded test asset选硬件资产。",
+          "expected": "按钮Build, flash & run，预览明确将构建/烧录。",
+          "evidence": "资产ID、类型与预览。"
+        },
+        {
+          "action": "点开始。",
+          "expected": "提示选择connected target并说明build/flash；无新job。",
+          "evidence": "错误及任务ID基线。"
+        },
+        {
+          "action": "取消资产选择。",
+          "expected": "本例未发生烧录。",
+          "evidence": "最终选择与Activity截图。"
+        }
+      ],
+      "postconditions": [
+        "没有硬件执行。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-016",
+      "revision": 1,
+      "title": "Offline self-test任务到报告闭环",
+      "feature_ids": [
+        "F-RUN-05"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "获准新增离线测试任务。"
+      ],
+      "data_ids": [
+        "TD-RUN-01"
+      ],
+      "steps": [
+        {
+          "action": "选Offline console self-test、Samples=1并开始。",
+          "expected": "提交后到Activity且有唯一新job ID，不只显示toast。",
+          "evidence": "提交配置、job ID和页面导航。"
+        },
+        {
+          "action": "跟随该job到真实终态，记录阶段、事件、错误与report入口。",
+          "expected": "终态与事件一致；有执行结果时可打开对应报告。",
+          "evidence": "终态、关键事件及report ID。"
+        },
+        {
+          "action": "点Inspect result report并查看原始证据。",
+          "expected": "报告对应该job且非硬件；verification_scope按记录为offline_fixture；数量与实际case集合一致。",
+          "evidence": "报告摘要、来源、scope和完整case核对表。"
+        }
+      ],
+      "postconditions": [
+        "新增离线job/report被保留。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-017",
+      "revision": 1,
+      "title": "Host PASS资产真实执行与独立值核对",
+      "feature_ids": [
+        "F-RUN-07"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "可信PASS资产已上传；允许执行该代码。"
+      ],
+      "data_ids": [
+        "TD-RUN-04"
+      ],
+      "steps": [
+        {
+          "action": "Uploaded test asset选PASS资产；即使板被选择也记录host预览，再点击Run uploaded asset。",
+          "expected": "创建一个host资产任务，未将板选择当硬件执行目标。",
+          "evidence": "asset ID、配置、新job ID。"
+        },
+        {
+          "action": "等待真实终态并从该job打开报告。",
+          "expected": "该资产正常执行，具有2条实际case。",
+          "evidence": "终态、report ID与case ID集合。"
+        },
+        {
+          "action": "逐例查看Detail及原始证据。",
+          "expected": "sum-positive expected/actual=5，sum-negative=-5，两条PASS；host非硬件；配置关联正确资产。",
+          "evidence": "两条case证据、非硬件标记和配置。"
+        }
+      ],
+      "postconditions": [
+        "保留host运行及报告。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-018",
+      "revision": 1,
+      "title": "Host负预期产生FAIL并保留其它观察",
+      "feature_ids": [
+        "F-RUN-07"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "可信FAIL资产已上传；允许执行。"
+      ],
+      "data_ids": [
+        "TD-RUN-05"
+      ],
+      "steps": [
+        {
+          "action": "通过Run tests实际提交FAIL资产并记录新job ID。",
+          "expected": "进入Activity，实际执行资产。",
+          "evidence": "提交配置与ID。"
+        },
+        {
+          "action": "到终态打开关联报告。",
+          "expected": "显示失败证据，2条case均保留，不因普通不匹配丢掉其它用例。",
+          "evidence": "终态和case集合。"
+        },
+        {
+          "action": "核对两条Detail。",
+          "expected": "第一条PASS actual=5；第二条FAIL expected=999/actual=-5；不是ERROR或全部PASS。",
+          "evidence": "独立oracle与逐条字段核对。"
+        }
+      ],
+      "postconditions": [
+        "失败报告保留，不删除负样本。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-019",
+      "revision": 1,
+      "title": "Host显式error产生ERROR",
+      "feature_ids": [
+        "F-RUN-07"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "可信ERROR资产已上传；允许执行。"
+      ],
+      "data_ids": [
+        "TD-RUN-06"
+      ],
+      "steps": [
+        {
+          "action": "实际提交ERROR资产，跟随其job。",
+          "expected": "有新任务和真实运行阶段。",
+          "evidence": "asset/job IDs及事件。"
+        },
+        {
+          "action": "终态打开报告并找sum-negative。",
+          "expected": "该case为ERROR，保留UI_FIXTURE_EXPECTED_ERROR。",
+          "evidence": "状态及error文本。"
+        },
+        {
+          "action": "核对sum-positive和计数。",
+          "expected": "首条PASS=5被保留；ERROR不作为FAIL/PASS，摘要与两条集合相符。",
+          "evidence": "两条Detail与摘要。"
+        }
+      ],
+      "postconditions": [
+        "错误证据保留。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-020",
+      "revision": 1,
+      "title": "Native单板实际构建烧录与每case统计",
+      "feature_ids": [
+        "F-RUN-06"
+      ],
+      "priority": "P0",
+      "suite": "Extended",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "用户明确允许覆盖A固件；Native READY；独立expected清单可用。"
+      ],
+      "data_ids": [
+        "TD-RUN-01",
+        "TD-RUN-02"
+      ],
+      "steps": [
+        {
+          "action": "Native只选A/G1，Samples=3、Serial、Reconnect=0；核对计划后点Build, flash & run。",
+          "expected": "创建明确对应A/G1的真实任务；预览已揭示烧录。",
+          "evidence": "物理/端口映射、提交配置和job ID。"
+        },
+        {
+          "action": "跟随READY环境、board preparation、build/flash/execute阶段到实际终态。",
+          "expected": "环境READY先于板准备；失败显示真实范围与原因；成功必须有真实阶段证据。",
+          "evidence": "阶段、事件、错误及板标签记录。"
+        },
+        {
+          "action": "从job打开报告，逐case对照独立expected并核对sample_count/units/目标。",
+          "expected": "K1集合、每板每case3个已记录样本及统计可核对；缺失/未运行不PASS；报告不改变公共model-rule状态。",
+          "evidence": "完整集合/数值核对、原始build/flash/identity和timing证据。"
+        }
+      ],
+      "postconditions": [
+        "板固件已可能更改；真实任务和报告保留。"
+      ],
+      "cleanup": [
+        "保留板当前固件及证据；仅经另行授权恢复旧固件，不在本用例自动恢复。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "无实机/独立oracle/烧录授权时BLOCKED；离线或synthetic报告不能补此覆盖。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-021",
+      "revision": 1,
+      "title": "Native两板Serial顺序与结果隔离",
+      "feature_ids": [
+        "F-RUN-06"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "两板均允许烧录；无资源占用。"
+      ],
+      "data_ids": [
+        "TD-RUN-03"
+      ],
+      "steps": [
+        {
+          "action": "Native选A/B/G1、Samples=1、Parallel boards关；提交。",
+          "expected": "预览Serial，任务明确两板。",
+          "evidence": "配置、端口与job ID。"
+        },
+        {
+          "action": "观察各子目标阶段及事件时间。",
+          "expected": "按Serial执行；不能把两板同时运行误标为串行；有可核对阶段先后证据。",
+          "evidence": "每板阶段时间序列。"
+        },
+        {
+          "action": "打开报告按Board逐板核对。",
+          "expected": "A/B各自case集合及状态不串台，合计不遗漏、不重复，样本按每板记录。",
+          "evidence": "两板集合与独立oracle。"
+        }
+      ],
+      "postconditions": [
+        "两板固件可能更改；保留全部结果。"
+      ],
+      "cleanup": [
+        "保留硬件及结果；结束后仅取消页面选择。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "时间证据不足以判断先后则该断言BLOCKED，不以UI开关状态证明串行。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-022",
+      "revision": 1,
+      "title": "Native两板Parallel独立执行",
+      "feature_ids": [
+        "F-RUN-06"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "两板独立且获准烧录；允许并发。"
+      ],
+      "data_ids": [
+        "TD-RUN-03"
+      ],
+      "steps": [
+        {
+          "action": "同一A/B/G1开启Parallel boards并提交。",
+          "expected": "摘要Parallel，真实任务对应两板。",
+          "evidence": "开关、配置和job ID。"
+        },
+        {
+          "action": "观察独立子目标进度和事件时间。",
+          "expected": "在系统有能力并发时有真实阶段重叠；一板状态不覆盖另一板。",
+          "evidence": "每板ID/进度/时间重叠证据。"
+        },
+        {
+          "action": "报告按板比对case集合、sample及错误。",
+          "expected": "每板独立K1观察；没有混用actual/样本或漏板。",
+          "evidence": "两板逐case核对表。"
+        }
+      ],
+      "postconditions": [
+        "生成并行硬件任务与报告。"
+      ],
+      "cleanup": [
+        "保留证据；不私下清理固件/构建目录。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "若不能由可见时间确定并发，只报告UI提交Parallel且结果隔离，不宣称后台并发已证明。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-023",
+      "revision": 1,
+      "title": "真实Native NOT_READY阻止硬件成功",
+      "feature_ids": [
+        "F-RUN-06"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "当前环境天然Native NOT_READY且已获准试提交；不卸载SDK来造故障。"
+      ],
+      "data_ids": [
+        "TD-RUN-02"
+      ],
+      "steps": [
+        {
+          "action": "记录Dependencies中真实NOT_READY证据，Native选择A/G1。",
+          "expected": "当前缺失工具/路径的证据清晰。",
+          "evidence": "readiness及选板配置。"
+        },
+        {
+          "action": "点Build, flash & run并查看该提交结果。",
+          "expected": "输入合法后仍由实际后端环境检查拒绝/阻断，显示原因，不出现虚构硬件PASS。",
+          "evidence": "错误或blocked job ID及环境阶段。"
+        },
+        {
+          "action": "核对Activity与可能报告。",
+          "expected": "若创建任务，真实终态和保留原因一致；没有成功flash事件或伪造已执行case。",
+          "evidence": "事件与报告核对。"
+        }
+      ],
+      "postconditions": [
+        "不安装SDK、不删除依赖；可能新增阻断任务。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "当前SDK READY时BLOCKED，不能破坏环境制造NOT_READY；UI无flash事件不单独证明底层绝无硬件接触。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-024",
+      "revision": 1,
+      "title": "实际断联保留中断证据与有限恢复",
+      "feature_ids": [
+        "F-RUN-08"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "recovery",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "明确允许对专用硬件做运行中断联；有稳定identity；另板可继续；有可观察串口阶段。"
+      ],
+      "data_ids": [
+        "TD-RUN-03",
+        "TD-RUN-09"
+      ],
+      "steps": [
+        {
+          "action": "对授权硬件资产或Native两板运行设置Reconnect=1；待A实际执行并记录观察后断开A。",
+          "expected": "显示真实断联与恢复尝试；B不被无故当成失败或停止。",
+          "evidence": "断开时点、A/B事件与已记录case。"
+        },
+        {
+          "action": "在有限窗口内接回同一A并等待真实终态。",
+          "expected": "身份重新确认，重试次数有界；不承诺原生runner任意case续跑；不得把中断未知case标PASS。",
+          "evidence": "identity/恢复次数/终态事件。"
+        },
+        {
+          "action": "对照前后报告和原始证据。",
+          "expected": "既有观察保留，中断ERROR/NOT_RUN按实际记录；重连不伪称自动重启/重刷；B结果保留。",
+          "evidence": "前后集合、错误、build/flash/serial事件。"
+        }
+      ],
+      "postconditions": [
+        "产生真实中断与恢复记录，固件可能已更改。"
+      ],
+      "cleanup": [
+        "恢复物理连接；保留失败和中断记录。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "不能安全断联、没有稳定identity或UI无足够证据时BLOCKED；不得模拟serial/API；无额外flash事件不能单靠UI证明底层未重刷。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-025",
+      "revision": 1,
+      "title": "浏览器短暂离线不重复提交后台任务",
+      "feature_ids": [
+        "F-RUN-08"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "可信长host任务已运行；浏览器有正常UI可切网络Offline/Online；只影响该浏览器，不停服务器。"
+      ],
+      "data_ids": [
+        "TD-RUN-07"
+      ],
+      "steps": [
+        {
+          "action": "记录长任务ID；通过浏览器正常网络设置切Offline并等待页面显示连接不可用。",
+          "expected": "连接状态降级；不误声称任务已停止，也不自动创建第二个run。",
+          "evidence": "原job ID、Offline设置及连接提示。"
+        },
+        {
+          "action": "通过相同浏览器设置恢复Online，等轮询恢复。",
+          "expected": "重新读取同一job并展示实际进展/终态；连接恢复。",
+          "evidence": "前后同ID与恢复事件。"
+        },
+        {
+          "action": "在Activity核对新增任务集合并打开结果。",
+          "expected": "只有最初提交的一个任务；报告/已记录事件延续。",
+          "evidence": "ID集合与report关联。"
+        }
+      ],
+      "postconditions": [
+        "后台长任务继续至实际终态；没有重复run。"
+      ],
+      "cleanup": [
+        "恢复Online并关闭测试浏览器设置；保留任务。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "浏览器不提供正常UI网络设置时BLOCKED，不使用fetch monkeypatch/代理伪响应/停止用户服务。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-RUN-026",
+      "revision": 1,
+      "title": "Automatic restart保持禁用且帮助准确",
+      "feature_ids": [
+        "F-RUN-09"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "negative",
+        "accessibility"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "Run tests已加载。"
+      ],
+      "data_ids": [],
+      "steps": [
+        {
+          "action": "用鼠标尝试点击Automatic restart开关，再用Tab遍历附近控件。",
+          "expected": "开关保持禁用且不启用；不能通过正常键盘操作打开。",
+          "evidence": "disabled外观、焦点顺序和开关状态。"
+        },
+        {
+          "action": "打开Automatic restart帮助。",
+          "expected": "说明disabled、重连不restart/reflash；重要限制在页面可理解。",
+          "evidence": "帮助文案截图。"
+        },
+        {
+          "action": "不点击开始，切换Test source后再查看开关。",
+          "expected": "仍禁用，模式切换不出现隐藏的自动重启能力。",
+          "evidence": "切模式前后状态。"
+        }
+      ],
+      "postconditions": [
+        "没有运行或重启动作。"
+      ],
+      "cleanup": [
+        "通过UI还原本例选择/输入；保留任务、报告及下载证据，界面无删除能力时不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "不得修改DOM或直接提交auto_reset=true；当前没有可验收的自动重启功能。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-001",
+      "revision": 1,
+      "title": "Latest activities最新五项与跳转",
+      "feature_ids": [
+        "F-ACT-01"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "positive",
+        "accessibility"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "至少6个已知真实任务；记录最新6个ID和时间。"
+      ],
+      "data_ids": [
+        "TD-ACT-01"
+      ],
+      "steps": [
+        {
+          "action": "在Run tests展开Latest activities并记录所有行。",
+          "expected": "最多展示最新5项，名称/类型、profile、时间和状态对应真实任务；不展示第6项。",
+          "evidence": "五项ID对照清单及截图。"
+        },
+        {
+          "action": "用Tab聚焦其中View details，等待至少两次实际轮询后激活。",
+          "expected": "焦点未因轮询丢失；进入Activity并选中对应job。",
+          "evidence": "轮询前后焦点及目标job ID。"
+        },
+        {
+          "action": "返回Run tests点View activities。",
+          "expected": "打开Activity；与最新任务关联行为一致，不创建新任务。",
+          "evidence": "导航和选中ID。"
+        }
+      ],
+      "postconditions": [
+        "仅浏览，无任务状态更改。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-002",
+      "revision": 1,
+      "title": "Activity各单一筛选精确匹配集合",
+      "feature_ids": [
+        "F-ACT-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "B及字段表完整，任务状态快照稳定。"
+      ],
+      "data_ids": [
+        "TD-ACT-01"
+      ],
+      "steps": [
+        {
+          "action": "展开Filter，依次单独选择一个实际Status、Type、Profile、Instruction group，每次先Clear filters。",
+          "expected": "每次结果ID集合等于B中对应谓词集合；Profile/Group选项来自实际记录，不凭空补选项。",
+          "evidence": "四组筛选条件、预期/实际IDs和数量。"
+        },
+        {
+          "action": "分别选Status=Active及Finished。",
+          "expected": "Active按真实活动集合；Finished不把UNKNOWN/待协调当作可隐藏完成项。",
+          "evidence": "状态表与两个集合核对。"
+        },
+        {
+          "action": "恢复各默认All。",
+          "expected": "Filter(0)，显示完整可见B；Clear filters禁用。",
+          "evidence": "默认控件、计数、完整IDs。"
+        }
+      ],
+      "postconditions": [
+        "B未被隐藏或删除。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "缺某字段/状态的自然数据则该子参数标BLOCKED，不编造该覆盖。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-003",
+      "revision": 1,
+      "title": "Activity组合筛选取交集",
+      "feature_ids": [
+        "F-ACT-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "至少一个非空交集和一个空交集可从B独立算出。"
+      ],
+      "data_ids": [
+        "TD-ACT-01"
+      ],
+      "steps": [
+        {
+          "action": "设置已知Status、Type、Profile、Group的非空组合。",
+          "expected": "结果ID集合精确等于四条件交集，Filter(n)计数正确。",
+          "evidence": "条件、手算交集与实际IDs。"
+        },
+        {
+          "action": "再加一个已知ID或搜索词形成更小集合。",
+          "expected": "搜索与其它条件相交，不把搜索结果并入条件集合。",
+          "evidence": "五条件交集和列表计数。"
+        },
+        {
+          "action": "改一条件构成已知空交集。",
+          "expected": "列表显示无匹配提示，数量0；没有别的任务混入。",
+          "evidence": "空交集证明及截图。"
+        }
+      ],
+      "postconditions": [
+        "没有任务状态或数据写入。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-004",
+      "revision": 1,
+      "title": "Search jobs完整ID、大小写与空白",
+      "feature_ids": [
+        "F-ACT-02"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "已知一完整job ID J，B中各可搜索字段已记录。"
+      ],
+      "data_ids": [
+        "TD-ACT-01"
+      ],
+      "steps": [
+        {
+          "action": "清筛选并输入完整J。",
+          "expected": "只出现J；标题、详情与J一致。",
+          "evidence": "完整输入及结果ID。"
+        },
+        {
+          "action": "用同一已知文本的大小写变体及首尾空格搜索。",
+          "expected": "按实际可搜索字段大小写不敏感并trim；集合与独立字段表匹配。",
+          "evidence": "各查询和预期/实际集合。"
+        },
+        {
+          "action": "输入不在B任意字段的UI_FIXTURE_NO_MATCH_<执行编号>。",
+          "expected": "0匹配且显示empty提示。",
+          "evidence": "唯一查询、B核对与空状态。"
+        }
+      ],
+      "postconditions": [
+        "查询不改变历史。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-005",
+      "revision": 1,
+      "title": "Clear filters复位所有条件",
+      "feature_ids": [
+        "F-ACT-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "没有本例隐藏ID；B稳定。"
+      ],
+      "data_ids": [
+        "TD-ACT-01"
+      ],
+      "steps": [
+        {
+          "action": "同时设置Status、Type、Profile、Group和Search jobs。",
+          "expected": "控件保持值且Filter(5)，列表对应交集。",
+          "evidence": "五条件与结果。"
+        },
+        {
+          "action": "点Clear filters。",
+          "expected": "四下拉复位默认All、搜索清空、Filter(0)、清除按钮禁用。",
+          "evidence": "复位控件截图。"
+        },
+        {
+          "action": "逐ID对照可见列表。",
+          "expected": "精确恢复B，不只是计数相同。",
+          "evidence": "B与恢复IDs对照表。"
+        }
+      ],
+      "postconditions": [
+        "无隐藏/删除副作用。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-006",
+      "revision": 1,
+      "title": "无匹配筛选不篡改已选任务详情",
+      "feature_ids": [
+        "F-ACT-02",
+        "F-ACT-03"
+      ],
+      "priority": "P2",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "先选一个已知J并保存其详情ID。"
+      ],
+      "data_ids": [
+        "TD-ACT-01"
+      ],
+      "steps": [
+        {
+          "action": "搜索不匹配任何job的唯一词。",
+          "expected": "列表显示No jobs match；不是No jobs yet。",
+          "evidence": "空列表及筛选摘要。"
+        },
+        {
+          "action": "查看仍在详情区域的任务标识。",
+          "expected": "若详情保留J，必须仍明确J，不冒充搜索命中或新任务；页面不报错。",
+          "evidence": "列表空状态与详情ID同屏。"
+        },
+        {
+          "action": "清除搜索并再次选J。",
+          "expected": "J正常可选，详情/事件不丢失。",
+          "evidence": "恢复后的J详情。"
+        }
+      ],
+      "postconditions": [
+        "原任务仍存在。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-007",
+      "revision": 1,
+      "title": "切换Job details与报告关联不串台",
+      "feature_ids": [
+        "F-ACT-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "至少两个已完成且有报告的不同job J1/J2。"
+      ],
+      "data_ids": [
+        "TD-ACT-01"
+      ],
+      "steps": [
+        {
+          "action": "点J1再点J2，核对标题、完整ID、status及children。",
+          "expected": "详情最终属于J2；J1内容不混入J2。",
+          "evidence": "两次详情ID/状态截图。"
+        },
+        {
+          "action": "点J2的Inspect result report。",
+          "expected": "打开J2真实关联的report ID，而不是当前库首项。",
+          "evidence": "job/report映射与报告原始ID。"
+        },
+        {
+          "action": "回Activity选J1并核对事件。",
+          "expected": "事件、错误、子目标归J1；没有J2事件串入。",
+          "evidence": "J1事件与原基线对照。"
+        }
+      ],
+      "postconditions": [
+        "只读浏览。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-008",
+      "revision": 1,
+      "title": "当前进度区分真实总数与不确定阶段",
+      "feature_ids": [
+        "F-ACT-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "有真实长任务；至少遇到一个可观察已知总数阶段及一个未知总数阶段。"
+      ],
+      "data_ids": [
+        "TD-RUN-07",
+        "TD-RUN-02"
+      ],
+      "steps": [
+        {
+          "action": "观察未知总数的运行阶段。",
+          "expected": "仅In progress及不确定轨道，不显示虚构0/100百分比；当前阶段明确。",
+          "evidence": "阶段名、文案、轨道截图。"
+        },
+        {
+          "action": "观察有明确current/total的阶段。",
+          "expected": "显示真实计数与case/sample/build steps等单位；不超过真实total；记录单位。",
+          "evidence": "计数与事件中相应总数证据。"
+        },
+        {
+          "action": "等待waiting或终态并核对。",
+          "expected": "等待/取消请求/终态各有真实状态，不能持续显示运行百分比冒充完成。",
+          "evidence": "阶段转换与终态截图。"
+        }
+      ],
+      "postconditions": [
+        "不因观察重复提交任务。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "没有自然出现某种进度数据时该分支BLOCKED；UI不能单独证明total来源可靠性。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-009",
+      "revision": 1,
+      "title": "Event history增量显示与滚动跟随",
+      "feature_ids": [
+        "F-ACT-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery",
+        "accessibility"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "真实任务有持续新增事件，日志内容足够形成滚动。"
+      ],
+      "data_ids": [
+        "TD-RUN-07"
+      ],
+      "steps": [
+        {
+          "action": "日志滚到底部，等待真实新事件。",
+          "expected": "新增事件可见且跟随底部；序号/时间不倒退，不重复已有行。",
+          "evidence": "前后末尾序号、时间及滚动位置。"
+        },
+        {
+          "action": "向上滚至中段并聚焦日志，等待新事件。",
+          "expected": "保留阅读位置，不强拉到底；Current stage仍显示当前状态。",
+          "evidence": "前后中段相同行和新through编号。"
+        },
+        {
+          "action": "再滚到底并核对Event history标签、计数和当前阶段。",
+          "expected": "近期事件与Current stage明确区分；最多显示最近500条；没有全部旧事件翻页按钮。",
+          "evidence": "计数/through编号与阶段同屏。"
+        }
+      ],
+      "postconditions": [
+        "不修改任务。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "不足500事件只验证当前可见窗口；不得声称已覆盖500截断边界。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-010",
+      "revision": 1,
+      "title": "浏览器刷新后任务和事件持续可读",
+      "feature_ids": [
+        "F-ACT-03"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "已记录一个活动或已完成测试job J及事件序号，允许浏览器Reload。"
+      ],
+      "data_ids": [
+        "TD-RUN-07"
+      ],
+      "steps": [
+        {
+          "action": "选J并记完整ID、状态、近期事件末序号。",
+          "expected": "基线明确且可回查。",
+          "evidence": "详情与事件截图。"
+        },
+        {
+          "action": "用浏览器Reload，正常导航Activity并重新选择J。",
+          "expected": "同一J仍存在；活动任务显示实际新状态，结束任务显示真实终态；不重新提交run。",
+          "evidence": "刷新后同ID、状态、任务新增集合。"
+        },
+        {
+          "action": "核对刷新前已记录事件及关联报告。",
+          "expected": "仍可在UI窗口范围读到持久证据；报告映射不变；超出最近500条的不声称UI可全部恢复。",
+          "evidence": "前后事件和report ID核对。"
+        }
+      ],
+      "postconditions": [
+        "没有重启服务或重复任务。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-011",
+      "revision": 1,
+      "title": "Host Request cancellation真实终态与已有证据",
+      "feature_ids": [
+        "F-ACT-04"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "专用长host任务正在运行；已记录取消前可见事件/观察；允许取消。"
+      ],
+      "data_ids": [
+        "TD-RUN-07"
+      ],
+      "steps": [
+        {
+          "action": "在该job点Request cancellation并立即记录状态。",
+          "expected": "出现真实Cancellation requested或已完成竞态；请求后按钮禁用/终态隐藏，不能把toast当已停止。",
+          "evidence": "job ID、请求时间、按钮和即时状态。"
+        },
+        {
+          "action": "持续观察该job到实际终态及worker停止确认事件。",
+          "expected": "达到真实CANCELLED或实际完成的终态；没有永久把请求状态当完成；竞态结果如实记录。",
+          "evidence": "终态、确认事件与时间。"
+        },
+        {
+          "action": "打开可用报告/原始证据并刷新后复核。",
+          "expected": "取消前已持久记录的事件与观察保留；未知/未运行不PASS；没有结果报告时明确记录而不伪造。",
+          "evidence": "前后证据清单、case状态与刷新后ID。"
+        }
+      ],
+      "postconditions": [
+        "专用任务被取消或已在竞态中完成；记录保留。"
+      ],
+      "cleanup": [
+        "不恢复运行、不重放输入；保留取消与报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "仅UI不足以证明OS进程全部退出；如无停止确认，只可判该断言BLOCKED/未证实。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-012",
+      "revision": 1,
+      "title": "Native取消在真实安全边界确认",
+      "feature_ids": [
+        "F-ACT-04"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "真实Native专用任务正在运行；明确获准取消；板固件可被更改。"
+      ],
+      "data_ids": [
+        "TD-RUN-02"
+      ],
+      "steps": [
+        {
+          "action": "选中Native job并在当前invocation中请求取消。",
+          "expected": "先显示请求状态；不承诺立即停止或立即CANCELLED。",
+          "evidence": "请求时阶段、job ID及时间。"
+        },
+        {
+          "action": "等当前invocation实际结束并观察真实终态。",
+          "expected": "按runner安全边界确认；若先完成则保留真实完成状态；不提前宣称已停。",
+          "evidence": "阶段结束、终态及确认事件。"
+        },
+        {
+          "action": "核对关联报告及板/组范围。",
+          "expected": "取消前结果和中断/NOT_RUN证据保留；无虚构PASS；未自动续跑或额外请求。",
+          "evidence": "报告case集合与原始事件。"
+        }
+      ],
+      "postconditions": [
+        "保留硬件取消证据；固件可能更改。"
+      ],
+      "cleanup": [
+        "维持安全物理连接；不自动重刷旧固件。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "无实机授权则BLOCKED；不以host取消替代Native边界覆盖。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-013",
+      "revision": 1,
+      "title": "Clear jobs对话框Cancel与Escape无隐藏",
+      "feature_ids": [
+        "F-ACT-05"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "accessibility"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "仅筛选到本轮专用已结束job；保存匹配ID及时间。"
+      ],
+      "data_ids": [
+        "TD-ACT-02"
+      ],
+      "steps": [
+        {
+          "action": "点Clear jobs核对对话框数量、scope、日期范围。",
+          "expected": "只描述当前匹配且已结束的专用任务；Cancel默认聚焦。",
+          "evidence": "批准候选ID与对话框文本。"
+        },
+        {
+          "action": "点Cancel；再打开后按Escape。",
+          "expected": "两次均关闭，焦点回Clear jobs；可见ID集合保持不变。",
+          "evidence": "两次前后集合与焦点截图。"
+        },
+        {
+          "action": "刷新后重新定位这些job和报告。",
+          "expected": "仍可见，没有持久隐藏；报告保留。",
+          "evidence": "刷新后job/report IDs。"
+        }
+      ],
+      "postconditions": [
+        "未确认隐藏，无列表偏好变更。"
+      ],
+      "cleanup": [
+        "清除本例筛选/搜索，恢复页面折叠状态；保留测试任务、报告与证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "仅凭UI无变化不宣称已经检查网络层无POST。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-014",
+      "revision": 1,
+      "title": "Clear jobs确认仅隐藏批准且仍结束的快照",
+      "feature_ids": [
+        "F-ACT-05"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "可安全限定仅专用测试job；禁止批准任何用户历史；有受控活动任务时记录其ID。"
+      ],
+      "data_ids": [
+        "TD-ACT-02"
+      ],
+      "steps": [
+        {
+          "action": "打开Clear jobs，记录明确批准的finished ID快照A。",
+          "expected": "数量/scope/date与A相符；活动/unknown/待协调不列入可隐藏集合。",
+          "evidence": "A清单与对话框。"
+        },
+        {
+          "action": "保持对话框至后台状态更新，再确认Clear jobs。",
+          "expected": "仅A中确认时仍匹配且可隐藏的ID消失；新结束但不在A中的job不能被顺便隐藏。",
+          "evidence": "确认时状态、实际隐藏集合及toast。"
+        },
+        {
+          "action": "核对活动任务及被隐藏job的报告。",
+          "expected": "活动/unknown/未解决仍可见；报告仍能在Reports打开；不据此宣称后台所有日志文件已验明。",
+          "evidence": "剩余ID、报告ID与原始证据。"
+        }
+      ],
+      "postconditions": [
+        "仅改变本浏览器可见性；被隐藏ID无法通过现有UI恢复。"
+      ],
+      "cleanup": [
+        "保留本轮隐藏偏好与测试记录，记录隐藏ID；不得编辑localStorage或后端恢复/删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "若无法在真实UI限定专用任务则BLOCKED；没有自然unknown/reconciliation数据则相关排除分支BLOCKED。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-015",
+      "revision": 1,
+      "title": "隐藏偏好持久化及Clear filters不恢复隐藏ID",
+      "feature_ids": [
+        "F-ACT-05",
+        "F-ACT-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "UI-ACT-014已仅隐藏专用ID，保存H；当前浏览器存储可用。"
+      ],
+      "data_ids": [
+        "TD-ACT-02"
+      ],
+      "steps": [
+        {
+          "action": "在Activity应用并Clear filters。",
+          "expected": "H仍隐藏，清筛选只复位条件；summary显示隐藏数量。",
+          "evidence": "清前后可见集合与H。"
+        },
+        {
+          "action": "浏览器Reload，再看Activity与Reports。",
+          "expected": "H在同浏览器同项目仍隐藏，对应报告仍在。",
+          "evidence": "刷新后集合及报告ID。"
+        },
+        {
+          "action": "若已有获准打开的另一浏览器同项目UI，核对同一H。",
+          "expected": "另一浏览器保留自己的列表，不继承本浏览器隐藏；若无第二浏览器只完成前两步并将该断言BLOCKED。",
+          "evidence": "另一浏览器界面标识及H可见证据。"
+        }
+      ],
+      "postconditions": [
+        "H保持隐藏，报告保留。"
+      ],
+      "cleanup": [
+        "不私下删除浏览器偏好或恢复H；保留审计清单。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "项目fingerprint隔离若无第二个已打开项目UI，不编造覆盖或启动新服务。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-ACT-016",
+      "revision": 1,
+      "title": "真实浏览器存储不可用时Session only",
+      "feature_ids": [
+        "F-ACT-05"
+      ],
+      "priority": "P2",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "专用测试浏览器上下文允许通过正常浏览器站点设置阻止localStorage；不能影响用户主历史；已确认该设置真实生效。"
+      ],
+      "data_ids": [
+        "TD-ACT-02"
+      ],
+      "steps": [
+        {
+          "action": "通过浏览器站点设置阻止该测试上下文的站点数据，Reload。",
+          "expected": "若localStorage实际不可访问，Activity明确Session only；页面仍可浏览。",
+          "evidence": "浏览器设置、可见notice。"
+        },
+        {
+          "action": "仅对唯一专用job执行已审阅Clear jobs确认。",
+          "expected": "当前会话可隐藏并显示无法保存的Session only提示；不报为持久成功。",
+          "evidence": "job ID、确认与notice。"
+        },
+        {
+          "action": "通过浏览器设置恢复站点数据并Reload。",
+          "expected": "原始job/报告存在；隐藏是否重现按本次无法持久保存的事实记录，不误称数据删除。",
+          "evidence": "恢复设置及job/report IDs。"
+        }
+      ],
+      "postconditions": [
+        "没有后台删除；可能仅当前会话隐藏。"
+      ],
+      "cleanup": [
+        "恢复本例浏览器站点设置；不清用户数据或手改存储。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "浏览器无正常UI可阻止localStorage或设置不造成真实失败时BLOCKED；禁止脚本throw/篡改Storage。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-001",
+      "revision": 1,
+      "title": "报告库列、显示名与真实开始时间",
+      "feature_ids": [
+        "F-REP-01"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "命名矩阵已经UI导入；浏览器本地时区已记录。"
+      ],
+      "data_ids": [
+        "TD-REP-01",
+        "TD-REP-02"
+      ],
+      "steps": [
+        {
+          "action": "在Report library定位4份命名fixture，核对Report/Started/Status/Cases/Source。",
+          "expected": "列存在，原ID为副文本；Cases按真实scheduled/passed；Imported CSV来源正确。",
+          "evidence": "4个ID、列值与原fixture核对表。"
+        },
+        {
+          "action": "手算固定start在浏览器本地时间及名称范围。",
+          "expected": "只有NAME_ALL使用All_N_Groups；子集和不同catalog不冒充全目录；英文/下划线显示名与记录字段一致。",
+          "evidence": "本地时间换算与三个显示名。"
+        },
+        {
+          "action": "查看NAME_MISSING。",
+          "expected": "Started为Not recorded，即使created_at存在；缺board/group/start不得臆造；UI_FIXTURE_MISSING按实际fallback显示。",
+          "evidence": "缺失字段原文件及库行截图。"
+        }
+      ],
+      "postconditions": [
+        "没有修改保存的原报告。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-002",
+      "revision": 1,
+      "title": "报告库各单一筛选匹配元数据集合",
+      "feature_ids": [
+        "F-REP-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "完整已加载基线R及每份status/source/board/groups已从原fixture或原始证据记录；有至少2种source时测试Source分支。"
+      ],
+      "data_ids": [
+        "TD-REP-01",
+        "TD-REP-02",
+        "TD-IO-01"
+      ],
+      "steps": [
+        {
+          "action": "展开Filter，单独选择Status，再分别单独选择Source/Board/Instruction group，每次Clear filters。",
+          "expected": "每次ID集合等于R对应元数据条件；Board/Group来自保存元数据而不是当前设备。",
+          "evidence": "各谓词、预期/实际IDs。"
+        },
+        {
+          "action": "核对Filter(n)、下拉选择和外部Search reports位置。",
+          "expected": "单一条件计数1，Search保持外部可见，不把折叠面板状态当筛选条件。",
+          "evidence": "控件及计数截图。"
+        },
+        {
+          "action": "Clear filters后逐ID核对R。",
+          "expected": "完整恢复已加载R，且未加载报告不被宣称参与搜索。",
+          "evidence": "恢复集合与scope提示。"
+        }
+      ],
+      "postconditions": [
+        "只读筛选。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "没有Local run/Imported CSV混合数据时Source多分支BLOCKED；数据库Source仅功能启用且有真实数据才测。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-003",
+      "revision": 1,
+      "title": "报告库搜索与多条件交集",
+      "feature_ids": [
+        "F-REP-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "已加载完整R；ui-fixture-report-205-v1可定位。"
+      ],
+      "data_ids": [
+        "TD-REP-01",
+        "TD-REP-02"
+      ],
+      "steps": [
+        {
+          "action": "搜索完整原IDui-fixture-report-205-v1。",
+          "expected": "恰匹配此报告；以显示名片段、日期或status查询时集合可用R独立核对。",
+          "evidence": "各查询与ID集合，不只数量。"
+        },
+        {
+          "action": "叠加Status=FAIL、Source=Imported CSV、Board=UI_BOARD_A、Group=UI_SLL。",
+          "expected": "目标报告仍命中；最终集合等于五条件交集，Filter(5)。",
+          "evidence": "独立交集与实际行。"
+        },
+        {
+          "action": "改变其中一个条件使交集为空。",
+          "expected": "显示No matching reports，不能忽略冲突条件仍展示目标。",
+          "evidence": "冲突条件及空结果。"
+        }
+      ],
+      "postconditions": [
+        "未改写报告。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-004",
+      "revision": 1,
+      "title": "库Clear filters及无匹配恢复",
+      "feature_ids": [
+        "F-REP-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "已记录加载基线R。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "应用多个下拉及唯一不匹配查询UI_FIXTURE_LIBRARY_NO_MATCH_<执行编号>。",
+          "expected": "显示无匹配，库总数仍说明已加载总量而非伪装匹配数。",
+          "evidence": "查询、计数和空行。"
+        },
+        {
+          "action": "点Clear filters。",
+          "expected": "所有下拉回All，搜索清空，Filter(0)，清除按钮禁用。",
+          "evidence": "控件复位截图。"
+        },
+        {
+          "action": "核对恢复的库行ID集合。",
+          "expected": "与R精确相同，未删除任何报告。",
+          "evidence": "R与实际IDs对照。"
+        }
+      ],
+      "postconditions": [
+        "R保留。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-005",
+      "revision": 1,
+      "title": "Load older reports扩展搜索边界",
+      "feature_ids": [
+        "F-REP-02"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "报告库至少201份；完整原始ID清单可用；执行批次已接受大量fixture保留。"
+      ],
+      "data_ids": [
+        "TD-REP-03"
+      ],
+      "steps": [
+        {
+          "action": "浏览器正常Reload后打开Reports，记录初始加载集合L和scope提示；选择已知但不在L的旧ID O进行搜索。",
+          "expected": "初始加载200份并有Load older reports；提示仅搜已加载报告；O此时无匹配。",
+          "evidence": "L、O、loaded计数及scope。"
+        },
+        {
+          "action": "点Load older reports，再搜O。",
+          "expected": "集合扩大、O可匹配；原先L中的ID不丢失且没有重复。",
+          "evidence": "加载前后ID差集/交集及O行。"
+        },
+        {
+          "action": "继续至全部加载并清搜索。",
+          "expected": "Load older reports消失，scope说明All saved reports are loaded；最终ID集合等于完整清单。",
+          "evidence": "最终完整IDs及无重复核对。"
+        }
+      ],
+      "postconditions": [
+        "仅加载已存数据，没有API种数。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "数据不足201、未知完整集合或不允许大量fixture保留时BLOCKED；不能把API分页测试当浏览器覆盖。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-006",
+      "revision": 1,
+      "title": "报告名开关、Close report与焦点恢复",
+      "feature_ids": [
+        "F-REP-03"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "positive",
+        "accessibility"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "库中有目标fixture。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "用键盘Tab到目标报告名并Enter。",
+          "expected": "详情打开且ID/标题对应目标，页面滚到详情。",
+          "evidence": "触发按钮、详情ID及焦点。"
+        },
+        {
+          "action": "点Close report。",
+          "expected": "详情隐藏，Export禁用/菜单关闭，焦点回该报告名；库保留。",
+          "evidence": "关闭后详情与焦点截图。"
+        },
+        {
+          "action": "再开目标并再次点同一报告名。",
+          "expected": "同名按钮关闭详情而非重复打开；原ID可继续搜索。",
+          "evidence": "再次开关与焦点证据。"
+        }
+      ],
+      "postconditions": [
+        "没有删除报告。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-007",
+      "revision": 1,
+      "title": "快速切换报告不残留旧内容",
+      "feature_ids": [
+        "F-REP-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "两份ID、case集合明显不同的报告A/B可见。"
+      ],
+      "data_ids": [
+        "TD-REP-01",
+        "TD-REP-02"
+      ],
+      "steps": [
+        {
+          "action": "打开A，设置case搜索或Outcome筛选。",
+          "expected": "A详情和筛选生效，有已知匹配集合。",
+          "evidence": "A ID、筛选与集合。"
+        },
+        {
+          "action": "通过真实点击先A/B再A/B快速切换，最终选择B。",
+          "expected": "最终详情/原始证据/Export目标均为B；切到不同报告清除上份case条件。",
+          "evidence": "最终ID、清空条件和B集合。"
+        },
+        {
+          "action": "Close report并等一次正常库轮询。",
+          "expected": "详情不会因旧异步结果重新打开；菜单保持关闭。",
+          "evidence": "关闭后等待的界面与时间记录。"
+        }
+      ],
+      "postconditions": [
+        "无报告改写。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "若真实点击未遇到异步重叠，只记录已观察切换结果，不宣称证明所有响应乱序。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-008",
+      "revision": 1,
+      "title": "报告摘要和原始case集合一致",
+      "feature_ids": [
+        "F-REP-05"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "205条fixture已导入。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "打开目标报告并记录TOTAL/PASS/FAIL/ERROR-TIMEOUT及meta。",
+          "expected": "TOTAL=205，PASS=200，FAIL=1，ERROR/TIMEOUT=2；来源/provider/时间和原文件一致。",
+          "evidence": "摘要与独立分布表。"
+        },
+        {
+          "action": "展开Report metadata and original evidence。",
+          "expected": "原ID、configuration、205个case及非硬件标记可读，不能用摘要替代逐case证据。",
+          "evidence": "原始证据截图及字段清单。"
+        },
+        {
+          "action": "按原文件核对计数与特殊case201..205。",
+          "expected": "FAIL/ERROR/TIMEOUT/NOT_RUN/SKIP各1，任何未执行case不计PASS。",
+          "evidence": "特殊case字段和总集合核对。"
+        }
+      ],
+      "postconditions": [
+        "报告保持不变。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-009",
+      "revision": 1,
+      "title": "用例Board、Instruction、Outcome单筛选",
+      "feature_ids": [
+        "F-REP-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "目标报告打开，case过滤清空。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "分别只选Board=UI_BOARD_A、UI_BOARD_B，每次Clear filters。",
+          "expected": "A为103个奇数ID、B为102个偶数ID；翻页核对完整集合。",
+          "evidence": "两个完整ID集合与计数。"
+        },
+        {
+          "action": "分别只选Instruction=ADD、SLL。",
+          "expected": "ADD=0001..0100共100，SLL=0101..0205共105。",
+          "evidence": "完整IDs和分页边界。"
+        },
+        {
+          "action": "逐项选择PASS/FAIL/ERROR/TIMEOUT/NOT_RUN/SKIP。",
+          "expected": "结果分别200/1/1/1/1/1；各状态精确对应独立oracle。",
+          "evidence": "各状态集合、计数与控件值。"
+        }
+      ],
+      "postconditions": [
+        "未改变case结果。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-010",
+      "revision": 1,
+      "title": "用例组合搜索与清除复位分页",
+      "feature_ids": [
+        "F-REP-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "205条报告打开。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "设置Board=UI_BOARD_B、Instruction=SLL、Outcome=PASS。",
+          "expected": "恰为0102..0200偶数50条，三个条件相交。",
+          "evidence": "50条预期/实际ID集合及Filter(3)。"
+        },
+        {
+          "action": "再搜索UI-CASE-0102，之后搜索UI-CASE-0201。",
+          "expected": "前者仅0102，Filter(4)；后者因board/outcome冲突为0，不能OR合并。",
+          "evidence": "两次条件和结果集合。"
+        },
+        {
+          "action": "先清搜索，选All回全量并翻至Next；再点Clear filters。",
+          "expected": "搜索/三下拉全清、Failed only解除，分页复位Page1，前100个ID正确。",
+          "evidence": "复位控件、页码和首尾ID。"
+        }
+      ],
+      "postconditions": [
+        "case原数据不变。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-011",
+      "revision": 1,
+      "title": "Failed test cases only只选择FAIL",
+      "feature_ids": [
+        "F-REP-04"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "报告打开且全部case条件清空。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "展开Filter并点Failed test cases only。",
+          "expected": "aria/可见pressed生效，Outcome=FAIL；仅UI-CASE-0201，不混ERROR/TIMEOUT/NOT_RUN。",
+          "evidence": "按钮状态、Outcome及唯一ID。"
+        },
+        {
+          "action": "改Outcome为ERROR。",
+          "expected": "仅0202，Failed only不再pressed；ERROR没有被错误归成PASS。",
+          "evidence": "ERROR集合与按钮状态。"
+        },
+        {
+          "action": "再次点Failed only，再点一次解除。",
+          "expected": "先仅0201，再回全部205；其它筛选如无则Page1。",
+          "evidence": "两次集合、状态与页码。"
+        }
+      ],
+      "postconditions": [
+        "结果分类不变。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-012",
+      "revision": 1,
+      "title": "0、1、100、101与205条分页边界",
+      "feature_ids": [
+        "F-REP-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "分页边界fixture均已UI导入。"
+      ],
+      "data_ids": [
+        "TD-REP-01",
+        "TD-REP-04"
+      ],
+      "steps": [
+        {
+          "action": "分别打开0/1/100条报告。",
+          "expected": "均Page1 of1，Prev/Next禁用；0条显示无匹配观察，不显示通过；1/100条完整无多行。",
+          "evidence": "三份ID集合、页码及按钮。"
+        },
+        {
+          "action": "打开101条报告，Next再Previous。",
+          "expected": "首100条0001..0100；第二页仅0101；首尾按钮禁用准确；返回无重复/遗漏。",
+          "evidence": "两页完整IDs和按钮状态。"
+        },
+        {
+          "action": "打开205条报告，连续Next至末页。",
+          "expected": "Page3仅0201..0205，Next禁用；Previous可回，三页并集205且互不重叠。",
+          "evidence": "三页分区和集合运算记录。"
+        }
+      ],
+      "postconditions": [
+        "只读分页。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-013",
+      "revision": 1,
+      "title": "Detail展开原始单行与安全文本",
+      "feature_ids": [
+        "F-REP-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "accessibility"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "205条报告打开，第一页可见case0001。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "对case0001用键盘激活Detail。",
+          "expected": "新增跨列单行JSON，按钮变Close/expanded；内容只属0001。",
+          "evidence": "按钮状态与展开内容。"
+        },
+        {
+          "action": "核对notes、expected/actual及measurement。",
+          "expected": "'<b>UI_FIXTURE_TEXT</b>'作为文字出现，不被渲染成HTML；字段与原fixture一致。",
+          "evidence": "字面文本、字段核对截图。"
+        },
+        {
+          "action": "激活Close，再展开其它case Detail。",
+          "expected": "原展开行移除；新展开对应新case，原表格结果不变。",
+          "evidence": "关闭后行数及新case ID。"
+        }
+      ],
+      "postconditions": [
+        "没有DOM注入或case修改。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-014",
+      "revision": 1,
+      "title": "cycles与ns计时单位及缺失值",
+      "feature_ids": [
+        "F-REP-05"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "205条报告打开。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "查看奇数PASS例0001与偶数PASS例0002及Detail。",
+          "expected": "0001 Mean=10 cycles/Std.dev.=2 cycles/Samples=3；0002=100 ns/10 ns/3。",
+          "evidence": "两行与原measurement字段。"
+        },
+        {
+          "action": "独立核对三样本矩、均值和样本标准差。",
+          "expected": "cycles用8/10/12得到mean10、sd2；ns用90/100/110得到mean100、sd10；不混单位或跨case合并。",
+          "evidence": "手算记录与Detail sums。"
+        },
+        {
+          "action": "查看202..205缺失统计。",
+          "expected": "缺失显示—或明确缺失；不从其它case补值或标Samples=3。",
+          "evidence": "缺失行与原文件对照。"
+        }
+      ],
+      "postconditions": [
+        "统计未被重算覆盖原证据。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-015",
+      "revision": 1,
+      "title": "超过JavaScript安全范围的整数精确显示",
+      "feature_ids": [
+        "F-REP-05"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "fixture第200例使用真实JSON整数9223372036854775807。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "搜索UI-CASE-0200。",
+          "expected": "仅该例且Expected/Actual逐字为9223372036854775807，不变成9223372036854776000或科学记数截断。",
+          "evidence": "两个单元格完整文本。"
+        },
+        {
+          "action": "展开Detail和Report metadata原始证据。",
+          "expected": "十进制字符串/文本仍精确；允许浏览器安全桥接将大整数显示为字符串。",
+          "evidence": "Detail与raw对应字符。"
+        },
+        {
+          "action": "与原fixture以及后续真实下载CSV的typed payload比较。",
+          "expected": "数值证据精确；原始integer类型的无损性须由文件检查验收，不能只凭UI文本判通过。",
+          "evidence": "原文件/下载文件字段对照，未下载则该断言BLOCKED。"
+        }
+      ],
+      "postconditions": [
+        "无舍入改写。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-REP-016",
+      "revision": 1,
+      "title": "部分恢复和非硬件声明准确",
+      "feature_ids": [
+        "F-REP-05",
+        "F-IO-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "canonical非硬件与legacy两份fixture已UI导入。"
+      ],
+      "data_ids": [
+        "TD-REP-01",
+        "TD-IO-03"
+      ],
+      "steps": [
+        {
+          "action": "打开canonical非硬件fixture。",
+          "expected": "明确This report does not establish real-hardware verification或等效来源说明，不显示真实native硬件已验证。",
+          "evidence": "provider/scope及notice。"
+        },
+        {
+          "action": "打开legacy报告，检查partial notice及原始metadata。",
+          "expected": "明确Partial restoration、missing字段；configuration/版本/统计缺项不重建。",
+          "evidence": "notice、import_metadata及缺失字段。"
+        },
+        {
+          "action": "检查legacy无统计的case和库Started。",
+          "expected": "无统计不猜值；缺start的库行Not recorded；已有PASS/FAIL按实际保留。",
+          "evidence": "库时间、行统计与原CSV。"
+        }
+      ],
+      "postconditions": [
+        "fixture未冒充实机结果。"
+      ],
+      "cleanup": [
+        "清除本例报告/用例筛选并关闭报告；保留测试报告和下载证据，不私下删除。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-001",
+      "revision": 1,
+      "title": "Export菜单键盘、关闭与焦点",
+      "feature_ids": [
+        "F-IO-01"
+      ],
+      "priority": "P1",
+      "suite": "Smoke",
+      "types": [
+        "positive",
+        "accessibility"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "报告详情已打开且有有效report ID。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "用Tab聚焦Export，ArrowDown打开；用ArrowUp/Down、Home、End移动。",
+          "expected": "菜单只有CSV/PDF；焦点按键在两项间正确移动，Home到CSV/End到PDF。",
+          "evidence": "菜单项及各键后焦点记录。"
+        },
+        {
+          "action": "分别用Escape、Tab、点外部关闭再打开。",
+          "expected": "每次关闭且expanded=false；Esc回Export，Tab可继续正常顺序，不困住焦点。",
+          "evidence": "关闭状态、焦点顺序截图。"
+        },
+        {
+          "action": "选择CSV激活一次真实下载。",
+          "expected": "菜单关闭，焦点回Export，文件实际出现；独立HTML按钮始终可用。",
+          "evidence": "焦点、下载记录及文件名。"
+        }
+      ],
+      "postconditions": [
+        "一次CSV下载，不修改报告。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-002",
+      "revision": 1,
+      "title": "CSV实际下载的完整typed内容",
+      "feature_ids": [
+        "F-IO-01",
+        "F-IO-02"
+      ],
+      "priority": "P0",
+      "suite": "Smoke",
+      "types": [
+        "positive",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "目标报告205条；允许保存和检查下载文件。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "点Export→CSV，经浏览器下载/保存提示完成真实文件保存。",
+          "expected": "文件非空、.csv，名称为可读报告名+净化ID前8字符后缀（浏览器重复下载重命名另记）。",
+          "evidence": "下载记录、绝对保存位置、字节大小与文件名。"
+        },
+        {
+          "action": "通过允许的文件检查方式解析下载CSV；只检查文件，不调用应用。",
+          "expected": "固定11列、1个run+205个case顺序记录；每payload SHA-256正确；case_count=205；case ID集合完整。",
+          "evidence": "文件检查输出、行数、SHA核对和集合差异清单。"
+        },
+        {
+          "action": "对照独立oracle核对configuration、205个case typed值与measurement。",
+          "expected": "case200为精确JSON integer 9223372036854775807，201 actual403、两种单位及各状态均保持；无凭空raw样本。",
+          "evidence": "字段逐项/集合对照，保存本文件作为TD-IO-01。"
+        }
+      ],
+      "postconditions": [
+        "真实CSV文件留存；没有报告更改。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "允许用标准库只读检查已下载文件；不把直接调用export_csv/接口当下载测试。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-003",
+      "revision": 1,
+      "title": "HTML实际下载并保留完整观察",
+      "feature_ids": [
+        "F-IO-01",
+        "F-IO-05"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "报告打开；浏览器允许打开实际下载的本地HTML。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "点独立HTML按钮并完成下载。",
+          "expected": "得到可打开的.html文件，可读名称+短ID后缀正确。",
+          "evidence": "下载记录、文件名、大小。"
+        },
+        {
+          "action": "从浏览器下载列表打开该实际文件。",
+          "expected": "本地HTML显示原run ID、状态/计数、Measurement and accounting、Run configuration and evidence，而非服务器错误页。",
+          "evidence": "本地文件位置栏、报告摘要截图。"
+        },
+        {
+          "action": "展开配置details并用该HTML原始证据/文件检查核对205条记录。",
+          "expected": "完整case集合、configuration、measurement和大整数精确保留；UI_FIXTURE_TEXT按字面渲染，不当HTML执行。",
+          "evidence": "集合、精确字符、配置及安全文本核对。"
+        }
+      ],
+      "postconditions": [
+        "保留完整HTML及其来源report ID。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "不得把新造HTML或源码render函数输出替代真实下载文件；原生timing_report另有功能，不要求此导出完全一致。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-004",
+      "revision": 1,
+      "title": "PDF真实下载及摘要可读性",
+      "feature_ids": [
+        "F-IO-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "PDF导出依赖已实际可用；不为本例安装依赖。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "点Export→PDF，保存并从下载列表打开。",
+          "expected": "实际PDF能被浏览器PDF viewer解析；文件名/短ID后缀正确。",
+          "evidence": "下载记录、文件大小及viewer首屏。"
+        },
+        {
+          "action": "核对Run、Status、Provider、Recorded observations、Test accounting等摘要。",
+          "expected": "run ID与所选报告一致；205 observations和已记录counts准确；未记录Target/elapsed按Unspecified/Not recorded，不编造。",
+          "evidence": "PDF字段与原fixture对照。"
+        },
+        {
+          "action": "逐页浏览/缩放，检查页脚Page编号、边缘、长字段换行及measurement说明。",
+          "expected": "已生成页面均无遮挡/裁切/重叠，Summary only清晰；PDF作为摘要无需逐case全量或交互。",
+          "evidence": "每页截图、页数和可读性记录。"
+        }
+      ],
+      "postconditions": [
+        "PDF文件保留。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "仅1页时多页断言标未覆盖/BLOCKED，不把205条case数误当PDF必205行；后端依赖缺失记录BLOCKED/实际错误，不安装修复。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-005",
+      "revision": 1,
+      "title": "界面过滤不改变导出完整报告范围",
+      "feature_ids": [
+        "F-IO-01"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "报告原始205条；下载文件可检查。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "在报告过滤Outcome=FAIL并搜索UI-CASE-0201。",
+          "expected": "表格仅1条匹配，报告原ID不变。",
+          "evidence": "筛选、1条ID和原report ID。"
+        },
+        {
+          "action": "分别真实下载CSV、HTML和PDF。",
+          "expected": "三种文件都针对该完整报告，而非仅表格匹配行。",
+          "evidence": "三个下载记录/文件名。"
+        },
+        {
+          "action": "检查CSV/HTML完整集合及PDFRecorded observations。",
+          "expected": "CSV/HTML仍205条（包含PASS和其它状态），PDF摘要仍205；过滤条件不被误存为报告数据。",
+          "evidence": "完整ID集合、PDF摘要与UI1条对照。"
+        }
+      ],
+      "postconditions": [
+        "保留3文件；原报告不变。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-006",
+      "revision": 1,
+      "title": "导出CSV在空目标历史中的真实恢复",
+      "feature_ids": [
+        "F-IO-02"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "有用户已打开且获准使用的独立测试历史UI，目标库确无原run ID；版本兼容；不可私下删原报告制造空库。"
+      ],
+      "data_ids": [
+        "TD-IO-01"
+      ],
+      "steps": [
+        {
+          "action": "在目标UI搜索原ID，记录无匹配；点Import CSV选择真实下载TD-IO-01。",
+          "expected": "确由文件选择器上传；导入后打开该原ID的报告。",
+          "evidence": "目标UI/原ID不存在基线、文件路径与导入结果。"
+        },
+        {
+          "action": "核对来源/配置/完整case和typed内容。",
+          "expected": "目标库新增原ID；205 IDs、状态、expected/actual、大整数和统计精确恢复；允许来源包装显示Imported CSV。",
+          "evidence": "导入前后差集和完整oracle对照。"
+        },
+        {
+          "action": "再从恢复报告真实导出CSV并比较canonical字段。",
+          "expected": "除明确可解释的导入包装元数据，canonical证据和原ID无损；不能只比较成功toast。",
+          "evidence": "两下载文件内容差异清单。"
+        }
+      ],
+      "postconditions": [
+        "目标历史保留新恢复测试报告。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "没有独立且原ID不存在的已打开UI时此恢复用例BLOCKED；同库已有报告只覆盖幂等，不冒充首次恢复；不启动新服务制造环境。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-007",
+      "revision": 1,
+      "title": "同run同证据重复导入幂等",
+      "feature_ids": [
+        "F-IO-02"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "positive"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "目标UI已有同一ID和相同canonical报告；记录库中此ID行数与原证据。"
+      ],
+      "data_ids": [
+        "TD-IO-01"
+      ],
+      "steps": [
+        {
+          "action": "用Import CSV上传同一实际下载文件。",
+          "expected": "导入成功/幂等提示后仍对应原ID，没有第二个不同ID副本。",
+          "evidence": "文件路径、原ID与导入后库行。"
+        },
+        {
+          "action": "再次选择同一文件上传。",
+          "expected": "input已复位允许同文件再次选择；仍没有重复证据或错误覆盖。",
+          "evidence": "第二次操作及ID集合。"
+        },
+        {
+          "action": "打开原报告对照完整canonical内容。",
+          "expected": "所有case、数值、统计及配置仍与基线一致；库新增集合为空。",
+          "evidence": "前后ID差集及内容比较。"
+        }
+      ],
+      "postconditions": [
+        "原报告及重复导入记录按产品行为保留。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-008",
+      "revision": 1,
+      "title": "同ID不同合法body冲突不覆盖",
+      "feature_ids": [
+        "F-IO-02"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "原report201.actual=403已保存；CONFLICT.csv已用标准库独立证明全部checksum合法。"
+      ],
+      "data_ids": [
+        "TD-REP-01",
+        "TD-IO-02"
+      ],
+      "steps": [
+        {
+          "action": "核对CONFLICT文件仅case201 actual404且run ID保持相同，sha256已正确重算。",
+          "expected": "文件是合法versioned CSV，不是checksum坏文件。",
+          "evidence": "离线文件差异与checksum检查。"
+        },
+        {
+          "action": "通过Import CSV上传CONFLICT.csv。",
+          "expected": "显示身份/内容冲突并拒绝覆盖，不应误报payload checksum mismatch。",
+          "evidence": "实际错误文案及目标ID。"
+        },
+        {
+          "action": "重新打开原报告并核对库ID集合。",
+          "expected": "201.actual仍403，205条集合及其它字段不变，无新冒名副本。",
+          "evidence": "前后字段和ID差集。"
+        }
+      ],
+      "postconditions": [
+        "原报告完整保留；冲突输入文件留存。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-009",
+      "revision": 1,
+      "title": "Legacy部分恢复与原字符保留",
+      "feature_ids": [
+        "F-IO-03"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "legacy两例及独立LEGACY_FORMULA文件已按配方准备。"
+      ],
+      "data_ids": [
+        "TD-IO-03"
+      ],
+      "steps": [
+        {
+          "action": "Import CSV上传两例legacy文件。",
+          "expected": "新legacy-<文件sha256前20位>报告，IMPORTED_PARTIAL及Partial restoration可见。",
+          "evidence": "文件hash、实际ID与partial提示。"
+        },
+        {
+          "action": "核对两例及missing元数据。",
+          "expected": "PASS1/FAIL1；expected/actual为5/5、7/8；首例10 cycles/sd2/n3，第二例缺统计；不补配置/时间。",
+          "evidence": "原CSV与两条Detail、missing清单。"
+        },
+        {
+          "action": "另上传LEGACY_FORMULA并核对原字符串。",
+          "expected": "字符串'=1+1'逐字保留，case_id='=UI_FORMULA'，不执行公式或去除原撇号。",
+          "evidence": "原文件字符与Detail对照。"
+        }
+      ],
+      "postconditions": [
+        "保留两个明确partial的测试报告，不伪称实机。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-010",
+      "revision": 1,
+      "title": "空、坏编码、NUL、CSV结构和版本拒绝",
+      "feature_ids": [
+        "F-IO-04"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "所有字节fixture已独立检查；目标原报告库基线已记录。"
+      ],
+      "data_ids": [
+        "TD-IO-04"
+      ],
+      "steps": [
+        {
+          "action": "依次UI上传EMPTY/HEADER_DUP/WIDTH/NON_UTF8/NUL/MALFORMED，每次记录具体结果。",
+          "expected": "分别非空、重复header、行宽、UTF-8、NUL或malformed错误；不导入任何报告。",
+          "evidence": "每文件字节说明、错误及ID差集。"
+        },
+        {
+          "action": "依次UI上传VERSION_BAD/ORDER_BAD/COUNT_BAD。",
+          "expected": "分别unsupported version、case order、metadata count等实际错误；正确校验的结构错不应伪称checksum坏。",
+          "evidence": "每变体变更清单、checksum合法性及错误文本。"
+        },
+        {
+          "action": "刷新Reports，重新打开原基线报告。",
+          "expected": "库集合无新增损坏报告，原证据无变化；后续正常文件仍能选。",
+          "evidence": "刷新后集合与原报告字段。"
+        }
+      ],
+      "postconditions": [
+        "所有无效文件被拒绝，原历史保留。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "本用例参数化共享拒绝/无写入判据，但每文件必须单独留下结果，不能一项通过代替全部。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-011",
+      "revision": 1,
+      "title": "payload checksum损坏独立拒绝",
+      "feature_ids": [
+        "F-IO-04"
+      ],
+      "priority": "P0",
+      "suite": "Core",
+      "types": [
+        "negative"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "CHECKSUM_BAD.csv保留旧SHA；原case201.actual=403。"
+      ],
+      "data_ids": [
+        "TD-REP-01",
+        "TD-IO-02"
+      ],
+      "steps": [
+        {
+          "action": "只读检查坏文件，证明确有payload405与旧SHA不匹配。",
+          "expected": "其它header、record顺序、ID均合法；故障只在checksum。",
+          "evidence": "文件差异与独立SHA结果。"
+        },
+        {
+          "action": "通过Import CSV上传CHECKSUM_BAD.csv。",
+          "expected": "明确payload checksum mismatch或等效校验失败，不误称合法内容身份冲突。",
+          "evidence": "实际错误与文件路径。"
+        },
+        {
+          "action": "重新打开原报告201并核对库集合。",
+          "expected": "actual仍403；未生成新报告或覆盖原body。",
+          "evidence": "前后字段与ID差集。"
+        }
+      ],
+      "postconditions": [
+        "原报告保留，坏输入不写入历史。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-012",
+      "revision": 1,
+      "title": "恰64MiB合法CSV输入边界",
+      "feature_ids": [
+        "F-IO-04"
+      ],
+      "priority": "P2",
+      "suite": "Extended",
+      "types": [
+        "positive",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "专用测试资源允许大文件；size/hash/规范已由标准库准备检查；原ID尚不存在。"
+      ],
+      "data_ids": [
+        "TD-IO-05"
+      ],
+      "steps": [
+        {
+          "action": "只读检查EXACT文件大小和合法性。",
+          "expected": "文件精确67108864字节，payload checksum正确，canonical report本身不超限。",
+          "evidence": "大小断言、SHA和结构检查。"
+        },
+        {
+          "action": "真实Import CSV上传该文件，记录从选择到结果的耗时。",
+          "expected": "边界内文件被接受，ui-fixture-size-exact-v1出现；如浏览器卡死/错误如实失败，不能因文案smaller随意改判拒绝正确。",
+          "evidence": "文件选择、耗时、结果ID或真实错误。"
+        },
+        {
+          "action": "在UI确认原ID及fixture非硬件身份，可用时重新导出检查padding。",
+          "expected": "恢复内容与原文件一致，未截断padding、未制造case；0 case不算硬件PASS。",
+          "evidence": "原ID、padding长度及0-case证据。"
+        }
+      ],
+      "postconditions": [
+        "可能保留约64MiB测试报告和下载；事先已有批次存储授权。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "无足够资源/保存授权时BLOCKED，不降低尺寸冒充边界通过；不自动删除大报告。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-013",
+      "revision": 1,
+      "title": "64MiB加1字节被拒绝",
+      "feature_ids": [
+        "F-IO-04"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "OVERSIZE文件精确67108865字节；记录原报告库基线。"
+      ],
+      "data_ids": [
+        "TD-IO-05"
+      ],
+      "steps": [
+        {
+          "action": "只读核对OVERSIZE是EXACT末尾追加1字节LF，实际大小正确。",
+          "expected": "与边界文件仅长度+1，原payload内容及SHA不变。",
+          "evidence": "字节大小与文件差异。"
+        },
+        {
+          "action": "真实Import CSV选择OVERSIZE。",
+          "expected": "因64MiB限制拒绝；不能开始部分恢复或创建报告。",
+          "evidence": "上传错误与耗时。"
+        },
+        {
+          "action": "核对库集合及已存在EXACT/其它原报告。",
+          "expected": "无新增/覆盖；原报告仍可打开。",
+          "evidence": "ID差集和原字段截图。"
+        }
+      ],
+      "postconditions": [
+        "超限输入不持久化成报告。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "只能通过真实文件选择/上传触发；不改Content-Length或直接请求接口。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-014",
+      "revision": 1,
+      "title": "取消文件选择及同文件失败后可重试",
+      "feature_ids": [
+        "F-IO-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "原报告基线明确；合法下载及checksum坏文件存在。"
+      ],
+      "data_ids": [
+        "TD-IO-01",
+        "TD-IO-02"
+      ],
+      "steps": [
+        {
+          "action": "点Import CSV打开原生文件选择器再Cancel。",
+          "expected": "没有上传、toast成功或库变更；原详情不被关闭/覆盖。",
+          "evidence": "选择器取消前后界面与集合。"
+        },
+        {
+          "action": "上传CHECKSUM_BAD，待失败后再选择同一文件。",
+          "expected": "两次均真实触发并报校验错误；file input重置，不因同文件选择而无反应。",
+          "evidence": "两次选择/错误时间与文件名。"
+        },
+        {
+          "action": "随后选择合法TD-IO-01。",
+          "expected": "正常接受/幂等，报告内容无损；失败未毒化上传状态。",
+          "evidence": "恢复结果及report ID。"
+        }
+      ],
+      "postconditions": [
+        "保留原报告及错误记录。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-015",
+      "revision": 1,
+      "title": "真实浏览器离线导出失败与恢复",
+      "feature_ids": [
+        "F-IO-01"
+      ],
+      "priority": "P1",
+      "suite": "Extended",
+      "types": [
+        "negative",
+        "recovery"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "浏览器正常UI支持网络Offline/Online；目标报告已加载；不停止服务器。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "通过浏览器正常设置切Offline，再点Export→CSV。",
+          "expected": "真实下载请求失败，有错误而非虚假prepared成功；无新文件，原详情保留。",
+          "evidence": "Offline设置、错误、下载列表时间。"
+        },
+        {
+          "action": "恢复Online并等待连接恢复。",
+          "expected": "已有report ID/选择保留，页面可继续操作。",
+          "evidence": "Online设置与当前报告ID。"
+        },
+        {
+          "action": "再次点Export→CSV并实际保存。",
+          "expected": "本次成功产生合法完整CSV；内容属于同一报告。",
+          "evidence": "新下载记录、文件内容与ID。"
+        }
+      ],
+      "postconditions": [
+        "最终浏览器Online，保留成功文件和失败证据。"
+      ],
+      "cleanup": [
+        "恢复网络设置；不重启或停止服务，不删除文件/报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "没有正常浏览器网络设置时BLOCKED；不能注入fetch错误、伪造HTTP响应或调用接口造错。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-016",
+      "revision": 1,
+      "title": "下载HTML的搜索、组合筛选、分页与Detail",
+      "feature_ids": [
+        "F-IO-05"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative",
+        "boundary",
+        "accessibility"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "UI-IO-003实际下载的205观察HTML已在浏览器打开；明确这是本地文件。"
+      ],
+      "data_ids": [
+        "TD-REP-01"
+      ],
+      "steps": [
+        {
+          "action": "在本地HTML设Target=UI_BOARD_B、Status=PASS，搜索UI-CASE-0102，再改为UI-CASE-0201。",
+          "expected": "前者唯一0102；后者0（Target/Status交集不满足）；清空条件恢复205；无独立Instruction下拉。",
+          "evidence": "本地URL、各条件及预期/实际IDs。"
+        },
+        {
+          "action": "Rows per page分别选25/50/100，使用Next/Previous核对首尾和末页。",
+          "expected": "205条时页数分别9/5/3，末页均5条；切页大小复位第一页；各页并集205且无重复。",
+          "evidence": "每种大小的页码、首末ID与全集核对。"
+        },
+        {
+          "action": "用键盘激活某行Detail，核对raw后点Close并再次打开后Esc。",
+          "expected": "modal显示该行input/expected/actual/measurement精确证据，Close/Esc关闭；配置details可展开；不把ns值冒充Mean cycles。",
+          "evidence": "Detail内容、按钮/焦点、关闭状态及配置。"
+        }
+      ],
+      "postconditions": [
+        "只操作本地已下载HTML，无服务器数据更改。"
+      ],
+      "cleanup": [
+        "清除本地HTML筛选或关闭该下载标签；保留文件和证据。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "泛用HTML仅公开Search/Target/Status，不能按原生timing_report假设独立group/Instruction控件；若某浏览器阻止本地脚本，记录BLOCKED而不改浏览器安全开关或重建文件。"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-IO-017",
+      "revision": 1,
+      "title": "CSV展示防公式与canonical typed值无损",
+      "feature_ids": [
+        "F-IO-01",
+        "F-IO-02"
+      ],
+      "priority": "P1",
+      "suite": "Core",
+      "types": [
+        "positive",
+        "negative",
+        "boundary"
+      ],
+      "preconditions": [
+        "用户已打开目标版本浏览器UI；执行批次授权已覆盖本例所列副作用；当前文档编写轮不执行。",
+        "公式外观fixture已通过UI导入，明确这些只是测试字符串。"
+      ],
+      "data_ids": [
+        "TD-IO-06"
+      ],
+      "steps": [
+        {
+          "action": "打开fixture并查看三例Detail，随后真实导出CSV。",
+          "expected": "原case IDs、'=1+1'/'-7'字符串和大整数逐字精确；下载确实来自该报告。",
+          "evidence": "三行Detail和下载文件。"
+        },
+        {
+          "action": "只读解析下载的展示列与payload_json。",
+          "expected": "=、+、@开头的展示case_id和负target前有安全撇号；payload保留原字符串与精确integer，不把展示转义写回canonical。",
+          "evidence": "展示列/typed payload逐字段对照。"
+        },
+        {
+          "action": "用该下载CSV经Import CSV再次上传并复核Detail。",
+          "expected": "幂等/正常恢复后原字符和类型证据保留，没有执行电子表格公式或丢值。",
+          "evidence": "导入结果、原ID及三例内容。"
+        }
+      ],
+      "postconditions": [
+        "保留fixture、CSV与安全字符证据。"
+      ],
+      "cleanup": [
+        "保留实际下载文件、测试导入记录及核对证据；清除页面筛选并关闭详情，不私下删除报告。"
+      ],
+      "restrictions": [
+        "只用真实浏览器点击、键盘、文件选择、上传、下载及文件内容检查；禁止直接API/fetch、控制台脚本、修改DOM、模拟响应。",
+        "前提、fixture或自然故障条件不足时记BLOCKED及原因；不得mock补覆盖，不得安装依赖或私下删除历史。",
+        "不在启用公式执行的电子表格里打开输入；此测试检验文件/字符语义，不运行任何公式。"
+      ],
+      "status": "NOT_RUN"
+    }
+  ]
+}

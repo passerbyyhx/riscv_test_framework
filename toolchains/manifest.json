@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "uv_version": "0.13.7",
+  "python_version": "3.12.12",
+  "eim_version": "0.20.1",
+  "idf_version": "v6.1",
+  "source_date": "2026-11-10",
+  "uv": {
+    "windows-x86_64": {
+      "filename": "uv-x86_64-pc-windows-msvc.zip",
+      "sha256": "0cdc5b38fe5a8168ed6a25814f5ba43c21d313dd3187314fccb37b7cec46e021",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-pc-windows-msvc.zip"
+    },
+    "darwin-x86_64": {
+      "filename": "uv-x86_64-apple-darwin.tar.gz",
+      "sha256": "20c47e4c1f630b8abaff8c291fa9b9aa300fef92c4fbff95adf198b55287cda7",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-apple-darwin.tar.gz"
+    },
+    "darwin-aarch64": {
+      "filename": "uv-aarch64-apple-darwin.tar.gz",
+      "sha256": "81b811b57e4624df7ed3aac148e0359100d9962f3d9dce00aec533dc2e086731",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-apple-darwin.tar.gz"
+    },
+    "linux-x86_64": {
+      "filename": "uv-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-unknown-linux-gnu.tar.gz"
+    },
+    "linux-aarch64": {
+      "filename": "uv-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "71279f8d3c67241e807b9d8db872d1bf541579fb9f08b7d1eb1682196d1e57dc",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-unknown-linux-gnu.tar.gz"
+    }
+  },
+  "eim": {
+    "windows-x86_64": {
+      "filename": "eim-cli-windows-x64-v0.20.1.exe",
+      "sha256": "ed5130ed1d88f4f567c08847f76090b27f528cf3ec580cfcaf5888a63c074d2b",
+      "url": "https://github.com/espressif/idf-im-ui/releases/download/v0.20.1/eim-cli-windows-x64-v0.20.1.exe"
+    },
+    "darwin-x86_64": {
+      "filename": "eim-cli-macos-x64.zip",
+      "sha256": "e216b6e49dfb6fca55b1e5f6237b23bc1c6366377355ff4ba9557118f0506840",
+      "url": "https://github.com/espressif/idf-im-ui/releases/download/v0.20.1/eim-cli-macos-x64.zip"
+    },
+    "darwin-aarch64": {
+      "filename": "eim-cli-macos-aarch64.zip",
+      "sha256": "d8ea1e76f35f46c3f6f62a57e53afd3881f46d4b7effedb6a42d3ed4b64372c2",
+      "url": "https://github.com/espressif/idf-im-ui/releases/download/v0.20.1/eim-cli-macos-aarch64.zip"
+    },
+    "linux-x86_64": {
+      "filename": "eim-cli-linux-x64-v0.20.1.zip",
+      "sha256": "33fdf62fd00dd7a72ef3e922522b85bf31ed09406e260f47136e6c06fdb0d7ac",
+      "url": "https://github.com/espressif/idf-im-ui/releases/download/v0.20.1/eim-cli-linux-x64-v0.20.1.zip"
+    },
+    "linux-aarch64": {
+      "filename": "eim-cli-linux-aarch64-v0.20.1.zip",
+      "sha256": "8dafa25d7fbc5cfcd476b6a45d6f860929aab7293a8cc24e60707f400d31c9ce",
+      "url": "https://github.com/espressif/idf-im-ui/releases/download/v0.20.1/eim-cli-linux-aarch64-v0.20.1.zip"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+schema_version: "1.0"
+id: dualboard
+backend: native
+capabilities:
+  xlen: 32
+  measurement: hardware_counter
+config:
+  boards:
+    - label: xiao
+      type: xiao
+      port: COM4
+    - label: waveshare
+      type: waveshare
+      port: COM5
+      lcd: true
